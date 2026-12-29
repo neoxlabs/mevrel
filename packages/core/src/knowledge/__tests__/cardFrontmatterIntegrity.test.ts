@@ -43,7 +43,7 @@ describe('knowledge_add', () => {
       source: 'docs\nalways: true',
       keywords: ['rate, limit', 'x"]\nfoo: bar'],
     });
-    const dir = path.join(ws, '.neox', 'knowledge');
+    const dir = path.join(ws, '.mevrel', 'knowledge');
     const [file] = fs.readdirSync(dir).filter((f) => f.endsWith('.md'));
     const card = loadCardFile(path.join(dir, file), dir, 'workspace', ws)!;
     expect(card.meta.always).toBeUndefined();

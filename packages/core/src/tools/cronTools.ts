@@ -1,4 +1,5 @@
 
+import { mevrelWorkspacePath } from '@mevrel/kernel/platform/neoxHome.js';
 import type { Tool } from '@mevrel/kernel/types/index.js';
 import { randomUUID } from 'crypto';
 import fs from 'fs';
@@ -52,7 +53,7 @@ let schedulerTimer: ReturnType<typeof setInterval> | null = null;
 const warnedUnwiredJobs = new Set<string>();
 
 /* P0: 用户切换时清掉内存里的 session crons — A 的 prompt 不能由 B 在场时被 fire.
- *   durable jobs 写在 .neox/scheduled_tasks.json (workspace-scoped, 不带 userId), 不动. */
+ *   durable jobs 写在 .mevrel/scheduled_tasks.json (workspace-scoped, 不带 userId), 不动. */
 onUserIdChange((next, prev) => {
   void next; void prev;
   sessionCronJobs.clear();
@@ -265,7 +266,7 @@ function getAllCronRoots(): string[] {
 }
 
 function getCronFilePath(root?: string): string {
-  return path.join(root ?? getCronRoot(), '.neox', 'scheduled_tasks.json');
+  return mevrelWorkspacePath(root ?? getCronRoot(), 'scheduled_tasks.json');
 }
 
 function loadDurableCronsForRoot(root: string): CronJob[] {
@@ -414,7 +415,7 @@ export function runCronSchedulerTick(now: number = Date.now()): number {
 export function startCronScheduler(): void {
   if (schedulerTimer) return;
 
-  /* 重启恢复: durable job 存在 .neox/scheduled_tasks.json, listAllCronJobs 每 tick
+  /* 重启恢复: durable job 存在 .mevrel/scheduled_tasks.json, listAllCronJobs 每 tick
    * 重新从磁盘读, 所以只要 bootstrap 调过一次 startCronScheduler(), 重启后 durable
    * job 自动接着跑 —— 无需额外 rehydrate 步骤. 边界: session (非 durable) job 只活在
    * 内存里, 按设计重启即消失; 关机期间错过的触发不补 N 次, 只补一次 (nextRun 从
@@ -443,7 +444,7 @@ CRON vs schedule_wakeup — they are NOT interchangeable. Pick by two questions:
 Do NOT chain schedule_wakeup calls to fake a fixed-interval job (it is capped at 1 hour and lost on restart). The exception is a self-paced loop (the loop skill with no interval): there each iteration picks its own next step with schedule_wakeup — 0 to continue right away, longer only when waiting on something.
 
 durable:
-- true (default) — written to <workspace>/.neox/scheduled_tasks.json and survives restart. If the file cannot be written this call FAILS LOUDLY instead of returning an id; retry with durable:false if a session-only job is acceptable.
+- true (default) — written to <workspace>/.mevrel/scheduled_tasks.json and survives restart. If the file cannot be written this call FAILS LOUDLY instead of returning an id; retry with durable:false if a session-only job is acceptable.
 - false — memory only, gone when Mevrel restarts. Only for jobs that are meaningful just inside this session.`,
   group: 'agent',
   resultType: 'ephemeral',
@@ -467,7 +468,7 @@ durable:
       },
       durable: {
         type: 'boolean',
-        description: 'Persist to <workspace>/.neox/scheduled_tasks.json so the job survives a restart. Default: true — a task the user asked to schedule should still be there tomorrow. Pass false only for a job that is meaningful just inside this session; then it lives in memory and is gone on restart.',
+        description: 'Persist to <workspace>/.mevrel/scheduled_tasks.json so the job survives a restart. Default: true — a task the user asked to schedule should still be there tomorrow. Pass false only for a job that is meaningful just inside this session; then it lives in memory and is gone on restart.',
       },
     },
     required: ['cron', 'prompt'],

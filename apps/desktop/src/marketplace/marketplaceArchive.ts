@@ -1,5 +1,5 @@
 import fs from 'node:fs/promises';
-import os from 'node:os';
+import { neoxHome } from '@mevrel/kernel/platform/neoxHome.js';
 import path from 'node:path';
 import JSZip from 'jszip';
 import { parseMarketplaceManifest, type MarketplaceManifest } from './marketplaceSchema.js';
@@ -87,15 +87,15 @@ export async function extractMarketplaceArchive(bytes: Uint8Array): Promise<{ ma
     if (!relative || relative.startsWith('/') || relative.split('/').includes('..')) throw new Error('Marketplace archive contains an unsafe path');
     files.set(relative, await zip.files[name]!.async('uint8array'));
   }
-  const manifestBytes = files.get('.neox/marketplace.json');
-  if (!manifestBytes) throw new Error('Marketplace archive is missing .neox/marketplace.json');
+  const manifestBytes = files.get('.mevrel/marketplace.json') ?? files.get('.neox/marketplace.json');
+  if (!manifestBytes) throw new Error('Marketplace archive is missing .mevrel/marketplace.json');
   if (manifestBytes.byteLength > 2 * 1024 * 1024) throw new Error('Marketplace manifest is too large');
   const manifest = parseMarketplaceManifest(JSON.parse(new TextDecoder().decode(manifestBytes)));
   return { manifest, files };
 }
 
 export async function syncMarketplaceSource(source: MarketplaceSource, options: MarketplaceArchiveOptions = {}): Promise<MarketplaceSyncResult> {
-  const cacheDirectory = options.cacheDirectory ?? path.join(os.homedir(), '.neox', 'marketplace-cache');
+  const cacheDirectory = options.cacheDirectory ?? neoxHome('marketplace-cache');
   const fetchImpl = options.fetch ?? globalThis.fetch;
   const cached = await readCached(cacheDirectory, source.id);
   if (options.refresh === false) {
@@ -136,7 +136,7 @@ export async function syncMarketplaceSource(source: MarketplaceSource, options: 
 
 /** Read the source archive for installation, preferring the snapshot cache. */
 export async function readMarketplaceArchive(source: MarketplaceSource, options: MarketplaceArchiveOptions = {}): Promise<Uint8Array> {
-  const cacheDirectory = options.cacheDirectory ?? path.join(os.homedir(), '.neox', 'marketplace-cache');
+  const cacheDirectory = options.cacheDirectory ?? neoxHome('marketplace-cache');
   const cached = await readCachedArchive(cacheDirectory, source.id);
   if (cached) return cached;
   const url = marketplaceArchiveUrl(source.repository, source.ref);

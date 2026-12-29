@@ -114,8 +114,8 @@ async function handleOutputStyleCommand(deps: ModeAndModelCommandRoutingDeps, ar
   config.outputStyle = target === 'standard' ? undefined : target;
   saveConfig(config);
   deps.logInfo(`${title} → ${styles.find((s) => s.id === target)?.name ?? target}`, zh
-    ? '下一句生效。自定义: ~/.neox/output-styles/<名字>.md'
-    : 'Applies from your next message. Custom: ~/.neox/output-styles/<name>.md');
+    ? '下一句生效。自定义: ~/.mevrel/output-styles/<名字>.md'
+    : 'Applies from your next message. Custom: ~/.mevrel/output-styles/<name>.md');
 }
 
 /** /diagnostics [hours] —— 最近的请求汇总 (缓存命中 / 缓存为什么掉了 / 侧路调用), 跟桌面「设置 → 诊断」同一份数据 */

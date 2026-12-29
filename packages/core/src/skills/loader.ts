@@ -270,8 +270,9 @@ function validateMetadata(raw: Record<string, unknown>): SkillMetadata {
   }
 
   // Neox 扩展
-  if (raw.neox && typeof raw.neox === 'object') {
-    metadata.neox = raw.neox as SkillMetadata['neox'];
+  const brand = raw.mevrel ?? raw.neox;
+  if (brand && typeof brand === 'object') {
+    metadata.neox = brand as SkillMetadata['neox'];
   }
 
   return metadata;
@@ -379,7 +380,8 @@ export class SkillLoader {
      *   读 .neox-skill.json 失败 / 无该字段 → 用默认推断, 不影响 skill 加载. */
     let trustLevel = deriveDefaultTrustLevel(source);
     try {
-      const metaPath = path.join(skillDir, '.neox-skill.json');
+      const current = path.join(skillDir, '.mevrel-skill.json');
+      const metaPath = fs.existsSync(current) ? current : path.join(skillDir, '.neox-skill.json');
       if (fs.existsSync(metaPath)) {
         const meta = JSON.parse(fs.readFileSync(metaPath, 'utf-8')) as { trustLevel?: 'trusted' | 'limited' };
         if (meta.trustLevel === 'trusted' || meta.trustLevel === 'limited') {

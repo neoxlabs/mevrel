@@ -4,7 +4,8 @@ import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 
 let home: string;
-vi.mock('@mevrel/kernel/platform/neoxHome.js', () => ({
+vi.mock('@mevrel/kernel/platform/neoxHome.js', async (importOriginal) => ({
+  ...await importOriginal<typeof import('@mevrel/kernel/platform/neoxHome.js')>(),
   neoxHome: (...parts: string[]) => join(home, ...parts),
 }));
 

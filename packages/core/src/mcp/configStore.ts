@@ -1,3 +1,4 @@
+import { mevrelWorkspacePath } from '@mevrel/kernel/platform/neoxHome.js';
 import * as fs from 'fs';
 import * as path from 'path';
 import { randomBytes } from 'crypto';
@@ -11,11 +12,10 @@ export interface MCPServerEntry extends MCPServerConfig {
   scope: MCPConfigScope;
 }
 
-const WORKSPACE_MCP_DIR = '.neox';
 const WORKSPACE_MCP_FILE = 'mcp.json';
 
 export function getWorkspaceMcpPath(workDir: string): string {
-  return path.join(workDir, WORKSPACE_MCP_DIR, WORKSPACE_MCP_FILE);
+  return mevrelWorkspacePath(workDir, WORKSPACE_MCP_FILE);
 }
 
 export function loadWorkspaceMcpConfig(workDir: string): MCPConfig {

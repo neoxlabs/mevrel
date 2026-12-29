@@ -13,6 +13,13 @@ migrateLegacyBrandDirs();
 
 export const NEOX_HOME_DIRNAME = homeDirnameFromEnv() ?? DISTRIBUTION.homeDirname;
 
+/** Keep related files together, including indexes and their sidecars. */
+export function mevrelWorkspacePath(root: string, entry: string, ...parts: string[]): string {
+  const current = path.join(root, '.mevrel', entry);
+  const legacy = path.join(root, '.neox', entry);
+  return path.join(!existsSync(current) && existsSync(legacy) ? legacy : current, ...parts);
+}
+
 /** Never move an open SQLite family or mix its WAL with another file.
  * Existing installations keep their data in place. Fresh stores use Mevrel. */
 export function mevrelDataPath(dir: string, suffix: '.db' | '-cli.db' | '-artifacts'): string {

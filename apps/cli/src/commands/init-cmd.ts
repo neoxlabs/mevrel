@@ -63,7 +63,7 @@ export async function handleInitCommand(
           {
             label: L('● 快速初始化 (project)', '● Quick (project)'),
             value: 'project',
-            description: L('只生成 .neox/project.md，1 次 LLM 调用', 'Writes .neox/project.md only — one model call'),
+            description: L('只生成 .mevrel/project.md，1 次 LLM 调用', 'Writes .mevrel/project.md only — one model call'),
           },
           {
             label: L('● 深度初始化 (deep)', '● Deep (deep)'),

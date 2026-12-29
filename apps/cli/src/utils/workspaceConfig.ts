@@ -1,6 +1,6 @@
 
+import { mevrelWorkspacePath } from '@mevrel/kernel/platform/neoxHome.js';
 import { readFileSync, existsSync } from 'node:fs';
-import { join } from 'node:path';
 
 export interface WorkspaceConfig {
   version?: number;
@@ -21,7 +21,7 @@ let cached: { cwd: string; config: WorkspaceConfig | null } | null = null;
 /** 找当前 cwd 下的 workspace.json, 没有返 null. cache by cwd. */
 export function loadWorkspaceConfig(cwd: string = process.cwd()): WorkspaceConfig | null {
   if (cached && cached.cwd === cwd) return cached.config;
-  const path = join(cwd, '.neox', 'workspace.json');
+  const path = mevrelWorkspacePath(cwd, 'workspace.json');
   if (!existsSync(path)) {
     cached = { cwd, config: null };
     return null;
@@ -51,7 +51,7 @@ export function loadWorkspaceConfig(cwd: string = process.cwd()): WorkspaceConfi
 
 /** 给上层调试 / `neox whoami` 显示用 — 当前 workspace.json 路径 (存在与否都返). */
 export function workspaceConfigPath(cwd: string = process.cwd()): string {
-  return join(cwd, '.neox', 'workspace.json');
+  return mevrelWorkspacePath(cwd, 'workspace.json');
 }
 
 /** invalidate cache (test 用 / 切 cwd 时) */

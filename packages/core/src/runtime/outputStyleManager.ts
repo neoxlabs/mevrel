@@ -1,4 +1,5 @@
 
+import { mevrelWorkspacePath } from '@mevrel/kernel/platform/neoxHome.js';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { neoxHome } from '@mevrel/kernel/platform/neoxHome.js';
@@ -54,7 +55,7 @@ const SAFE_NAME = /^[\w\-一-鿿 ]{1,64}$/;
 
 function customDirs(workDir?: string): string[] {
   /* 项目在前: 同名时项目优先 */
-  return [workDir ? join(workDir, '.neox', 'output-styles') : '', neoxHome('output-styles')].filter(Boolean);
+  return [workDir ? mevrelWorkspacePath(workDir, 'output-styles') : '', neoxHome('output-styles')].filter(Boolean);
 }
 
 /** frontmatter (--- … ---) 拆成字段 + 正文 */

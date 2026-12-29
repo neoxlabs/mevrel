@@ -1,10 +1,10 @@
 
+import { mevrelWorkspacePath, neoxHome } from '@mevrel/kernel/platform/neoxHome.js';
 import { currentSessionWorkspaceRoot } from '@mevrel/kernel';
 import { execFile, exec } from 'child_process';
 import { access, readdir, readFile } from 'fs/promises';
 import { constants as fsConstants } from 'fs';
 import path from 'path';
-import os from 'os';
 import { cliLogger } from '@mevrel/kernel/platform/cliLogger.js';
 import {
   HOOK_EVENTS, isBlockingEvent, mergeHookOutcomes, parseHookOutcome,
@@ -100,7 +100,6 @@ export function parseHookDecision(exitCode: number, stdout: string, stderr: stri
 
 const HOOK_TIMEOUT_MS = 10_000; // 10s — 用户脚本不应太慢
 const HOOKS_DIR_NAME = 'hooks';
-const NEOX_CONFIG_DIR = '.neox';
 const SETTINGS_FILE = 'settings.json';
 
 /** Hook 文件名映射（支持 .sh / .py / .js / 无扩展名） */
@@ -141,9 +140,9 @@ export class UserHookRunner {
   constructor(private workDir: string) {}
 
   /**
-   * 扫描 .neox/hooks/ 目录 + settings.json "hooks" 段。
+   * 扫描 .mevrel/hooks/ 目录 + settings.json "hooks" 段。
    *
-   * 搜索顺序：项目级 (.neox/) → 用户级 (~/.neox/)
+   * 搜索顺序：项目级 (.mevrel/) → 用户级 (~/.mevrel/)
    */
   async initialize(): Promise<void> {
     return this.initialization ??= this.loadHooks();
@@ -152,8 +151,8 @@ export class UserHookRunner {
   private async loadHooks(): Promise<void> {
 
     const searchPaths = [
-      path.join(this.workDir, NEOX_CONFIG_DIR, HOOKS_DIR_NAME),
-      path.join(os.homedir(), NEOX_CONFIG_DIR, HOOKS_DIR_NAME),
+      mevrelWorkspacePath(this.workDir, HOOKS_DIR_NAME),
+      neoxHome(HOOKS_DIR_NAME),
     ];
 
     for (const dir of searchPaths) {
@@ -161,8 +160,8 @@ export class UserHookRunner {
     }
 
     for (const settingsPath of [
-      path.join(this.workDir, NEOX_CONFIG_DIR, SETTINGS_FILE),
-      path.join(os.homedir(), NEOX_CONFIG_DIR, SETTINGS_FILE),
+      mevrelWorkspacePath(this.workDir, SETTINGS_FILE),
+      neoxHome(SETTINGS_FILE),
     ]) {
       await this.loadDeclarativeHooks(settingsPath);
     }

@@ -1,4 +1,5 @@
 
+import { mevrelWorkspacePath } from '@mevrel/kernel/platform/neoxHome.js';
 import * as fs from 'node:fs';
 import * as os from 'node:os';
 import * as path from 'node:path';
@@ -38,8 +39,8 @@ export class KnowledgeRegistry {
     return path.join(os.homedir(), NEOX_HOME_DIRNAME, 'knowledge');
   }
 
-  /** 一次性迁移: 把 ~/.neox/users/<uid>/knowledge/ 的卡片/文件并入全局
-   *  ~/.neox/knowledge/ (同名不覆盖, 全局优先)。幂等: 并空后删掉源目录。 */
+  /** 一次性迁移: 把 ~/.mevrel/users/<uid>/knowledge/ 的卡片/文件并入全局
+   *  ~/.mevrel/knowledge/ (同名不覆盖, 全局优先)。幂等: 并空后删掉源目录。 */
   private migratePerUserKnowledgeToGlobal(): void {
     const usersRoot = path.join(os.homedir(), NEOX_HOME_DIRNAME, 'users');
     let buckets: string[] = [];
@@ -72,7 +73,7 @@ export class KnowledgeRegistry {
   }
 
   getWorkspaceKnowledgeDir(workDir: string): string {
-    return path.join(workDir, '.neox', 'knowledge');
+    return mevrelWorkspacePath(workDir, 'knowledge');
   }
 
   // ==========================================================================

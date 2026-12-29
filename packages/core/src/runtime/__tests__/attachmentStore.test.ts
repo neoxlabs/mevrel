@@ -31,16 +31,16 @@ describe('附件落盘', () => {
     expect(prompt).toContain(`path=${atts[2]!.path}`);
   });
 
-  it('代码项目落进 .neox/attachments/ 且不进 git; 同一张图重复附只存一份', () => {
+  it('代码项目落进 .mevrel/attachments/ 且不进 git; 同一张图重复附只存一份', () => {
     const home = tmp();
     const proj = tmp();
-    expect(attachmentDirFor(proj, home)).toEqual({ dir: path.join(proj, '.neox', 'attachments'), inProject: true });
+    expect(attachmentDirFor(proj, home)).toEqual({ dir: path.join(proj, '.mevrel', 'attachments'), inProject: true });
     const a = [{ type: 'image' as const, data: PNG_1PX, name: 'shot.png' }];
     const b = [{ type: 'image' as const, data: PNG_1PX, name: 'shot.png' }];
     materializeAttachments(a, proj, home);
     materializeAttachments(b, proj, home);
     expect(a[0]!.path).toBe(b[0]!.path);
-    expect(fs.readFileSync(path.join(proj, '.neox', 'attachments', '.gitignore'), 'utf8')).toBe('*\n');
+    expect(fs.readFileSync(path.join(proj, '.mevrel', 'attachments', '.gitignore'), 'utf8')).toBe('*\n');
   });
 
   it('拖进来的本机文件复制进任务文件夹; 已在附件目录里的不动; 网址不落盘', () => {

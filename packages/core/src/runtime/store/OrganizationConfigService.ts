@@ -1,13 +1,14 @@
 /**
- * OrganizationConfigService — .neox/organization.yaml 解析与同步
+ * OrganizationConfigService — .mevrel/organization.yaml 解析与同步
  * 
- * 用户可以在项目根目录的 .neox/organization.yaml 中定义固定的组织结构。
+ * 用户可以在项目根目录的 .mevrel/organization.yaml 中定义固定的组织结构。
  * 此服务负责：
  * 1. 解析 YAML 配置文件
  * 2. 同步到 AgentRegistry (SQLite)
  * 3. 提供组织信息供 spawn 流程查询
  */
 
+import { mevrelWorkspacePath } from '@mevrel/kernel/platform/neoxHome.js';
 import * as fs from 'fs';
 import * as path from 'path';
 import { cliLogger } from '@mevrel/kernel/platform/cliLogger.js';
@@ -53,7 +54,7 @@ export class OrganizationConfigService {
 
   constructor(workDir: string) {
     this.workDir = workDir;
-    this.configPath = path.join(workDir, '.neox', 'organization.yaml');
+    this.configPath = mevrelWorkspacePath(workDir, 'organization.yaml');
   }
 
   // ==========================================================================

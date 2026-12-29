@@ -2,7 +2,7 @@
  * neox skill <subcommand>  — K4-MVP CLI lifecycle 命令.
  *
  *   subcommands:
- *     install <url>       下载 SKILL.md, 装到 ~/.neox/skills/, 默认 trustLevel='limited'
+ *     install <url>       下载 SKILL.md, 装到 ~/.mevrel/skills/, 默认 trustLevel='limited'
  *     update <id>         同 URL 重新拉取, 升级版本 (保留 trustLevel)
  *     uninstall <id>      rm -rf 整个 skill 目录 + 清 .neox-skill.json
  *     list                列已安装 skill 跟其 metadata (trustLevel/source/version)
@@ -28,7 +28,7 @@ function printUsage(): void {
   console.log('  ' + chalk.green('trust') + '     <id>           Allow this skill to call any tool (uplift from limited)');
   console.log('  ' + chalk.green('untrust') + '   <id>           Restrict this skill to declared allowedTools only');
   console.log('');
-  console.log('Default install location: ' + chalk.dim('~/.neox/skills/'));
+  console.log('Default install location: ' + chalk.dim('~/.mevrel/skills/'));
   console.log('Default trust level on install: ' + chalk.dim('limited') + ' (use `trust` to uplift)');
   console.log('');
   console.log('Examples:');
@@ -85,7 +85,7 @@ async function cmdInstall(url: string, opts: { yes?: boolean } = {}): Promise<nu
     console.log(chalk.dim(L('  仅当你信任来源时才继续. 可先 `mevrel skill preview <url>` 看清内容.', '  Continue only if you trust the source. You can run `mevrel skill preview <url>` first to review it.')));
     console.log('');
     console.log(chalk.dim('  URL:      ') + chalk.cyan(url));
-    console.log(chalk.dim('  Install:  ') + '~/.neox/skills/');
+    console.log(chalk.dim('  Install:  ') + '~/.mevrel/skills/');
     console.log('');
     /* skill install 是 CLI 命令行入口 (不在 Ink REPL 内), stdin line mode 可用 readline */
     const { createInterface } = await import('node:readline/promises');

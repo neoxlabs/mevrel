@@ -1,3 +1,4 @@
+import { mevrelWorkspacePath } from '@mevrel/kernel/platform/neoxHome.js';
 import * as fs from 'fs/promises';
 import * as path from 'path';
 import * as os from 'os';
@@ -94,12 +95,12 @@ async function buildCleanupCategories(workspacePath: string): Promise<CleanupCat
   const sessionsDir = path.join(neoxHome, 'sessions');
   const workspacesDir = path.join(neoxHome, 'workspaces');
   const worktreesDir = path.join(neoxHome, 'worktrees');
-  const workspaceIndexDir = path.join(workspacePath, '.neox', 'index');
+  const workspaceIndexDir = mevrelWorkspacePath(workspacePath, 'index');
   const workspaceLegacyDir = path.join(workspacePath, '.cdundo');
   const workspaceProjectMemoryFiles = [
-    path.join(workspacePath, '.neox', 'project.md'),
-    path.join(workspacePath, '.neox', 'modules'),
-    path.join(workspacePath, '.neox', 'rules'),
+    mevrelWorkspacePath(workspacePath, 'project.md'),
+    mevrelWorkspacePath(workspacePath, 'modules'),
+    mevrelWorkspacePath(workspacePath, 'rules'),
   ];
 
   const daemonLogFiles = await listFilesByRegex(neoxHome, /^server\.log(?:\.\d+)?$/);
@@ -134,7 +135,7 @@ async function buildCleanupCategories(workspacePath: string): Promise<CleanupCat
   return [
     {
       id: 'cli-logs',
-      label: L('CLI 调试日志 (~/.neox/logs)', 'CLI debug logs (~/.neox/logs)'),
+      label: L('CLI 调试日志 (~/.mevrel/logs)', 'CLI debug logs (~/.mevrel/logs)'),
       riskLevel: 'low',
       riskHint: L('仅影响历史排错日志，运行中可重新生成。', 'Only old troubleshooting logs; regenerated as needed.'),
       recommended: true,
@@ -146,7 +147,7 @@ async function buildCleanupCategories(workspacePath: string): Promise<CleanupCat
     },
     {
       id: 'daemon-logs',
-      label: L('Daemon 日志 (~/.neox/server.log*)', 'Daemon logs (~/.neox/server.log*)'),
+      label: L('Daemon 日志 (~/.mevrel/server.log*)', 'Daemon logs (~/.mevrel/server.log*)'),
       riskLevel: 'low',
       riskHint: L('仅清空后台服务日志，服务功能不受影响。', 'Only background-service logs; the service keeps working.'),
       recommended: true,
@@ -159,7 +160,7 @@ async function buildCleanupCategories(workspacePath: string): Promise<CleanupCat
     },
     {
       id: 'browser-profile',
-      label: L('浏览器配置缓存 (~/.neox/browser-profile)', 'Browser profile cache (~/.neox/browser-profile)'),
+      label: L('浏览器配置缓存 (~/.mevrel/browser-profile)', 'Browser profile cache (~/.mevrel/browser-profile)'),
       riskLevel: 'medium',
       riskHint: L('会清掉登录态/缓存，下次浏览器工具需重新初始化。', 'Clears logins and cache; the browser tool re-initialises next time.'),
       recommended: true,
@@ -171,7 +172,7 @@ async function buildCleanupCategories(workspacePath: string): Promise<CleanupCat
     },
     {
       id: 'workspace-index',
-      label: L('当前工作区索引 (.neox/index)', 'Workspace index (.neox/index)'),
+      label: L('当前工作区索引 (.mevrel/index)', 'Workspace index (.mevrel/index)'),
       riskLevel: 'low',
       riskHint: L('仅删除可再生索引，后续可自动重建。', 'Only the rebuildable index; rebuilt automatically.'),
       recommended: true,
@@ -193,7 +194,7 @@ async function buildCleanupCategories(workspacePath: string): Promise<CleanupCat
     },
     {
       id: 'config-backups',
-      label: L('配置备份 (~/.neox/config.json.backup-*)', 'Config backups (~/.neox/config.json.backup-*)'),
+      label: L('配置备份 (~/.mevrel/config.json.backup-*)', 'Config backups (~/.mevrel/config.json.backup-*)'),
       riskLevel: 'low',
       riskHint: L('仅删除历史备份，当前配置不会受影响。', 'Only old backups; the current config is untouched.'),
       recommended: true,
@@ -206,7 +207,7 @@ async function buildCleanupCategories(workspacePath: string): Promise<CleanupCat
     },
     {
       id: 'worktrees',
-      label: L('子代理隔离目录 (~/.neox/worktrees)', 'Sub-agent worktrees (~/.neox/worktrees)'),
+      label: L('子代理隔离目录 (~/.mevrel/worktrees)', 'Sub-agent worktrees (~/.mevrel/worktrees)'),
       riskLevel: 'medium',
       riskHint: L('仅删除隔离工作副本，不影响主仓库代码。', 'Only isolated working copies; your repo is untouched.'),
       recommended: true,
@@ -218,7 +219,7 @@ async function buildCleanupCategories(workspacePath: string): Promise<CleanupCat
     },
     {
       id: 'checkpoints',
-      label: L('Checkpoint 仓库 (~/.neox/checkpoints)', 'Checkpoint store (~/.neox/checkpoints)'),
+      label: L('Checkpoint 仓库 (~/.mevrel/checkpoints)', 'Checkpoint store (~/.mevrel/checkpoints)'),
       riskLevel: 'high',
       riskHint: L('会丢失所有 checkpoint 回滚能力。', 'You lose every checkpoint to roll back to.'),
       recommended: false,
@@ -230,7 +231,7 @@ async function buildCleanupCategories(workspacePath: string): Promise<CleanupCat
     },
     {
       id: 'sessions',
-      label: L('会话历史 (~/.neox/sessions)', 'Session history (~/.neox/sessions)'),
+      label: L('会话历史 (~/.mevrel/sessions)', 'Session history (~/.mevrel/sessions)'),
       riskLevel: 'high',
       riskHint: L('会删除历史会话记录，不可恢复。', 'Deletes past sessions for good.'),
       recommended: false,
@@ -242,7 +243,7 @@ async function buildCleanupCategories(workspacePath: string): Promise<CleanupCat
     },
     {
       id: 'workspaces',
-      label: L('工作区记忆/事件 (~/.neox/workspaces)', 'Workspace memory/events (~/.neox/workspaces)'),
+      label: L('工作区记忆/事件 (~/.mevrel/workspaces)', 'Workspace memory/events (~/.mevrel/workspaces)'),
       riskLevel: 'high',
       riskHint: L('会清空记忆召回与历史事件日志。', 'Clears memory recall and event history.'),
       recommended: false,
@@ -254,7 +255,7 @@ async function buildCleanupCategories(workspacePath: string): Promise<CleanupCat
     },
     {
       id: 'workspace-memory',
-      label: L('当前工作区项目记忆 (.neox/project.md|modules|rules)', 'Project memory (.neox/project.md|modules|rules)'),
+      label: L('当前工作区项目记忆 (.mevrel/project.md|modules|rules)', 'Project memory (.mevrel/project.md|modules|rules)'),
       riskLevel: 'high',
       riskHint: L('会删除当前项目积累的记忆文件。', 'Deletes the memory files built up for this project.'),
       recommended: false,

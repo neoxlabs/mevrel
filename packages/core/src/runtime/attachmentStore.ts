@@ -1,3 +1,4 @@
+import { mevrelWorkspacePath } from '@mevrel/kernel/platform/neoxHome.js';
 import fs from 'node:fs';
 import path from 'node:path';
 import { cliLogger } from '@mevrel/kernel/platform/cliLogger.js';
@@ -20,7 +21,7 @@ export function attachmentDirFor(workDir: string, workHome = getModeHomeDir('wor
   const inWork = inside(path.resolve(workDir), path.resolve(workHome));
   return inWork
     ? { dir: path.join(workDir, '附件'), inProject: false }
-    : { dir: path.join(workDir, '.neox', 'attachments'), inProject: true };
+    : { dir: mevrelWorkspacePath(workDir, 'attachments'), inProject: true };
 }
 
 function safeName(name: string | undefined, fallback: string): string {

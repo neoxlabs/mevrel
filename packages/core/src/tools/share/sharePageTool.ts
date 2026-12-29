@@ -17,7 +17,7 @@ export const sharePageTool: Tool = {
   description: 'Publish a finished web page (an .html file) or a folder (index.html plus its assets) to the user\'s own '
     + 'Cloudflare R2 bucket and get a public link to send to others. Use it when the user wants to share or send what '
     + 'you built. Anyone with the link can open it — only share what the user asked to share. '
-    + 'If it is not set up yet, the result says so; tell the user to fill Settings → Web sharing (or ~/.neox/config.json share.r2).',
+    + 'If it is not set up yet, the result says so; tell the user to fill Settings → Web sharing (or ~/.mevrel/config.json share.r2).',
   group: 'execute',
   parallelSafety: 'unsafe',
   isReadOnly: false,

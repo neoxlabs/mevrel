@@ -7,18 +7,19 @@
  *       元数据持久化到每个 skill 目录下的 `.neox-skill.json`
  *
  *   持久化模型 (per-skill JSON, 不 SQLite — 跟 Neox 现有 config 风格一致, <50 skill 量级):
- *     ~/.neox/skills/<skillId>/
+ *     ~/.mevrel/skills/<skillId>/
  *       ├── SKILL.md              ← skill 本体
  *       └── .neox-skill.json      ← InstalledSkillMeta (本文件管理)
  *
  *     卸载 = `rm -rf <skillId>/`, 原子操作不需要事务.
- *     列表 = 扫 ~/.neox/skills/(skillId)/.neox-skill.json, <50 个 10ms 内.
+ *     列表 = 扫 ~/.mevrel/skills/(skillId)/.neox-skill.json, <50 个 10ms 内.
  *
  *   trustLevel 策略 (跟 loader.ts deriveDefaultTrustLevel 对齐):
  *     install 默认 'limited' (商店来的不信任), 用户 `neox skill trust <id>` 升级.
  *     loader 会优先读 .neox-skill.json 的 trustLevel 字段 (K2 设计已预留).
  */
 
+import { mevrelWorkspacePath } from '@mevrel/kernel/platform/neoxHome.js';
 import * as fs from 'fs';
 import * as path from 'path';
 import * as os from 'os';
@@ -57,9 +58,9 @@ export interface InstalledSkillMeta {
 export interface InstallOptions {
   /** 覆盖默认 trustLevel. install 默认 'limited', 想强升 trusted 传 'trusted' (跳过 trust 二次操作) */
   trustLevel?: SkillTrustLevel;
-  /** 目标位置. 默认 'user' (放 ~/.neox/skills/). 极少 install 到 workspace. */
+  /** 目标位置. 默认 'user' (放 ~/.mevrel/skills/). 极少 install 到 workspace. */
   target?: 'user' | 'workspace';
-  /** workspace 目标时必传, 用来定位 .neox/skills/ */
+  /** workspace 目标时必传, 用来定位 .mevrel/skills/ */
   workDir?: string;
 }
 
@@ -81,18 +82,20 @@ export interface UpdateResult {
   error?: string;
 }
 
-const META_FILENAME = '.neox-skill.json';
+const META_FILENAME = '.mevrel-skill.json';
 
 function getUserSkillsDir(): string {
   return path.join(os.homedir(), NEOX_HOME_DIRNAME, 'skills');
 }
 
 function getWorkspaceSkillsDir(workDir: string): string {
-  return path.join(workDir, '.neox', 'skills');
+  return mevrelWorkspacePath(workDir, 'skills');
 }
 
 function metaPathFor(skillsDir: string, skillId: string): string {
-  return path.join(skillsDir, skillId, META_FILENAME);
+  const current = path.join(skillsDir, skillId, META_FILENAME);
+  const legacy = path.join(skillsDir, skillId, '.neox-skill.json');
+  return !fs.existsSync(current) && fs.existsSync(legacy) ? legacy : current;
 }
 
 function locateSkillsDirs(opts: { workDir?: string } = {}): string[] {
@@ -426,7 +429,7 @@ export class SkillInstallManager {
     return dir ? readMeta(metaPathFor(dir, skillId)) : null;
   }
 
-  /** 扫所有已安装的 skill metadata (仅 ~/.neox/skills/, 不含 builtin / workspace).
+  /** 扫所有已安装的 skill metadata (仅 ~/.mevrel/skills/, 不含 builtin / workspace).
    *   workspace skills 也想列时传 workDir, 会合并 user + workspace. */
   listInstalled(opts: { workDir?: string } = {}): InstalledSkillMeta[] {
     const out: InstalledSkillMeta[] = [];

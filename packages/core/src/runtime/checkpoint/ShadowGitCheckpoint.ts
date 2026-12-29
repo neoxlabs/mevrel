@@ -229,6 +229,11 @@ export class ShadowGitCheckpoint {
        * 快照仓库本身就在工作区内部 —— 不排除就会把快照仓库再收进快照, 指数级放大。
        * 精确匹配段名, 不要写成 .neox* : 项目里真有 .neox-im-compare 这种普通目录。 */
       `${NEOX_HOME_DIRNAME}/`,
+      '.mevrel/',
+      '.mevrel-lite/',
+      '.mevrel-open/',
+      '.mevrel-work/',
+      '.mevrel-vscode/',
       '.neox/',
       '.neox-lite/',
       '.neox-open/',
@@ -482,7 +487,7 @@ export class ShadowGitCheckpoint {
     /* Neox 自己的数据目录 —— 含 checkpoint 仓库自身 (防自吞) */
     const segments = relativePath.split(/[\\/]/);
     if (segments.includes(NEOX_HOME_DIRNAME)) return true;
-    if (segments.includes('.neox') || segments.includes('.neox-lite') || segments.includes('.neox-work') || segments.includes('.neox-vscode')) return true;
+    if (segments.some(segment => /^\.(?:neox|mevrel)(?:-lite|-open|-work|-vscode)?$/.test(segment))) return true;
     if (segments.includes('AppData')) return true;
     if (segments[0]?.toUpperCase() === 'NTUSER.DAT' || segments[0]?.toLowerCase().startsWith('ntuser.dat')) return true;
     if (relativePath.includes('node_modules/') || relativePath.startsWith('node_modules')) return true;

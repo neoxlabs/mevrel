@@ -28,7 +28,7 @@
 /** 任意层级命中即忽略整个子树的一级目录名。 */
 export const WATCH_IGNORE_DIRS: readonly string[] = [
   /* VCS / 包管理器 / 构建产物 */
-  'node_modules', '.git', '.neox', 'dist', 'build', 'out', 'reverse',
+  'node_modules', '.git', '.mevrel', '.neox', 'dist', 'build', 'out', 'reverse',
   'release', 'releases', 'coverage', 'target', '__pycache__',
   /* JS / TS 生态缓存 */
   '.cache', '.turbo', '.parcel-cache', '.next', '.nuxt', '.svelte-kit', '.vite',

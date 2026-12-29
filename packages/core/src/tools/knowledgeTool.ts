@@ -150,7 +150,7 @@ function createKnowledgeSearchTool({ workDir }: KnowledgeToolDeps): Tool {
   return {
     name: 'knowledge_search',
     description:
-      'Search the knowledge base (project .neox/knowledge/ plus user-level): entries are ranked by BM25 over title, description and body, ' +
+      'Search the knowledge base (project .mevrel/knowledge/ plus user-level): entries are ranked by BM25 over title, description and body, ' +
       '登记的资料文件按文件名/路径**及文本内容**检索 (PDF/MD/TXT/HTML 等文本层已入索引)。' +
       '返回路径 + 命中片段, 需要完整内容时用 readfile 读返回的路径。' +
       '知识库索引已在 system prompt 中 (## Knowledge Base), 想按内容找资料 (如"哪个文件提到了X") 用本工具。',
@@ -200,7 +200,7 @@ function createKnowledgeAddTool({ workDir }: KnowledgeToolDeps): Tool {
   return {
     name: 'knowledge_add',
     description:
-      'Add an entry to the project knowledge base (.neox/knowledge/). Use it to capture domain knowledge verified in this session that will be worth reusing in later ones ' +
+      'Add an entry to the project knowledge base (.mevrel/knowledge/). Use it to capture domain knowledge verified in this session that will be worth reusing in later ones ' +
       '(外部 API 用法、库的坑、团队约定)。条目以 draft 落盘, 由用户 review 后转正。\n' +
       '⚠️ 不要写任务状态/临时计划/本次改动记录 — 那些属于对话历史和 memory, 不属于知识库。',
     parameters: {

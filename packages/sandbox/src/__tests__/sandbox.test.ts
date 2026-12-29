@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import * as path from 'node:path';
-import { tierToPolicy, secretGuards, tierNeedsSandbox, normalizeRoots } from '../policy.js';
+import { tierToPolicy, secretGuards, secretReadGuards, tierNeedsSandbox, normalizeRoots } from '../policy.js';
 import { buildSeatbeltProfile, paramsToArgs } from '../seatbelt.js';
 import { buildBwrapArgs } from '../linux.js';
 import { buildSandboxInvocation } from '../index.js';
@@ -55,6 +55,12 @@ describe('tierToPolicy', () => {
 });
 
 describe('secretGuards', () => {
+  it('protects both generations of commercial and open client credentials', () => {
+    for (const dir of ['.mevrel', '.mevrel-open', '.neox', '.neox-open', '.mevrel-vscode']) {
+      expect(secretGuards('/w', '/h')).toContain('/h/' + dir);
+      expect(secretReadGuards('/h')).toContain('/h/' + dir + '/auth.enc');
+    }
+  });
   it('含 BYOK 密钥 + git 凭据 + git 历史 + registry token', () => {
     const g = secretGuards('/w', '/h');
     expect(g).toContain('/w/.git'); // git 历史 + hooks 逃逸防护

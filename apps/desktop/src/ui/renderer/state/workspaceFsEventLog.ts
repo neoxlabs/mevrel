@@ -47,7 +47,7 @@ function isPathNoise(pathStr: string): boolean {
   if (base === '.DS_Store' || base === 'Thumbs.db' || base === 'desktop.ini') return true;
   /* 命中任一路径段是 node_modules / .git / dist / build 直接跳 */
   for (const p of parts) {
-    if (p === 'node_modules' || p === '.git' || p === '.neox' || p === 'dist' || p === 'build') return true;
+    if (p === 'node_modules' || p === '.git' || p === '.mevrel' || p === '.neox' || p === 'dist' || p === 'build') return true;
   }
   return false;
 }

@@ -62,7 +62,7 @@ export function isInternalHostname(hostname: string): boolean {
 let cache: { at: number; allow: boolean } | null = null;
 const CACHE_MS = 3000;
 
-/** 用户显式放开了内网吗 (~/.neox/config.json → webFetch.allowPrivateNetwork) */
+/** 用户显式放开了内网吗 (~/.mevrel/config.json → webFetch.allowPrivateNetwork) */
 export function allowsPrivateNetwork(): boolean {
   if (cache && Date.now() - cache.at < CACHE_MS) return cache.allow;
   let allow = false;
@@ -86,7 +86,7 @@ function denial(where: string, why: string): FetchTargetDenial {
     code: 'private_network_blocked',
     message: `拒绝访问 ${where}: ${why}。web_fetch 默认不打内网/本机地址 —— `
       + '这类地址不需要凭据就能读到云元数据、内网后台和本地管理端口, 而 URL 可能来自你读过的网页或仓库。'
-      + ' 如果你就是想看本机起的服务, 让用户在 ~/.neox/config.json 里加 '
+      + ' 如果你就是想看本机起的服务, 让用户在 ~/.mevrel/config.json 里加 '
       + '`"webFetch": { "allowPrivateNetwork": true }`。',
   };
 }

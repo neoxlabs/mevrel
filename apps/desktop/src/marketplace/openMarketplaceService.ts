@@ -1,5 +1,6 @@
 import fs from 'node:fs/promises';
 import os from 'node:os';
+import { neoxHome } from '@mevrel/kernel/platform/neoxHome.js';
 import path from 'node:path';
 import { cloud } from '@mevrel/cloud';
 import { installFromPath } from '../plugins/pluginManager.js';
@@ -18,7 +19,7 @@ export class OpenMarketplaceService {
   constructor(
     private readonly sources = new MarketplaceSourceStore(),
     private readonly credentials: MarketplaceCredentialStore = createKeytarMarketplaceCredentialStore(),
-    private readonly cacheDirectory = path.join(os.homedir(), '.neox', 'marketplace-cache'),
+    private readonly cacheDirectory = neoxHome('marketplace-cache'),
     private readonly ledger = new MarketplaceInstallLedger(),
   ) {}
 
@@ -88,7 +89,7 @@ export class OpenMarketplaceService {
     const ability = result.snapshot?.manifest.abilities.find((item) => item.type === type && item.slug === slug);
     if (!ability || !result.snapshot) return { success: false, error: result.error ?? 'Marketplace ability not found' };
     const abilityFiles = await this.readArchiveAbility(source, ability.source.path);
-    const temp = await fs.mkdtemp(path.join(os.tmpdir(), 'neox-marketplace-install-'));
+    const temp = await fs.mkdtemp(path.join(os.tmpdir(), 'mevrel-marketplace-install-'));
     try {
       const abilityDir = path.join(temp, 'ability');
       await fs.mkdir(abilityDir, { recursive: true });

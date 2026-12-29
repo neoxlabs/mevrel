@@ -1,4 +1,5 @@
 
+import { mevrelWorkspacePath } from '@mevrel/kernel/platform/neoxHome.js';
 import * as fs from 'node:fs';
 import * as path from 'node:path';
 import * as os from 'node:os';
@@ -410,8 +411,8 @@ export class SkillRegistry {
    */
   async loadWorkspace(workDir: string): Promise<void> {
     /* 项目里的 .claude/skills 也直接生效 (同为 SKILL.md 格式) —— 仓库提交的技能只写一份,
-     * Claude Code 和 Neox 共用; 不用再「导入」复制一份到 .neox/skills 然后两边各改各的。
-     * 先载它, 再载 .neox/skills: 同名时 Neox 自己那份覆盖。 */
+     * Claude Code 和 Neox 共用; 不用再「导入」复制一份到 .mevrel/skills 然后两边各改各的。
+     * 先载它, 再载 .mevrel/skills: 同名时 Neox 自己那份覆盖。 */
     for (const dir of [path.join(workDir, '.claude', 'skills'), this.getWorkspaceSkillsDir(workDir)]) {
       const skills = await this.loader.loadFromDirectory(dir, 'workspace');
       for (const skill of skills) {
@@ -567,7 +568,7 @@ export class SkillRegistry {
     description: string;
     path: string;
     source: string;
-    /** 同名技能已经在 ~/.neox/skills 里了 */
+    /** 同名技能已经在 ~/.mevrel/skills 里了 */
     alreadyImported: boolean;
     /** 随技能一起过来的东西 —— 导入前让用户看清自己拿到的是什么 */
     assets: { references: number; scripts: number; agents: number; other: number; bytes: number };
@@ -640,7 +641,7 @@ export class SkillRegistry {
    * 获取工作区 skills 目录路径
    */
   getWorkspaceSkillsDir(workDir: string): string {
-    return path.join(workDir, '.neox', 'skills');
+    return mevrelWorkspacePath(workDir, 'skills');
   }
 
   /**
@@ -970,7 +971,7 @@ AI: [技能执行结果]
 // 单例实例
 export const skillRegistry = new SkillRegistry();
 
-/** 一次性迁移: ~/.neox/users/<uid>/skills/ 并回全局 ~/.neox/skills/
+/** 一次性迁移: ~/.mevrel/users/<uid>/skills/ 并回全局 ~/.mevrel/skills/
  *  (同名不覆盖, 全局优先; 并空后删源目录, 幂等)。 */
 let _skillsMigrated = false;
 function migratePerUserSkillsToGlobal(globalDir: string): void {

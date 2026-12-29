@@ -1,4 +1,5 @@
 
+import { mevrelWorkspacePath } from '@mevrel/kernel/platform/neoxHome.js';
 import fs from 'fs/promises';
 import path from 'path';
 
@@ -173,7 +174,7 @@ export function slugifyTopic(topic: string): string {
 }
 
 export function researchDir(workDir: string, slug: string): string {
-  return path.join(workDir, '.neox', 'research', slug);
+  return mevrelWorkspacePath(workDir, 'research', slug);
 }
 
 function ledgerPath(workDir: string, slug: string): string {

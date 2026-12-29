@@ -82,7 +82,7 @@ function projectFacts(workspaceRoot: string, cwdAbs: string): string {
 
 /** 两层目录树, 跳过依赖 / 产物目录 —— 入口在哪个子目录、有没有 venv / node_modules 一眼看清 */
 function tree(dir: string, depth = 2, prefix = ''): string[] {
-  const skip = new Set(['.git', 'node_modules', 'target', 'dist', 'build', '.venv', 'venv', '__pycache__', '.idea', '.next', '.gradle', '.neox']);
+  const skip = new Set(['.git', 'node_modules', 'target', 'dist', 'build', '.venv', 'venv', '__pycache__', '.idea', '.next', '.gradle', '.mevrel', '.neox']);
   let ents: fs.Dirent[] = [];
   try { ents = fs.readdirSync(dir, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name)); } catch { return []; }
   const out: string[] = [];

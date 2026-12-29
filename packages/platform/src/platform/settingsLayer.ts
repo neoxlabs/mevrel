@@ -2,8 +2,8 @@
  * Settings Layer System — 分层配置管理
  *
  * 三层优先级（从低到高）：
- * 1. User — ~/.neox/settings.json（用户全局配置）
- * 2. Workspace — .neox/settings.json（项目工作区配置）
+ * 1. User — ~/.mevrel/settings.json（用户全局配置）
+ * 2. Workspace — .mevrel/settings.json（项目工作区配置）
  * 3. Session — 运行时覆盖（不持久化）
  *
  * 支持：
@@ -13,6 +13,7 @@
  * - Hooks（pre/post tool execution）
  */
 
+import { mevrelWorkspacePath } from '@mevrel/kernel/platform/neoxHome.js';
 import fs from 'fs';
 import path from 'path';
 import os from 'os';
@@ -118,7 +119,7 @@ export class SettingsManager {
     });
 
     // Workspace layer
-    const workspaceFile = path.join(process.cwd(), '.neox', 'settings.json');
+    const workspaceFile = mevrelWorkspacePath(process.cwd(), 'settings.json');
     this.layers.set('workspace', {
       scope: 'workspace',
       data: this.loadFromFile(workspaceFile),

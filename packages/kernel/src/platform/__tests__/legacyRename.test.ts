@@ -7,7 +7,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { renameWithLink, legacyRenamePairs } from '../legacyRename.js';
 
-import { mevrelDataPath } from '../neoxHome.js';
+import { mevrelDataPath, mevrelWorkspacePath } from '../neoxHome.js';
 import { DISTRIBUTION } from '../distribution.js';
 const dirs: string[] = [];
 it('prefers new files and keeps existing legacy databases together with their WAL', () => {
@@ -29,6 +29,17 @@ afterEach(() => { for (const d of dirs.splice(0)) rmSync(d, { recursive: true, f
 const sandbox = () => { const d = mkdtempSync(join(tmpdir(), 'mv-rename-')); dirs.push(d); return d; };
 
 describe('legacyRename', () => {
+  it('selects each workspace entry independently without splitting a knowledge store', () => {
+    const d = sandbox();
+    mkdirSync(join(d, '.neox', 'knowledge'), { recursive: true });
+    mkdirSync(join(d, '.mevrel'));
+    expect(mevrelWorkspacePath(d, 'knowledge', '_meta', 'fts.db')).toBe(join(d, '.neox', 'knowledge', '_meta', 'fts.db'));
+    expect(mevrelWorkspacePath(d, 'settings.json')).toBe(join(d, '.mevrel', 'settings.json'));
+    writeFileSync(join(d, '.neox', 'settings.json'), '{}');
+    expect(mevrelWorkspacePath(d, 'settings.json')).toBe(join(d, '.neox', 'settings.json'));
+    writeFileSync(join(d, '.mevrel', 'settings.json'), '{}');
+    expect(mevrelWorkspacePath(d, 'settings.json')).toBe(join(d, '.mevrel', 'settings.json'));
+  });
   it('never displaces a populated CLI database or user files', () => {
     const d = sandbox();
     const from = join(d, 'old');

@@ -46,7 +46,7 @@ export async function handleSessionProcessRouting(
             { label: L('接着之前的会话', 'Resume a session'), value: 'ls' },
             { label: L('新会话', 'New session'), value: 'new' },
             { label: L('当前会话详情', 'Current session info'), value: 'info' },
-            { label: L('导出当前会话', 'Export this session'), value: 'export', description: L('存到 ~/.neox/exports (JSON)', 'Saved to ~/.neox/exports (JSON)') },
+            { label: L('导出当前会话', 'Export this session'), value: 'export', description: L('存到 ~/.mevrel/exports (JSON)', 'Saved to ~/.mevrel/exports (JSON)') },
           ], 'ls');
         } catch { return true; }
         if (!sub) return true;

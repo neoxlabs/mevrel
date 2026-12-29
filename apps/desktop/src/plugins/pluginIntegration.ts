@@ -10,6 +10,7 @@
 import * as fs from 'fs/promises';
 import * as path from 'path';
 import type { PluginInjectors } from './pluginLoader.js';
+import { neoxHome } from '@mevrel/kernel/platform/neoxHome.js';
 import type { PluginHookConfig, PluginManifest, InstalledPlugin } from '@mevrel/platform/shared/plugin-types.js';
 import type { Tool } from '@mevrel/kernel/types/index.js';
 import { toolPackRegistry } from '@mevrel/core/tools/packs/toolPack.js';
@@ -182,7 +183,7 @@ export function createPluginInjectors(options?: {
     // ========================================================================
     async loadMcpServer(serverId: string, config: any, pluginName: string): Promise<void> {
       // MCP 配置写入全局 config，MCP Manager 会在下次启动时读取
-      const configPath = path.join(process.env.HOME || '~', '.neox', 'mcp-servers.json');
+      const configPath = neoxHome('mcp-servers.json');
       let mcpConfig: Record<string, any> = {};
       try {
         const raw = await fs.readFile(configPath, 'utf-8');

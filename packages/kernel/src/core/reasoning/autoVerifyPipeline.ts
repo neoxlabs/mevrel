@@ -15,6 +15,7 @@
  * - 90% 的价值在于"有没有编译错误"，不需要完整的 IDE 功能
  */
 
+import { mevrelWorkspacePath } from '../../platform/neoxHome.js';
 import { execSync } from 'child_process';
 import path from 'path';
 import fs from 'fs';
@@ -199,7 +200,7 @@ export class AutoVerifyPipeline {
     private enabled: boolean = true;
     private projectDetectionDone: boolean = false;
     private availableVerifiers: LanguageVerifier[] = [];
-    /** P2-7: 项目声明的验证命令 (.neox/settings.json "verify"); 非空时对匹配文件替代内置验证 */
+    /** P2-7: 项目声明的验证命令 (.mevrel/settings.json "verify"); 非空时对匹配文件替代内置验证 */
     private projectCommands: ProjectVerifyCommand[] = [];
     private lastProjectRunTime: Map<string, number> = new Map();
     private lastVerifiedFingerprint: Map<string, string> = new Map();
@@ -231,7 +232,7 @@ export class AutoVerifyPipeline {
 
         /* P2-7: 项目声明的验证命令 — 存在时优先于内置验证器, 且允许在无内置验证器的项目启用 */
         try {
-            const settingsPath = path.join(this.workDir, '.neox', 'settings.json');
+            const settingsPath = mevrelWorkspacePath(this.workDir, 'settings.json');
             if (fs.existsSync(settingsPath)) {
                 const parsed = JSON.parse(fs.readFileSync(settingsPath, 'utf-8'));
                 this.projectCommands = parseProjectVerifyConfig(parsed?.verify);

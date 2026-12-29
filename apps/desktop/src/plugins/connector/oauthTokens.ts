@@ -7,7 +7,7 @@
  *   secret 只从环境变量或 ~/.neox-secrets/*.env 读，不进插件清单。
  */
 
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { join } from 'node:path';
 import type { ConnectorOAuth2Auth } from '@mevrel/platform/shared/plugin-connector.js';
@@ -51,7 +51,10 @@ export function parseDotEnv(raw: string): Record<string, string> {
 }
 
 function secretsDir(): string {
-  return process.env.NEOX_SECRETS_DIR?.trim() || join(homedir(), '.neox-secrets');
+  const current = join(homedir(), '.mevrel-secrets');
+  const legacy = join(homedir(), '.neox-secrets');
+  return process.env.MEVREL_SECRETS_DIR?.trim() || process.env.NEOX_SECRETS_DIR?.trim()
+    || (!existsSync(current) && existsSync(legacy) ? legacy : current);
 }
 
 function readSecretEnvFile(filename: string): Record<string, string> {

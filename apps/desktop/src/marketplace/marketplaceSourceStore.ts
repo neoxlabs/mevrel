@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import os from 'node:os';
+import { neoxHome } from '@mevrel/kernel/platform/neoxHome.js';
 import { normalizeGitHubRepository, validateMarketplaceRef } from './marketplaceSourceUrl.js';
 
 export interface MarketplaceSource {
@@ -39,7 +39,7 @@ export class MarketplaceSourceStore {
   private readonly env: NodeJS.ProcessEnv;
 
   constructor(options: MarketplaceSourceStoreOptions = {}) {
-    this.filePath = options.filePath ?? path.join(os.homedir(), '.neox', 'marketplace-sources.json');
+    this.filePath = options.filePath ?? neoxHome('marketplace-sources.json');
     this.now = options.now ?? (() => new Date());
     this.env = options.env ?? process.env;
   }

@@ -38,7 +38,7 @@ function isCodeExecConfigPath(lowerSegs: string[]): boolean {
       /* 子模块自己的 .git/modules/<name>/{config,hooks} 是同一件事 */
       if (rest[0] === 'modules' && (rest.includes('hooks') || rest[rest.length - 1] === 'config')) return true;
     }
-    if (lowerSegs[i] === '.neox') {
+    if (['.mevrel', '.mevrel-open', '.neox', '.neox-open'].includes(lowerSegs[i]!)) {
       if (rest.length === 1 && ['settings.json', 'settings.local.json', 'mcp.json', 'config.json'].includes(rest[0]!)) return true;
       if (rest[0] === 'hooks') return true;
     }

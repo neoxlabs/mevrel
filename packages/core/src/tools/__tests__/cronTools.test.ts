@@ -201,7 +201,7 @@ describe('durable cron 落盘', () => {
     expect(res.error, res.error).toBeUndefined();
     expect(res.id).toBeTruthy();
 
-    const file = join(tmp, '.neox', 'scheduled_tasks.json');
+    const file = join(tmp, '.mevrel', 'scheduled_tasks.json');
     expect(existsSync(file), '文件必须真的落在钉住的工作区里').toBe(true);
     const onDisk = JSON.parse(readFileSync(file, 'utf-8'));
     expect(onDisk).toHaveLength(1);
@@ -238,7 +238,7 @@ describe('durable cron 落盘', () => {
   it('session job 不落盘, 不受工作区影响', async () => {
     setCronWorkspaceRoot(tmp);
     await createJob('*/10 * * * *', '内存任务');
-    expect(existsSync(join(tmp, '.neox', 'scheduled_tasks.json'))).toBe(false);
+    expect(existsSync(join(tmp, '.mevrel', 'scheduled_tasks.json'))).toBe(false);
     expect(listAllCronJobs()).toHaveLength(1);
   });
 });

@@ -2,15 +2,15 @@
  * SkillInstallManager — K4-MVP 单测.
  *
  *   覆盖:
- *     - install: 下载 + 写 SKILL.md + 写 .neox-skill.json, 默认 trustLevel='limited'
+ *     - install: 下载 + 写 SKILL.md + 写 .mevrel-skill.json, 默认 trustLevel='limited'
  *     - install: 重复装同 skillId → already_exists
  *     - update:  version 不变 → up_to_date; version 变 → updated, trustLevel 保留
  *     - uninstall: rm -rf, listInstalled 不再列
  *     - trust / untrust: 切换 trustLevel + trustedAt
- *     - listInstalled: 扫所有 .neox-skill.json
+ *     - listInstalled: 扫所有 .mevrel-skill.json
  *
  *   fetch mock: 用 vi.stubGlobal 替换 global.fetch, 不发真网络.
- *   fs mock: 用 tempDir + 重定向 ~/.neox/skills/ 到 tempDir.
+ *   fs mock: 用 tempDir + 重定向 ~/.mevrel/skills/ 到 tempDir.
  */
 
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
@@ -21,7 +21,7 @@ import { SkillInstallManager } from '../installManager.js';
 /* 路径别再写死 —— 跟着 kernel 那个唯一真相源走, 换发行版不用改测试 */
 import { NEOX_HOME_DIRNAME } from '@mevrel/kernel/platform/neoxHome.js';
 
-/* 把 ~/.neox/skills/ 重定向到临时 tempDir, 跑完干掉. */
+/* 把 ~/.mevrel/skills/ 重定向到临时 tempDir, 跑完干掉. */
 let tempHomeBackup: string | undefined;
 let tempDir: string;
 
@@ -81,7 +81,7 @@ afterEach(() => {
 });
 
 describe('SkillInstallManager.install', () => {
-  it('成功下载 + 写 SKILL.md + 写 .neox-skill.json, trustLevel 默认 limited', async () => {
+  it('成功下载 + 写 SKILL.md + 写 .mevrel-skill.json, trustLevel 默认 limited', async () => {
     mockFetchOnce(VALID_SKILL_MD_V1);
     const mgr = new SkillInstallManager();
     const r = await mgr.install('https://example.com/test.md');
@@ -97,7 +97,7 @@ describe('SkillInstallManager.install', () => {
     /* 检查盘上文件 */
     const skillDir = path.join(tempDir, NEOX_HOME_DIRNAME, 'skills', 'my-test');
     expect(fs.existsSync(path.join(skillDir, 'SKILL.md'))).toBe(true);
-    expect(fs.existsSync(path.join(skillDir, '.neox-skill.json'))).toBe(true);
+    expect(fs.existsSync(path.join(skillDir, '.mevrel-skill.json'))).toBe(true);
   });
 
   it('显式传 trustLevel: trusted → 写 meta 的 trustLevel = trusted + trustedAt', async () => {
@@ -295,7 +295,7 @@ describe('SkillInstallManager.install — A3 local path', () => {
 });
 
 describe('SkillInstallManager.listInstalled', () => {
-  it('扫 ~/.neox/skills/ 下所有 .neox-skill.json', async () => {
+  it('扫 ~/.mevrel/skills/ 下所有 .mevrel-skill.json', async () => {
     mockFetchOnce(VALID_SKILL_MD_V1);
     const mgr = new SkillInstallManager();
     await mgr.install('https://example.com/test.md');
@@ -329,8 +329,8 @@ describe('SkillInstallManager — user / workspace 两处按实际位置定位',
     await mgr.install('https://example.com/test.md');  /* 默认 target=user */
 
     /* 目录确实不在工作区里 —— 这正是老逻辑找不到它的原因 */
-    const wsMeta = path.join(workDir, '.neox', 'skills', 'my-test', '.neox-skill.json');
-    const userMeta = path.join(tempDir, NEOX_HOME_DIRNAME, 'skills', 'my-test', '.neox-skill.json');
+    const wsMeta = path.join(workDir, '.mevrel', 'skills', 'my-test', '.mevrel-skill.json');
+    const userMeta = path.join(tempDir, NEOX_HOME_DIRNAME, 'skills', 'my-test', '.mevrel-skill.json');
     expect(fs.existsSync(wsMeta)).toBe(false);
 
     expect(await mgr.trust('my-test', { workDir })).toEqual({ success: true });
@@ -352,7 +352,7 @@ describe('SkillInstallManager — user / workspace 两处按实际位置定位',
     const mgr = new SkillInstallManager();
     const r = await mgr.install('https://example.com/test.md', { target: 'workspace', workDir });
     expect(r.success).toBe(true);
-    const wsMeta = path.join(workDir, '.neox', 'skills', 'my-test', '.neox-skill.json');
+    const wsMeta = path.join(workDir, '.mevrel', 'skills', 'my-test', '.mevrel-skill.json');
     expect(fs.existsSync(wsMeta)).toBe(true);
     /* user 级没有它 */
     expect(fs.existsSync(path.join(tempDir, NEOX_HOME_DIRNAME, 'skills', 'my-test'))).toBe(false);
@@ -361,7 +361,7 @@ describe('SkillInstallManager — user / workspace 两处按实际位置定位',
     expect(await mgr.trust('my-test', { workDir })).toEqual({ success: true });
     expect(JSON.parse(fs.readFileSync(wsMeta, 'utf-8')).trustLevel).toBe('trusted');
     expect(await mgr.uninstall('my-test', { workDir })).toEqual({ success: true });
-    expect(fs.existsSync(path.join(workDir, '.neox', 'skills', 'my-test'))).toBe(false);
+    expect(fs.existsSync(path.join(workDir, '.mevrel', 'skills', 'my-test'))).toBe(false);
   });
 
   it('两处都装了同名 → 取工作区那份 (注册表里工作区覆盖用户级)', async () => {
@@ -374,12 +374,12 @@ describe('SkillInstallManager — user / workspace 两处按实际位置定位',
     const trusted = await mgr.trust('my-test', { workDir });
     expect(trusted).toEqual({ success: true });
     /* 写的是工作区那份 —— 用户看到的就是它 */
-    expect(JSON.parse(fs.readFileSync(path.join(workDir, '.neox', 'skills', 'my-test', '.neox-skill.json'), 'utf-8')).trustLevel).toBe('trusted');
-    expect(JSON.parse(fs.readFileSync(path.join(tempDir, NEOX_HOME_DIRNAME, 'skills', 'my-test', '.neox-skill.json'), 'utf-8')).trustLevel).toBe('limited');
+    expect(JSON.parse(fs.readFileSync(path.join(workDir, '.mevrel', 'skills', 'my-test', '.mevrel-skill.json'), 'utf-8')).trustLevel).toBe('trusted');
+    expect(JSON.parse(fs.readFileSync(path.join(tempDir, NEOX_HOME_DIRNAME, 'skills', 'my-test', '.mevrel-skill.json'), 'utf-8')).trustLevel).toBe('limited');
   });
 
   it('工作区已有同名技能时, 拒绝再装一份到 user 级 (装上也会被盖住 / 看不见)', async () => {
-    const wsSkillDir = path.join(workDir, '.neox', 'skills', 'my-test');
+    const wsSkillDir = path.join(workDir, '.mevrel', 'skills', 'my-test');
     fs.mkdirSync(wsSkillDir, { recursive: true });
     fs.writeFileSync(path.join(wsSkillDir, 'SKILL.md'), VALID_SKILL_MD_V1);
 

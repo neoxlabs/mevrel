@@ -1,6 +1,6 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import os from 'node:os';
+import { neoxHome } from '@mevrel/kernel/platform/neoxHome.js';
 
 export interface MarketplaceInstallRecord {
   sourceId: string;
@@ -13,7 +13,7 @@ export interface MarketplaceInstallRecord {
 }
 
 export class MarketplaceInstallLedger {
-  constructor(private readonly filePath = path.join(os.homedir(), '.neox', 'marketplace-install-ledger.json')) {}
+  constructor(private readonly filePath = neoxHome('marketplace-install-ledger.json')) {}
 
   async list(): Promise<MarketplaceInstallRecord[]> {
     try {

@@ -1,4 +1,5 @@
 
+import { mevrelWorkspacePath } from '@mevrel/kernel/platform/neoxHome.js';
 import type { Tool } from '@mevrel/kernel/types/index.js';
 import { cliLogger } from '@mevrel/kernel/platform/cliLogger.js';
 import { markToolFailure as fail } from '@mevrel/kernel/core/types/toolResult.js';
@@ -48,7 +49,7 @@ export function createUnifiedMemoryTool(deps: MemoryToolDeps): Tool {
     description:
       'Unified memory tool. Four operations:\n' +
       '- read: read project memory and module context\n' +
-      '- write: save durable knowledge to .neox/memory/ (one file per topic)\n' +
+      '- write: save durable knowledge to .mevrel/memory/ (one file per topic)\n' +
       '- search: search memory by keyword\n' +
       '- update_project: update project context\n\n' +
       '⚠️ Write rule: only save knowledge that stays valuable across sessions (project facts, coding conventions, debugging lessons, user preferences).\n' +
@@ -175,7 +176,7 @@ async function handleRead(deps: MemoryToolDeps, params: Record<string, any>): Pr
           sections.push(`📄 项目记忆 (${v2.projectSource})\n${v2.project}`);
         }
       } else {
-        sections.push('📄 项目记忆: 无 (.neox/project.md 不存在，可用 /init 生成)');
+        sections.push('📄 项目记忆: 无 (.mevrel/project.md 不存在，可用 /init 生成)');
       }
     } catch {
       sections.push('📄 项目记忆: 加载失败');
@@ -250,7 +251,7 @@ async function handleWrite(deps: MemoryToolDeps, params: Record<string, any>): P
   const topicFile = `${topic}.md`;
 
   try {
-    const memoryDir = path.join(deps.workDir, '.neox', 'memory');
+    const memoryDir = mevrelWorkspacePath(deps.workDir, 'memory');
     await fs.mkdir(memoryDir, { recursive: true });
 
     // 写入主题文件（追加）
@@ -387,7 +388,7 @@ async function handleUpdateProject(deps: MemoryToolDeps, params: Record<string, 
   const append = params.append as boolean ?? false;
 
   try {
-    const memoryDir = path.join(deps.workDir, '.neox', 'memory');
+    const memoryDir = mevrelWorkspacePath(deps.workDir, 'memory');
     await fs.mkdir(memoryDir, { recursive: true });
     const newPath = path.join(memoryDir, 'project-context.md');
 
@@ -402,7 +403,7 @@ async function handleUpdateProject(deps: MemoryToolDeps, params: Record<string, 
     await updateMemoryIndex(memoryDir, 'project-context', content.substring(0, 100));
 
     try {
-      const oldPath = path.join(deps.workDir, '.neox', 'project.md');
+      const oldPath = mevrelWorkspacePath(deps.workDir, 'project.md');
       if (append) {
         const existing = await fs.readFile(oldPath, 'utf-8').catch(() => '');
         await fs.writeFile(oldPath, existing + '\n' + content, 'utf-8');
@@ -411,7 +412,7 @@ async function handleUpdateProject(deps: MemoryToolDeps, params: Record<string, 
       }
     } catch { /* 旧路径写入失败不阻塞 */ }
 
-    return `✓ 项目记忆已${append ? '追加' : '更新'}: .neox/memory/project-context.md`;
+    return `✓ 项目记忆已${append ? '追加' : '更新'}: .mevrel/memory/project-context.md`;
   } catch (error: any) {
     return fail(`✗ 更新失败: ${error.message}`);
   }

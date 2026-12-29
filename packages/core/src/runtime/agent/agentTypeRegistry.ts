@@ -1,4 +1,5 @@
 
+import { mevrelWorkspacePath } from '@mevrel/kernel/platform/neoxHome.js';
 import * as fs from 'fs';
 import * as path from 'path';
 import * as os from 'os';
@@ -359,7 +360,7 @@ export class AgentTypeRegistry {
     await this.loadFromDirectory(userDir, 'user');
 
     if (workDir) {
-      const workspaceDir = path.join(workDir, '.neox', 'agents');
+      const workspaceDir = mevrelWorkspacePath(workDir, 'agents');
       await this.loadFromDirectory(workspaceDir, 'workspace');
     }
     /* 目录里一个文件都没有时 loadFromDirectory 不会 register, 也就不会 publish;
@@ -369,7 +370,7 @@ export class AgentTypeRegistry {
 
   /** 目录热加载 —— 跟 skills 同一套做法 (见 skills/registry.ts 的 watch)。
    *
-   *  改一次 .neox/agents/auditor.md 就要重启一次应用, 等于没人会去调它。
+   *  改一次 .mevrel/agents/auditor.md 就要重启一次应用, 等于没人会去调它。
    *  角色文件本来就是要反复试出来的: 改一句提示、换个模型、收一收工具集,
    *  每次都重启的话第二次就没人改了。 */
   watch(workDir?: string): void {
@@ -377,7 +378,7 @@ export class AgentTypeRegistry {
     this.watchWorkDir = workDir;
     const dirs = [
       path.join(os.homedir(), NEOX_HOME_DIRNAME, 'agents'),
-      ...(workDir ? [path.join(workDir, '.neox', 'agents')] : []),
+      ...(workDir ? [mevrelWorkspacePath(workDir, 'agents')] : []),
     ];
     for (const dir of dirs) {
       if (!fs.existsSync(dir)) continue;

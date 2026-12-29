@@ -406,7 +406,7 @@ export function formatProjectContextPrompt(ctx: ProjectContext, language: 'zh' |
 
 /** 要忽略的目录 */
 const IGNORE_DIRS = new Set([
-    'node_modules', '.git', '.neox', '__pycache__', '.next', '.nuxt',
+    'node_modules', '.git', '.mevrel', '.neox', '__pycache__', '.next', '.nuxt',
     'dist', 'build', 'out', '.cache', 'coverage', '.idea', '.vscode',
     'vendor', 'target', '.svelte-kit', '.output', '.turbo', 'venv',
     '.venv', 'env', '.env', '.tox', 'egg-info', '.eggs',

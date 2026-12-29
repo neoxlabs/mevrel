@@ -116,7 +116,7 @@ const DEFAULT_IGNORE: string[] = [
   '.venv',
   'venv',
   '.DS_Store',
-  '.neox',
+  '.mevrel', '.neox',
   'reverse',         // IDEA 源码逆向目录（几十万文件）
   'vendor',          // Monaco/VSCode fork 源码（不是我们的代码）
   'prebuilds',

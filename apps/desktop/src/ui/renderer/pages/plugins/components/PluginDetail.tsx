@@ -165,8 +165,8 @@ export const PluginDetail: React.FC<PluginDetailProps> = ({
     if (typeof hp !== 'string' || !/^https:\/\//.test(hp)) return null;
     try {
       const u = new URL(hp);
-      if (u.hostname === 'neox-dev.com' || u.hostname.endsWith('.neox-dev.com')) {
-        u.hostname = u.hostname.replace(/neox-dev\.com$/, 'mevrel.com');
+      if (/(^|\.)(?:neox-dev|mentonte)\.com$/.test(u.hostname)) {
+        u.hostname = u.hostname.replace(/(?:neox-dev|mentonte)\.com$/, 'mevrel.com');
       }
       return { href: u.toString(), host: u.hostname };
     } catch { return null; }

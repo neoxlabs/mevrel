@@ -1,7 +1,7 @@
 /**
  * ModuleContext — 模块上下文生成器
  *
- * 扫描项目目录结构，用 LLM 生成每个模块的上下文文件到 .neox/modules/*.md
+ * 扫描项目目录结构，用 LLM 生成每个模块的上下文文件到 .mevrel/modules/*.md
  * 支持三种模式：
  *   - project: 只生成 project.md
  *   - deep: project.md + 所有模块
@@ -43,13 +43,13 @@ export interface InitResult {
 // 常量
 // ============================================================================
 
-const NEOX_DIR = '.neox';
+const NEOX_DIR = '.mevrel';
 const MODULES_DIR = 'modules';
 const PROJECT_MD = 'project.md';
 
 /** 忽略的目录 */
 const IGNORE_DIRS = new Set([
-  'node_modules', '.git', '.neox', 'dist', 'build', 'out', 'coverage',
+  'node_modules', '.git', '.mevrel', '.neox', 'dist', 'build', 'out', 'coverage',
   '.next', '.nuxt', '.svelte-kit', '__pycache__', '.venv', 'venv',
   'target', 'vendor', '.idea', '.vscode', '.cache', 'tmp', 'temp',
 ]);
@@ -76,7 +76,7 @@ export async function runInit(options: InitOptions): Promise<InitResult> {
   const { workDir, scope } = options;
   const result: InitResult = { projectMdPath: null, modulePaths: [], errors: [] };
 
-  // 确保 .neox 目录存在
+  // 确保 .mevrel 目录存在
   const neoxDir = path.join(workDir, NEOX_DIR);
   await fs.mkdir(neoxDir, { recursive: true });
 

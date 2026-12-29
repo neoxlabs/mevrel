@@ -247,7 +247,7 @@ async function buildFallbackTree(
 
   const IGNORE_DIRS = new Set([
     'node_modules', '.git', 'dist', 'build', '.next', '__pycache__',
-    'target', 'vendor', '.neox', 'coverage', '.turbo',
+    'target', 'vendor', '.mevrel', '.neox', 'coverage', '.turbo',
   ]);
 
   const lines: string[] = [];

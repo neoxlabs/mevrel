@@ -7,11 +7,12 @@
  *     喂 FTS5 unicode61 — 索引与查询同规则, 保证词法命中一致
  *   · 增量: 按 change_sig (卡片=内容哈希 / 文档=mtime:size:fileId) 只重建变化条目,
  *     文本抽取 (pdftotext 等) 也只对变化文档发生
- *   · 磁盘: {workspace}/.neox/knowledge/_meta/fts.db (`_` 前缀不被 loader 扫);
+ *   · 磁盘: {workspace}/.mevrel/knowledge/_meta/fts.db (`_` 前缀不被 loader 扫);
  *     snippet 源存每条前 16KB, 万条 ≈ 一百多 MB 磁盘, 零 RAM 常驻
  *   · FTS5 不可用 (罕见的裁剪 sqlite) → open 抛错, 调用方回退 in-memory BM25
  */
 
+import { mevrelWorkspacePath } from '@mevrel/kernel/platform/neoxHome.js';
 import * as path from 'node:path';
 import type Database from 'better-sqlite3';
 import { openAuxiliaryDatabase } from '@mevrel/platform/platform/database.js';
@@ -237,5 +238,5 @@ export class KnowledgeFtsIndex {
 }
 
 export function ftsIndexPathFor(workDir: string): string {
-  return path.join(workDir, '.neox', 'knowledge', '_meta', 'fts.db');
+  return mevrelWorkspacePath(workDir, 'knowledge', '_meta', 'fts.db');
 }
