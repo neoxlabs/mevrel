@@ -1,0 +1,32 @@
+# Meta Muse Glimmer 1.5
+#
+# 官方规格 (2026-12-18 Apache 2.0 开源发布, 2026-12-28 核对):
+#   · 30B 稠密视觉语言模型，1M 上下文，面向代码与本地消费级硬件 Agent 优化。
+id: muse-glimmer-1.5
+display_name: Muse Glimmer 1.5
+family: muse
+vendor: Meta
+released: 2026-12-18
+availability: ga
+
+context_window: 1000000
+max_output_tokens: 65536
+
+upstream_slugs:
+  prov_openrouter: meta/muse-glimmer-1.5
+
+capabilities:
+  vision: true
+  tool_use: true
+  reasoning_blocks: true
+  thinking:
+    supported: false
+  prompt_cache:
+    supported: true
+    type: openai-prompt-cache
+
+pricing:
+  input_per_mtok: 0.05
+  cached_input_per_mtok: 0.01
+  output_per_mtok: 0.20
+  currency: USD

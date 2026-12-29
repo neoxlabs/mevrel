@@ -1,0 +1,36 @@
+{
+  "name": "@mevrel/orch",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Mevrel Orch —— 把本机的 Codex / Claude Code / Kimi… 接成 Mevrel 的对话引擎。共享代码不许 import 这里; 只经注册点 (tryImport) 接入, 纯净版删掉本目录即可。",
+  "type": "module",
+  "license": "AGPL-3.0-only",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc --project tsconfig.build.json",
+    "typecheck": "tsc --noEmit --project tsconfig.build.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@mevrel/harness": "0.1.0"
+  },
+  "optionalDependencies": {
+    "@anthropic-ai/claude-agent-sdk": "^0.3.332"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/neoxlabs/mevrel.git",
+    "directory": "packages/orch"
+  },
+  "homepage": "https://github.com/neoxlabs/mevrel"
+}

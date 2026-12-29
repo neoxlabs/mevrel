@@ -1,0 +1,41 @@
+# MiniMax-M3 (2026-05-31 发布; 12-11 补 yaml)
+#
+#   · 1M 上下文。思考默认开; thinking 可取 disabled / adaptive —— 给开关两档。
+#   · reasoning_effort 只对 M3.1-Flash 生效, M3 不发。
+#   · reasoning_split:true → 思考走 reasoning_content (false 时混在 content 的 <think> 里, 我们不解析那种)。
+#     「开」档只发 reasoning_split, 不额外发 thinking 字段 (缺省就是开, 少发一个字段少一个 400 的机会)。
+# 价格 (官方标准档, ≤512K 输入): $0.30 入 / $1.20 出 / $0.06 缓存 每百万; >512K 翻倍。
+id: minimax-m3
+display_name: MiniMax M3
+family: minimax
+released: 2026-05-31
+availability: ga
+
+context_window: 1000000
+max_output_tokens: 131072
+
+upstream_slugs:
+  prov_openrouter: minimax/minimax-m3
+
+capabilities:
+  vision: true
+  tool_use: true
+  reasoning_blocks: true
+  thinking:
+    supported: true
+    field: thinking
+    default_level: on
+  reasoning_effort:
+    supported: false
+  prompt_cache:
+    supported: false
+
+effort_map:
+  off: { thinking: { type: disabled }, reasoning_split: true }
+  on:  { reasoning_split: true }
+
+pricing:
+  input_per_mtok: 0.30
+  cached_input_per_mtok: 0.06
+  output_per_mtok: 1.20
+  currency: USD

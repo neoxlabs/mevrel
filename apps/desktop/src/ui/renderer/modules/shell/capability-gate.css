@@ -1,0 +1,24 @@
+/* 权限提示 (CapabilityGate / CapabilityNotice, V-4): 一句人话 + 一个按钮; 弹入只动 transform / opacity */
+.nx-capgate {
+  display: flex; align-items: center; gap: 12px; margin: 10px 18px; padding: 10px 12px 10px 14px; border-radius: 11px;
+  background: color-mix(in srgb, var(--clay-blue, #2f6bff) 7%, transparent);
+  font-size: 13px; line-height: 1.5; color: var(--neox-fg-primary);
+  animation: nx-capgate-in 240ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+.nx-capgate[data-status="exhausted"] { background: color-mix(in srgb, #e08a2a 10%, transparent); }
+.nx-capgate__text { flex: 1; min-width: 0; }
+.nx-capgate__btn {
+  flex: none; height: 28px; padding: 0 14px; border: 0; border-radius: 8px; background: var(--neox-fg-primary, #2b2620);
+  color: var(--neox-bg-card, #fff); font: inherit; font-size: 13px; cursor: pointer; transition: transform 160ms cubic-bezier(0.2, 0.9, 0.3, 1.4);
+}
+.nx-capgate__btn:active { transform: scale(0.96); }
+.nx-capgate.is-compact { margin: 6px 0; padding: 6px 8px 6px 10px; font-size: 12px; }
+.nx-capgate.is-compact .nx-capgate__btn { height: 24px; padding: 0 10px; font-size: 12px; }
+/* 模式撤权 (ModeEntitlementGuard): 顶部居中一条, 可关; 会话输入框上方同款窄条 */
+.nx-modelock-banner { position: fixed; top: 52px; left: 50%; z-index: 8000; transform: translateX(-50%); width: min(560px, calc(100vw - 48px)); pointer-events: none; }
+.nx-modelock-banner__card { margin: 0; pointer-events: auto; background: var(--neox-bg-card, #fff); box-shadow: 0 10px 30px rgba(30, 20, 10, 0.16), 0 0 0 1px var(--neox-line-soft, rgba(60, 45, 25, 0.08)); }
+.nx-modelock-banner__x { flex: none; width: 24px; height: 24px; border: 0; border-radius: 6px; background: none; color: var(--neox-fg-hint); font-size: 16px; line-height: 1; cursor: pointer; }
+.nx-modelock-banner__x:hover { color: var(--neox-fg-primary); background: var(--neox-bg-hover, rgba(60, 45, 25, 0.06)); }
+.nx-modelock { margin: 0 0 8px; }
+@keyframes nx-capgate-in { from { opacity: 0; transform: translateY(-4px) scale(0.98); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .nx-capgate { animation: none; } }

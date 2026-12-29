@@ -1,0 +1,41 @@
+# Gemini 3.8 Flash
+#
+# 官方规格 (2026-09 发布, 2026-12-28 核对):
+#   · 1,048,576 token 上下文 / 65,536 最大输出，支持文本/图像/音频/视频。
+#   · thinking_level 三档 low / medium / high (不支持 minimal)，默认 high。
+#   · 2027-01-01 起标准价 $1.50 入 / $7.50 出 (促销期 $0.75 / $3.75)。
+id: gemini-3.8-flash
+display_name: Gemini 3.8 Flash
+family: gemini
+released: 2026-09
+availability: ga
+
+context_window: 1048576
+max_output_tokens: 65536
+
+upstream_slugs:
+  prov_openrouter: google/gemini-3.8-flash
+
+capabilities:
+  vision: true
+  tool_use: true
+  reasoning_blocks: true
+  thinking:
+    supported: true
+    field: thinking_config
+    default_level: high
+  prompt_cache:
+    supported: true
+    type: gemini-context-cache
+  search_grounding_supported: true
+
+effort_map:
+  low:    { thinking_config: { thinking_level: low } }
+  medium: { thinking_config: { thinking_level: medium } }
+  high:   { thinking_config: { thinking_level: high } }
+
+pricing:
+  input_per_mtok: 1.50
+  cached_input_per_mtok: 0.15
+  output_per_mtok: 7.50
+  currency: USD

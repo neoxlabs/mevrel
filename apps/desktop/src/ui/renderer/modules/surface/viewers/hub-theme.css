@@ -1,0 +1,52 @@
+/**
+ * Agent Hub 两套主题的变量 (11-28 定稿, 设计稿 docs/internal/design/neox/agent-hub/redesign.html):
+ *   暖纸 = 浅色 (默认)     黑玻璃 = data-theme="dark" (obsidian 皮肤: 单色磨砂, 颜色只留给状态)
+ * 同一套组件只靠这些变量换皮。挂在 :root 上 (不是 .nx-hub-wrap) —— 菜单 / 提示卡挂在 body 上也拿得到。
+ * 名字统一 --hb-*, 不跟全局 --neox-* 撞。
+ */
+:root {
+  --hb-panel: #f8f6f2;
+  --hb-ink: #1b1917; --hb-ink2: #4b4640; --hb-ink3: #7c766d; --hb-ink4: #a8a299;
+  --hb-line: rgba(28, 25, 23, .065); --hb-line2: rgba(28, 25, 23, .11);
+  --hb-chip: rgba(28, 25, 23, .055); --hb-seg-track: rgba(28, 25, 23, .055); --hb-seg-on: #ffffff;
+  --hb-raise: rgba(255, 255, 255, .82); --hb-hov: rgba(28, 25, 23, .035);
+  --hb-ok: #348a5b; --hb-ok2: #6eb389; --hb-warn: #b7791f; --hb-bad: #c53d36; --hb-run: #2563eb; --hb-up: #2f855a; --hb-link: #2563eb;
+  /* 每家固定颜色 (跟家走, 不跟名次) */
+  --hb-c-claude: #c8714a; --hb-c-agy: #5a7ed4; --hb-c-codex: #3f957a; --hb-c-neox: #8a6dc6; --hb-c-rest: #b9b0a3;
+  /* 面: 分组卡片 / 浮层 / logo 方片 */
+  --hb-plate: rgba(255, 255, 255, .72);
+  --hb-plate-ring: inset 0 1px 0 rgba(255, 255, 255, .94), 0 0 0 .5px rgba(28, 25, 23, .085), 0 4px 16px -10px rgba(28, 25, 23, .12);
+  --hb-pop: #fffefc; --hb-pop-ring: 0 0 0 .5px rgba(28, 25, 23, .12), 0 2px 6px rgba(28, 25, 23, .05), 0 16px 36px -12px rgba(28, 25, 23, .28); --hb-pop-blur: blur(20px) saturate(150%);
+  --hb-tile: #ffffff; --hb-tile-ring: 0 0 0 .5px rgba(28, 25, 23, .09), 0 1px 2px rgba(28, 25, 23, .05);
+  --hb-pri-fg: #ffffff; --hb-pri-bg: linear-gradient(#2c2a27, #181715);
+}
+/* 白玻璃 (Frost): 全面切换冷中性 Slate 体系，彻底消除暖陶灰棕与冷雾白底色打架 */
+html:root[data-theme-skin='frost'][data-theme='light'] {
+  --hb-panel: rgba(255, 255, 255, .76);
+  --hb-ink: #0f172a; --hb-ink2: #334155; --hb-ink3: #64748b; --hb-ink4: #94a3b8;
+  --hb-line: rgba(15, 23, 42, .06); --hb-line2: rgba(15, 23, 42, .1);
+  --hb-chip: rgba(15, 23, 42, .05); --hb-seg-track: rgba(15, 23, 42, .055); --hb-seg-on: #ffffff;
+  --hb-raise: rgba(255, 255, 255, .82); --hb-hov: rgba(15, 23, 42, .034);
+  --hb-plate: rgba(255, 255, 255, .72);
+  --hb-plate-ring: inset 0 1px 0 rgba(255, 255, 255, .96), 0 0 0 .5px rgba(15, 23, 42, .075), 0 8px 24px -12px rgba(15, 23, 42, .1);
+  --hb-tile: #ffffff;
+  --hb-tile-ring: 0 0 0 .5px rgba(15, 23, 42, .085), 0 1px 2px rgba(15, 23, 42, .05);
+  --hb-pop: rgba(255, 255, 255, .92); --hb-pop-blur: blur(24px) saturate(165%);
+  --hb-pop-ring: inset 0 1px 0 rgba(255, 255, 255, .98), 0 0 0 .5px rgba(15, 23, 42, .09), 0 16px 40px -12px rgba(15, 23, 42, .2);
+  --hb-pri-fg: #ffffff; --hb-pri-bg: linear-gradient(#1e293b, #0f172a);
+}
+html:root[data-theme-skin='frost'][data-theme='light'] .nx-hub-wrap,
+html:root[data-theme-skin='frost'][data-theme='light'] .nx-hp { --neox-bg-elevated: rgba(255, 255, 255, .72); }
+[data-theme='dark'] {
+  --hb-panel: #1f2023;
+  --hb-ink: #f4f4f5; --hb-ink2: rgba(244, 244, 245, .76); --hb-ink3: rgba(244, 244, 245, .52); --hb-ink4: rgba(244, 244, 245, .32);
+  --hb-line: rgba(255, 255, 255, .07); --hb-line2: rgba(255, 255, 255, .12);
+  --hb-chip: rgba(255, 255, 255, .075); --hb-seg-track: rgba(255, 255, 255, .07); --hb-seg-on: rgba(255, 255, 255, .15);
+  --hb-raise: rgba(255, 255, 255, .06); --hb-hov: rgba(255, 255, 255, .048);
+  --hb-ok: #58c287; --hb-ok2: rgba(244, 244, 245, .52); --hb-warn: #e5a93c; --hb-bad: #f26363; --hb-run: #60a5fa; --hb-up: #4ade80; --hb-link: #60a5fa;
+  --hb-c-claude: rgba(240, 240, 240, .86); --hb-c-agy: rgba(240, 240, 240, .5); --hb-c-codex: rgba(240, 240, 240, .62); --hb-c-neox: rgba(240, 240, 240, .42); --hb-c-rest: rgba(240, 240, 240, .26);
+  --hb-plate: rgba(255, 255, 255, .038); --hb-plate-ring: inset 0 0 0 .5px rgba(255, 255, 255, .09), inset 0 .5px 0 rgba(255, 255, 255, .06);
+  --hb-pop: rgba(34, 35, 39, .94); --hb-pop-ring: inset 0 0 0 .5px rgba(255, 255, 255, .14), inset 0 .5px 0 rgba(255, 255, 255, .1), 0 18px 40px -12px rgba(0, 0, 0, .65); --hb-pop-blur: blur(28px) saturate(160%);
+  --hb-tile: rgba(255, 255, 255, .08); --hb-tile-ring: inset 0 0 0 .5px rgba(255, 255, 255, .12), inset 0 .5px 0 rgba(255, 255, 255, .08);
+  --hb-pri-fg: #141414; --hb-pri-bg: linear-gradient(#f6f6f6, #e4e4e7);
+}

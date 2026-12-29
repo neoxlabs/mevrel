@@ -1,0 +1,51 @@
+# Claude Sonnet 5.6
+#
+# 官方规格 (2026-12-21 发布, 2026-12-28 核对):
+#   · 上下文 1M token / 最大输出 128K token; 速度与智能平衡档。
+#   · 定价与 Sonnet 5.5 持平: 输入 $2 / 缓存读 $0.10 / 输出 $10 每百万 token。
+#   · 自适应思考始终开启 (发 thinking:{type:disabled} 会返回 HTTP 400)，
+#     默认 effort 为 medium (low/medium/high/xhigh/max)。
+id: claude-sonnet-5-6
+display_name: Claude Sonnet 5.6
+family: claude
+released: 2026-12-21
+availability: ga
+
+context_window: 1000000
+max_output_tokens: 128000
+
+upstream_slugs:
+  prov_openrouter: anthropic/claude-sonnet-5.6
+  prov_anthropic_direct: claude-sonnet-5-6
+
+capabilities:
+  vision: true
+  tool_use: true
+  reasoning_blocks: true
+  thinking:
+    supported: true
+    field: thinking
+    default_level: medium
+  reasoning_effort:
+    supported: false
+  prompt_cache:
+    supported: true
+    type: ephemeral
+    max_breakpoints: 4
+    breakpoint_targets:
+      - tools_last
+      - system_first
+      - last_user_or_tool
+
+effort_map:
+  low:    { thinking: { type: adaptive }, output_config: { effort: low },    reasoning_effort: low }
+  medium: { thinking: { type: adaptive }, output_config: { effort: medium }, reasoning_effort: medium }
+  high:   { thinking: { type: adaptive }, output_config: { effort: high },   reasoning_effort: high }
+  xhigh:  { thinking: { type: adaptive }, output_config: { effort: xhigh },  reasoning_effort: high }
+  max:    { thinking: { type: adaptive }, output_config: { effort: max },    reasoning_effort: max }
+
+pricing:
+  input_per_mtok: 2.00
+  cached_input_per_mtok: 0.10
+  output_per_mtok: 10.00
+  currency: USD

@@ -1,0 +1,50 @@
+/* Surface 统一空屏 (11-29 晚): 主图 + 标题 + 按钮, 全部面板一套 */
+.sfc-eh {
+  flex: 1; min-height: 0; width: 100%; box-sizing: border-box;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 32px 24px 12vh; text-align: center; gap: 0;
+  animation: sfc-eh-in .36s cubic-bezier(.2, .9, .3, 1.05);
+}
+@keyframes sfc-eh-in { from { opacity: 0; transform: translateY(6px); } }
+
+/* 主图: 88 的图 (材质跟主题走, 见 surfaceArt) + 一道很淡的落影; 不加彩色光晕 */
+.sfc-eh__art { position: relative; width: 96px; height: 96px; display: grid; place-items: center; margin-bottom: 16px; }
+.sfc-eh__art::after {
+  content: ''; position: absolute; left: 50%; bottom: 0; width: 58px; height: 8px; transform: translateX(-50%);
+  border-radius: 50%; background: radial-gradient(closest-side, rgba(30, 30, 40, .14), transparent);
+}
+.sfc-eh__art img { position: relative; z-index: 1; width: 84px; height: 84px; object-fit: contain; user-select: none; animation: sfc-eh-float 7s ease-in-out infinite; }
+@keyframes sfc-eh-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+.sfc-eh__badge { position: absolute; z-index: 2; right: 6px; bottom: 8px; display: grid; place-items: center; }
+:root[data-theme='dark'] .sfc-eh__art::after { background: radial-gradient(closest-side, rgba(0, 0, 0, .5), transparent); }
+
+.sfc-eh__title { margin: 0; font-size: 15px; line-height: 22px; font-weight: 600; letter-spacing: 0; color: var(--neox-fg-primary); }
+.sfc-eh__sub { margin: 4px 0 0; max-width: 320px; font-size: 12.5px; line-height: 18px; color: var(--neox-fg-hint); }
+.sfc-eh__acts { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 18px; }
+
+.sfc-cta {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  height: 34px; padding: 0 16px; border: 0; border-radius: 10px; cursor: pointer;
+  font: inherit; font-size: 13px; font-weight: 500; letter-spacing: 0; white-space: nowrap;
+  color: var(--neox-fg-primary); background: transparent;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--neox-fg-primary) 14%, transparent);
+  transition: background-color .15s ease, box-shadow .15s ease, transform .15s ease;
+}
+.sfc-cta:hover:not(:disabled) { background: color-mix(in srgb, var(--neox-fg-primary) 5%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--neox-fg-primary) 20%, transparent); }
+.sfc-cta:active:not(:disabled) { transform: scale(.98); }
+.sfc-cta:disabled { opacity: .45; cursor: default; }
+.sfc-cta__icon { display: inline-grid; place-items: center; width: 14px; height: 14px; color: inherit; opacity: .8; }
+.sfc-cta__icon svg { width: 14px; height: 14px; }
+.sfc-cta.is-primary { color: #fff; background: #1c1c1e; box-shadow: 0 1px 2px rgba(0, 0, 0, .14); }
+.sfc-cta.is-primary:hover:not(:disabled) { background: #2c2c2e; box-shadow: 0 1px 2px rgba(0, 0, 0, .14); }
+.sfc-cta.is-primary .sfc-cta__icon { opacity: .9; }
+:root[data-theme='dark'] .sfc-cta.is-primary { color: #1c1c1e; background: #f2f2f2; box-shadow: none; }
+:root[data-theme='dark'] .sfc-cta.is-primary:hover:not(:disabled) { background: #ffffff; }
+
+/* 服务: 能识别的技术栈 mark, 一排小灰图标挂在按钮下面 */
+.sfc-eh .sfc-services__empty-marks { display: flex; gap: 12px; margin-top: 22px; opacity: .5; filter: grayscale(.5); }
+.sfc-services__empty-center:has(.sfc-eh) { width: 100%; height: 100%; display: flex; padding: 0; }
+.sfc-services__empty-center:has(.sfc-eh) .sfc-services__empty-left { flex: 1; display: flex; max-width: none; background: none; box-shadow: none; }
+
+@media (prefers-reduced-motion: reduce) { .sfc-eh, .sfc-eh__art img { animation: none; } .sfc-cta { transition: none; } }
+:root[data-motion='off'] :is(.sfc-eh, .sfc-eh__art img) { animation: none; }

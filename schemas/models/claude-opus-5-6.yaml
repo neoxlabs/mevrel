@@ -1,0 +1,52 @@
+# Claude Opus 5.6
+#
+# 官方规格 (2026-12-21 发布, 2026-12-28 核对):
+#   · 上下文 1M token / 最大输出 128K token (含思考与正文共用预算)。
+#   · 定价与 Opus 5.5 持平: 输入 $4 / 缓存读 $0.20 / 输出 $20 每百万 token。
+#   · 自适应思考始终开启 (发 thinking:{type:disabled} 会返回 HTTP 400)，
+#     不给 off 档; 通过 output_config.effort 控制深度 (low/medium/high/xhigh/max, 官方默认 medium)。
+#   · 空间/视觉推理与 Computer Use 能力大幅升级。
+id: claude-opus-5-6
+display_name: Claude Opus 5.6
+family: claude
+released: 2026-12-21
+availability: ga
+
+context_window: 1000000
+max_output_tokens: 128000
+
+upstream_slugs:
+  prov_openrouter: anthropic/claude-opus-5.6
+  prov_anthropic_direct: claude-opus-5-6
+
+capabilities:
+  vision: true
+  tool_use: true
+  reasoning_blocks: true
+  thinking:
+    supported: true
+    field: thinking
+    default_level: medium
+  reasoning_effort:
+    supported: false
+  prompt_cache:
+    supported: true
+    type: ephemeral
+    max_breakpoints: 4
+    breakpoint_targets:
+      - tools_last
+      - system_first
+      - last_user_or_tool
+
+effort_map:
+  low:    { thinking: { type: adaptive }, output_config: { effort: low },    reasoning_effort: low }
+  medium: { thinking: { type: adaptive }, output_config: { effort: medium }, reasoning_effort: medium }
+  high:   { thinking: { type: adaptive }, output_config: { effort: high },   reasoning_effort: high }
+  xhigh:  { thinking: { type: adaptive }, output_config: { effort: xhigh },  reasoning_effort: high }
+  max:    { thinking: { type: adaptive }, output_config: { effort: max },    reasoning_effort: max }
+
+pricing:
+  input_per_mtok: 4.00
+  cached_input_per_mtok: 0.20
+  output_per_mtok: 20.00
+  currency: USD

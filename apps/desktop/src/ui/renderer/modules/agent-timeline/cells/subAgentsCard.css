@@ -1,0 +1,227 @@
+/* 子 Agent 卡 (explore / 并行探索)。
+ *
+ * 独立的类名空间, 不复用 .atl-explore (也不用 .atl-subagents: 旧的底部坞样式和滚动控制器的坞探测都认那个名字):那一族在 agent-timeline.css 与各主题包里叠了上百条覆盖,
+ * 浅色下底色被压掉、间距各处不一。这里只读共享卡片 token (--atl-card-*), 浅色深色同一套结构。
+ *
+ * 结构: 一张卡 → 头行 (角色 · 汇总) → 每个子 Agent 一段, 段与段之间是分隔线, 不再套内层框。
+ */
+
+.agent-timeline .atl-agentgroup {
+  border-radius: var(--atl-card-radius, 11px);
+  background: var(--atl-card-bg, var(--neox-bg-elevated, #fff));
+  border: 1px solid var(--atl-card-border, rgba(15, 23, 42, 0.12));
+  padding: 10px 14px 4px;
+  font-size: var(--atl-fs-body, 13px);
+  color: var(--neox-fg-primary);
+}
+
+.atl-agentgroup__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px;
+  padding-bottom: 8px;
+}
+.atl-agentgroup__role {
+  font-weight: var(--neox-fw-semibold, 600);
+}
+.atl-agentgroup__summary {
+  color: var(--neox-fg-hint);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.atl-agentgroup__error {
+  color: var(--neox-err, #d14343);
+  font-size: 12px;
+  padding-bottom: 8px;
+}
+
+/* ── 一个子 Agent ─────────────────────────────────────────────── */
+.atl-agentgroup__agent {
+  padding: 9px 0 10px;
+  border-top: 1px solid color-mix(in srgb, var(--neox-line, rgba(15, 23, 42, 0.08)) 80%, transparent);
+}
+.atl-agentgroup__agent-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.atl-agentgroup__dot {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--neox-fg-hint);
+}
+.atl-agentgroup__dot.is-running {
+  background: var(--neox-primary-600, #5b5bd6);
+  animation: atl-agentgroup-pulse 1.4s ease-in-out infinite;
+}
+.atl-agentgroup__dot.is-completed { background: var(--neox-ok, #2f9e6b); }
+.atl-agentgroup__dot.is-error { background: var(--neox-err, #d14343); }
+@keyframes atl-agentgroup-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+
+.atl-agentgroup__agent-name {
+  font-weight: var(--neox-fw-medium, 500);
+  white-space: nowrap;
+}
+.atl-agentgroup__model {
+  min-width: 0;
+  max-width: 220px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 11.5px;
+  line-height: 18px;
+  padding: 0 7px;
+  border-radius: 6px;
+  color: var(--neox-fg-secondary);
+  background: color-mix(in srgb, var(--neox-fg-primary) 6%, transparent);
+}
+.atl-agentgroup__agent-meta {
+  margin-left: auto;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  color: var(--neox-fg-hint);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.atl-agentgroup__task,
+.atl-agentgroup__waiting {
+  margin: 3px 0 0 15px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--neox-fg-secondary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.atl-agentgroup__waiting { color: var(--neox-fg-hint); }
+
+/* ── 工具列表 ─────────────────────────────────────────────────────
+ * 跑动中 (.is-ticker) 只露最近三条: 新的一条从下方滑入, 较早的两条逐级变淡,
+ * 看起来是一列在往上滚的工具流; 跑完之后同一套行样式用于展开全部。 */
+.atl-agentgroup__tools {
+  list-style: none;
+  margin: 6px 0 0 15px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+.atl-agentgroup__tool {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+  font-size: 12px;
+  line-height: 22px;
+}
+.atl-agentgroup__tools.is-ticker .atl-agentgroup__tool {
+  animation: atl-agentgroup-tick-in 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.atl-agentgroup__tools.is-ticker .atl-agentgroup__tool:nth-last-child(3) { opacity: 0.45; }
+.atl-agentgroup__tools.is-ticker .atl-agentgroup__tool:nth-last-child(2) { opacity: 0.72; }
+@keyframes atl-agentgroup-tick-in {
+  from { opacity: 0; transform: translateY(8px); }
+}
+.atl-agentgroup__tool-name {
+  flex: none;
+  font-family: var(--neox-font-mono, ui-monospace, monospace);
+  font-size: 11.5px;
+  color: var(--neox-fg-primary);
+}
+.atl-agentgroup__tool-args {
+  min-width: 0;
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--neox-fg-secondary);
+}
+.atl-agentgroup__tool-dur {
+  flex: none;
+  margin-left: auto;
+  color: var(--neox-fg-hint);
+  font-variant-numeric: tabular-nums;
+}
+.atl-agentgroup__tool.is-running .atl-agentgroup__tool-dur { color: var(--neox-primary-600, #5b5bd6); }
+.atl-agentgroup__tool.is-error .atl-agentgroup__tool-name { color: var(--neox-err, #d14343); }
+
+.atl-agentgroup__toggle {
+  margin: 4px 0 0 15px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 12px;
+  color: var(--neox-fg-hint);
+  cursor: pointer;
+}
+.atl-agentgroup__toggle:hover { color: var(--neox-fg-primary); }
+
+@media (prefers-reduced-motion: reduce) {
+  .atl-agentgroup__dot.is-running,
+  .atl-agentgroup__tools.is-ticker .atl-agentgroup__tool { animation: none; }
+}
+
+/* ── 12-11 子 Agent 改成无卡的行 (ExploreView AgentRow) ─────────────────────────────
+ * 一行 26 高跟工具行同一把尺: 16 的状态格 + 8 间距 + 任务 (13, 次级色) + 右侧用时;
+ * 下面一行此刻在干的事缩到文字列 (24), 12 号淡色, 跑着时扫光。行与行之间 4, 不画框不画分隔线 */
+.agent-timeline .atl-agentrows { display: flex; flex-direction: column; gap: 4px; padding: 2px 0 4px; }
+.agent-timeline .atl-agentrows__error { font-size: 12px; color: var(--neox-err, #c0533d); padding-left: 24px; }
+.agent-timeline .atl-agentrow__head {
+  display: flex; align-items: center; gap: 8px; width: 100%; height: 26px; padding: 0;
+  border: 0; background: none; font: inherit; text-align: left; cursor: pointer; color: inherit;
+}
+.agent-timeline .atl-agentrow__head:disabled { cursor: default; }
+.agent-timeline .atl-agentrow__ic { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 16px; height: 16px; color: var(--neox-fg-hint); }
+.agent-timeline .atl-agentrow__ic.is-error,
+.agent-timeline .atl-agentrow__ic.is-failed { color: var(--neox-err, #c0533d); }
+.agent-timeline .atl-agentrow__spin {
+  width: 11px; height: 11px; border-radius: 50%;
+  border: 1.5px solid color-mix(in srgb, var(--neox-fg-primary) 18%, transparent);
+  border-top-color: var(--neox-fg-secondary);
+  animation: atl-agentrow-spin 0.9s linear infinite;
+}
+@keyframes atl-agentrow-spin { to { transform: rotate(360deg); } }
+.agent-timeline .atl-agentrow__task {
+  flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  font-size: 13px; color: var(--neox-fg-secondary);
+}
+.agent-timeline .atl-agentrow.is-running .atl-agentrow__task { color: var(--neox-fg-primary); }
+.agent-timeline .atl-agentrow__head:hover:not(:disabled) .atl-agentrow__task { color: var(--neox-fg-primary); }
+.agent-timeline .atl-agentrow__time { flex: none; font-size: 12px; color: var(--neox-fg-hint); font-variant-numeric: tabular-nums; }
+.agent-timeline .atl-agentrow__now {
+  padding-left: 24px; margin-top: -3px; min-height: 18px;
+  font-size: 12px; line-height: 18px; color: var(--neox-fg-hint);
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.agent-timeline .atl-agentrow__tools { list-style: none; margin: 4px 0 2px 24px; padding: 0 0 0 10px; border-left: 1px solid color-mix(in srgb, var(--neox-fg-primary) 10%, transparent); }
+.agent-timeline .atl-agentrow__tool { display: flex; gap: 8px; align-items: baseline; font-size: 12px; line-height: 20px; color: var(--neox-fg-hint); }
+.agent-timeline .atl-agentrow__tool-text { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.agent-timeline .atl-agentrow__tool-dur { flex: none; font-variant-numeric: tabular-nums; }
+@media (prefers-reduced-motion: reduce) { .agent-timeline .atl-agentrow__spin { animation: none; } }
+
+/* 子 Agent (agent_delegation) 展开体 —— 无卡: 此刻一行 (扫光) + 回报摘要淡字 + 查看过程 */
+.agent-timeline .atl-dline { padding: 0 0 4px 24px; font-size: 12px; line-height: 18px; color: var(--neox-fg-hint); }
+.agent-timeline .atl-dline__now { display: flex; align-items: center; gap: 10px; min-height: 22px; }
+.agent-timeline .atl-dline__now-text { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.agent-timeline .atl-dline.is-fail .atl-dline__now-text { color: var(--neox-err, #c0533d); }
+.agent-timeline .atl-dline__more {
+  flex: none; padding: 0; border: 0; background: none; font: inherit; font-size: 12px;
+  color: var(--neox-fg-hint); cursor: pointer;
+}
+.agent-timeline .atl-dline__more:hover { color: var(--neox-fg-primary); }
+.agent-timeline .atl-dline__more.is-inline { margin-top: 2px; }
+.agent-timeline .atl-dline__summary {
+  margin-top: 4px; font-size: 13px; line-height: 21px; color: var(--neox-fg-secondary); white-space: pre-wrap;
+  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+}
+.agent-timeline .atl-dline__summary.is-open { display: block; }
+.agent-timeline .atl-dline__error { margin-top: 4px; color: var(--neox-err, #c0533d); }

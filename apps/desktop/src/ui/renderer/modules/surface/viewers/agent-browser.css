@@ -1,0 +1,74 @@
+/* 右栏浏览器 (AgentBrowserView, 12-10) —— 比例照 WorkBuddy:
+ *   标签行 48 · 工具栏 52 (图标 36 的点按区, 地址平时是居中的一行灰字, 点进去才出框) · 页面铺满
+ *   菜单圆角 16、行高 44、行首线条图标 —— 简约, 但功能都在 */
+.nx-abv { display: flex; flex-direction: column; width: 100%; height: 100%; min-height: 0; }
+
+/* ── 标签行 ── */
+.nx-abv__tabs { display: flex; align-items: center; gap: 6px; height: 48px; padding: 0 10px 0 12px; flex: none; overflow: hidden; }
+.nx-abv__tab { display: flex; align-items: center; gap: 8px; min-width: 0; max-width: 240px; height: 34px; padding: 0 6px 0 11px; border-radius: 10px; font-size: 13.5px; color: var(--neox-fg-muted); cursor: default; transition: background-color .15s ease, color .15s ease; }
+.nx-abv__tab:hover { background: color-mix(in srgb, var(--neox-fg-primary) 5%, transparent); }
+.nx-abv__tab.is-active { color: var(--neox-fg-primary); background: color-mix(in srgb, var(--neox-fg-primary) 8%, transparent); }
+.nx-abv__fav { display: inline-flex; flex: none; color: var(--neox-fg-hint); }
+.nx-abv__fav svg { width: 16px; height: 16px; }
+.nx-abv__fav-img { width: 16px; height: 16px; flex: none; border-radius: 3px; }
+.nx-abv__tt { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.nx-abv__tx { display: inline-grid; place-items: center; flex: none; width: 22px; height: 22px; padding: 0; border: 0; border-radius: 6px; background: none; color: var(--neox-fg-hint); cursor: pointer; opacity: 0; transition: opacity .15s ease, background-color .15s ease; }
+.nx-abv__tab:hover .nx-abv__tx, .nx-abv__tab.is-active .nx-abv__tx { opacity: 1; }
+.nx-abv__tx:hover { background: color-mix(in srgb, var(--neox-fg-primary) 10%, transparent); color: var(--neox-fg-primary); }
+.nx-abv__sp { flex: 1; }
+.nx-abv__mode { flex: none; height: 22px; padding: 0 8px; border-radius: 7px; font-size: 11.5px; line-height: 22px; color: var(--neox-fg-hint); background: color-mix(in srgb, var(--neox-fg-primary) 5%, transparent); }
+
+/* ── 工具栏 ── */
+.nx-abv__bar { position: relative; z-index: 3; display: flex; align-items: center; gap: 4px; height: 52px; padding: 0 10px; flex: none; border-top: 1px solid color-mix(in srgb, var(--neox-fg-primary) 6%, transparent); }
+.nx-abv__ib { display: inline-grid; place-items: center; flex: none; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 10px; background: none; color: var(--neox-fg-secondary); cursor: pointer; transition: background-color .15s ease, color .15s ease; }
+.nx-abv__ib:hover:not(:disabled), .nx-abv__ib.is-on { color: var(--neox-fg-primary); background: color-mix(in srgb, var(--neox-fg-primary) 7%, transparent); }
+.nx-abv__ib:disabled { color: var(--neox-fg-hint); opacity: .5; cursor: default; }
+
+/* 地址: 平时一行居中灰字, 没有框; 点进去 = 左对齐 + 细边框 + 全选, 下面弹最近访问 */
+.nx-abv__addr-wrap { position: relative; flex: 1; min-width: 0; margin: 0 6px; }
+.nx-abv__addr { display: block; width: 100%; height: 38px; padding: 0 14px; border: 1px solid transparent; border-radius: 10px; font: inherit; font-size: 14px; text-align: center; color: var(--neox-fg-muted); background: transparent; outline: none; text-overflow: ellipsis; transition: border-color .15s ease, background-color .15s ease, color .15s ease; }
+.nx-abv__addr:hover { background: color-mix(in srgb, var(--neox-fg-primary) 4%, transparent); }
+.nx-abv__addr-wrap.is-editing .nx-abv__addr { text-align: left; color: var(--neox-fg-primary); background: var(--neox-bg-canvas, transparent); border-color: color-mix(in srgb, var(--neox-fg-primary) 28%, transparent); }
+.nx-abv__addr::selection { background: color-mix(in srgb, #2ec4a6 35%, transparent); }
+.nx-abv__addr::placeholder { color: var(--neox-fg-hint); }
+.nx-abv__sugg { position: absolute; left: 0; right: 0; top: calc(100% + 6px); padding: 6px; border-radius: 16px; background: var(--neox-bg-elevated, #2a2725); box-shadow: 0 0 0 0.5px color-mix(in srgb, var(--neox-fg-primary) 14%, transparent), 0 12px 32px rgba(0,0,0,.22); animation: nx-abv-in .16s cubic-bezier(.2,.8,.2,1); }
+.nx-abv__sugg > button { display: flex; align-items: center; gap: 12px; width: 100%; height: 44px; padding: 0 14px; border: 0; border-radius: 10px; font: inherit; font-size: 14px; text-align: left; color: var(--neox-fg-primary); background: none; cursor: pointer; }
+.nx-abv__sugg > button svg { flex: none; color: var(--neox-fg-secondary); }
+.nx-abv__sugg > button span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.nx-abv__sugg > button:hover { background: color-mix(in srgb, var(--neox-fg-primary) 6%, transparent); }
+
+/* ── ⋯ 菜单 ── */
+.nx-abv__more { position: relative; }
+.nx-abv__menu { position: absolute; right: 0; top: calc(100% + 6px); z-index: 20; width: 300px; padding: 8px; border-radius: 16px; background: var(--neox-bg-elevated, #2a2725); box-shadow: 0 0 0 0.5px color-mix(in srgb, var(--neox-fg-primary) 14%, transparent), 0 14px 36px rgba(0,0,0,.26); animation: nx-abv-in .16s cubic-bezier(.2,.8,.2,1); transform-origin: top right; }
+@keyframes nx-abv-in { from { opacity: 0; transform: translateY(-4px) scale(.98); } to { opacity: 1; transform: none; } }
+.nx-abv__menu > button, .nx-abv__mrow { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 44px; padding: 0 12px; border: 0; border-radius: 10px; font: inherit; font-size: 14px; text-align: left; color: var(--neox-fg-primary); background: none; }
+.nx-abv__menu > button { cursor: pointer; }
+.nx-abv__menu > button svg, .nx-abv__mrow > svg { flex: none; color: var(--neox-fg-secondary); }
+.nx-abv__menu > button span, .nx-abv__mrow > span { flex: 1; min-width: 0; }
+.nx-abv__menu > button:hover:not(:disabled) { background: color-mix(in srgb, var(--neox-fg-primary) 6%, transparent); }
+.nx-abv__menu > button:disabled { opacity: .4; cursor: default; }
+.nx-abv__menu > button.is-danger, .nx-abv__menu > button.is-danger svg { color: #e06060; }
+.nx-abv__menu kbd { font: inherit; font-size: 12px; color: var(--neox-fg-hint); }
+.nx-abv__msep { display: block; height: 1px; margin: 6px 12px; background: color-mix(in srgb, var(--neox-fg-primary) 8%, transparent); }
+.nx-abv__zoom { display: inline-flex; align-items: center; height: 30px; border-radius: 8px; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--neox-fg-primary) 14%, transparent); }
+.nx-abv__zoom > button { width: 30px; height: 30px; padding: 0; border: 0; background: none; font: inherit; font-size: 16px; color: var(--neox-fg-secondary); cursor: pointer; border-radius: 8px; }
+.nx-abv__zoom > button:hover:not(:disabled) { color: var(--neox-fg-primary); background: color-mix(in srgb, var(--neox-fg-primary) 6%, transparent); }
+.nx-abv__zoom > b { min-width: 52px; height: 30px; line-height: 30px; text-align: center; font-size: 13px; font-weight: 500; font-variant-numeric: tabular-nums; border-left: 1px solid color-mix(in srgb, var(--neox-fg-primary) 12%, transparent); border-right: 1px solid color-mix(in srgb, var(--neox-fg-primary) 12%, transparent); }
+.nx-abv__zreset { display: inline-grid; place-items: center; width: 28px; height: 28px; padding: 0; border: 0; border-radius: 7px; background: none; color: var(--neox-fg-secondary); cursor: pointer; }
+.nx-abv__zreset:disabled { opacity: .35; cursor: default; }
+.nx-abv__zreset svg { width: 15px; height: 15px; }
+
+/* ── 页面内查找条 ── */
+.nx-abv__find { display: flex; align-items: center; gap: 6px; height: 44px; padding: 0 10px 0 14px; flex: none; border-top: 1px solid color-mix(in srgb, var(--neox-fg-primary) 6%, transparent); color: var(--neox-fg-secondary); animation: nx-abv-in .16s cubic-bezier(.2,.8,.2,1); }
+.nx-abv__find > input { flex: 1; min-width: 0; height: 30px; padding: 0 8px; border: 0; font: inherit; font-size: 13.5px; color: var(--neox-fg-primary); background: none; outline: none; }
+.nx-abv__found { font-size: 12px; color: var(--neox-fg-hint); font-variant-numeric: tabular-nums; }
+.nx-abv__find .nx-abv__ib { width: 30px; height: 30px; }
+
+/* ── 页面 ── */
+.nx-abv__stage { position: relative; flex: 1; min-height: 0; overflow: hidden; outline: none; background: #fff; border-top: 1px solid color-mix(in srgb, var(--neox-fg-primary) 6%, transparent); }
+.nx-abv__stage:has(.nx-abv__canvas[hidden]) { background: transparent; }
+.nx-abv__canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; user-select: none; }
+.nx-abv__canvas[hidden] { display: none; }
+.nx-abv__blank { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; color: var(--neox-fg-hint); }
+.nx-abv__blank > span svg { width: 36px; height: 36px; stroke-width: 1.1; }
+.nx-abv__blank > p { margin: 0; font-size: 13px; }

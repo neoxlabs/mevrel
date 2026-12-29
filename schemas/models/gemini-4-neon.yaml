@@ -1,0 +1,46 @@
+# Gemini 4 Neon
+#
+# 官方规格 (2026-11-18 发布, 2026-11-18 核对):
+#   · Gemini 4 家族的「中杯」: Carbon 之下、Hydrogen 之上, 定位复杂编程 / 分析推理 / 企业工作流。
+#   · 上下文 1M token (输入 / 思考 / 输出共用), 单次输出上限 1048576。
+#   · 原生多模态: 文本 / 图像 / 音频 / 视频 / PDF; 同日新增原生支持 Word/PPT/Excel 切片读取。
+#   · 思考四档 low / medium / high / xhigh, **默认 high** (官方特别提示: 默认档就是 high,
+#     成本敏感场景要主动调低)。
+#   · 定价 输入 $3 / 输出 $15 每百万 token, 缓存输入 $0.15 (95% 折扣)。
+#   · API 只对付费层开放 (免费层仍走 Hydrogen)。
+id: gemini-4-neon
+display_name: Gemini 4 Neon
+family: gemini
+released: 2026-11-18
+availability: ga
+
+context_window: 1000000
+max_output_tokens: 1048576
+
+upstream_slugs:
+  prov_openrouter: google/gemini-4-neon
+
+capabilities:
+  vision: true
+  tool_use: true
+  reasoning_blocks: true
+  thinking:
+    supported: true
+    field: thinking_config
+    default_level: high
+  prompt_cache:
+    supported: true
+    type: gemini-context-cache
+  search_grounding_supported: true
+
+effort_map:
+  low:    { thinking_config: { thinking_level: low } }
+  medium: { thinking_config: { thinking_level: medium } }
+  high:   { thinking_config: { thinking_level: high } }
+  xhigh:  { thinking_config: { thinking_level: xhigh } }
+
+pricing:
+  input_per_mtok: 3.00
+  cached_input_per_mtok: 0.15
+  output_per_mtok: 15.00
+  currency: USD

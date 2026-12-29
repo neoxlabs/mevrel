@@ -1,0 +1,1106 @@
+
+/* ── 1. 强调色 ──
+ * clay-studio.css 用 html + 6 个 :root + [data-theme] (0,7,1) 定 --clay-blue, 这里多一个属性压过去 */
+html:root:root:root:root:root:root[data-theme="dark"][data-theme-skin="obsidian"] {
+  --clay-blue: #d6d6d6;
+  --obs-on-accent: #141414;
+  --obs-ring-1: #3fd0b0;
+  --obs-ring-2: #a98bff;
+  --obs-ring-3: #ff8fb1;
+}
+
+/* 侧栏自己又定了一份 --clay-blue (sidebar-clay.css), 进行中的点 / 进度条读的是那份 */
+:root[data-theme-skin="obsidian"] .neox-sidebar {
+  --clay-blue: #d6d6d6;
+}
+/* 思考档位按档上色 (--tk-c, 高 = 琥珀), 单色皮肤里统一成次级字色 */
+:root[data-theme-skin="obsidian"] .nx-thinkchip,
+:root[data-theme-skin="obsidian"] .nx-thinkchip * {
+  --tk-c: var(--neox-fg-secondary, #c4c4c4);
+}
+
+/* ── 2. 强调色底上的字、主按钮与开关对比度 ── */
+:root[data-theme-skin="obsidian"] .neox-shell .atl-composer--minimal .atl-composer__send {
+  --nx-send-bg: #ececec;
+  --nx-send-fg: var(--obs-on-accent);
+  --nx-send-disabled-bg: rgba(255, 255, 255, 0.10);
+  --nx-send-disabled-fg: #8a8a8a;
+}
+:root[data-theme-skin="obsidian"] :is(
+  .tp-btn.is-primary,
+  .nx-pj__primary,
+  .nx-pp__send,
+  .nx-pp__btn.is-primary,
+  .cw-save,
+  .sfc-tab-ghost[data-mode="tear"],
+  .sfc-change-pop__btn.is-primary,
+  .sfc-panel .gc__commit-btn,
+  .sfc-files--v3 .sfc-files__empty-btn--primary,
+  .sfc-panel .sfc-review__bulk-btn.is-accept,
+  .tpb-ov__step.is-current .tpb-ov__step-dot,
+  .tpb-ov__go,
+  .nx-trs__act.is-primary,
+  .neox-shelf__kind.is-on,
+  .ex3 .ex3-pick__check,
+  .cv3 .cvm__round.is-send,
+  .cv3 .cv3-check,
+  .pet3 .pet-card__active-badge,
+  .th3 .theme-pack-card__badge,
+  .neox-plugins.tp-page .neox-plugin-card__install.is-update,
+  .team-dash.tp-page .team-dash__launch-btn
+) {
+  color: var(--obs-on-accent);
+}
+/* 主按钮 (覆盖 design-craft.css 的 #3b82f6 钴蓝，保持黑玻璃单色高对比；禁用态字迹清晰，不发黑糊底) */
+html:root:root:root[data-theme="dark"][data-theme-skin="obsidian"] .tp-page .tp-btn.is-primary,
+html:root:root:root[data-theme="dark"][data-theme-skin="obsidian"] .team-dash .team-dash__launch-btn,
+html:root:root:root[data-theme="dark"][data-theme-skin="obsidian"] .sfc-empty .sfc-empty__act.is-primary {
+  background: #ececec;
+  color: var(--obs-on-accent, #141414);
+  box-shadow: none;
+}
+html:root:root:root[data-theme="dark"][data-theme-skin="obsidian"] .tp-page .tp-btn.is-primary:disabled,
+html:root:root:root[data-theme="dark"][data-theme-skin="obsidian"] .team-dash .team-dash__launch-btn:disabled,
+html:root:root:root[data-theme="dark"][data-theme-skin="obsidian"] .sfc-empty .sfc-empty__act.is-primary:disabled {
+  background: rgba(255, 255, 255, 0.12);
+  color: rgba(255, 255, 255, 0.44);
+  box-shadow: none;
+  opacity: 1;
+}
+/* 全局开关对比度 (开启态银白轨道 + 深墨滑块，关闭态柔灰轨道 + 浅银滑块，彻底消除白块压白点) */
+html:root:root:root[data-theme="dark"][data-theme-skin="obsidian"] .neox-shell .nx-switch {
+  background: rgba(255, 255, 255, 0.16);
+}
+html:root:root:root[data-theme="dark"][data-theme-skin="obsidian"] .neox-shell .nx-switch::before {
+  background: #d2d5dc;
+}
+html:root:root:root[data-theme="dark"][data-theme-skin="obsidian"] .neox-shell .nx-switch[data-on="true"] {
+  background: #e6e8ec;
+}
+html:root:root:root[data-theme="dark"][data-theme-skin="obsidian"] .neox-shell .nx-switch[data-on="true"]::before {
+  background: var(--obs-on-accent, #141414);
+}
+html:root:root:root[data-theme="dark"][data-theme-skin="obsidian"] .neox-shell .neox-plugin-card__switch {
+  background: rgba(255, 255, 255, 0.16);
+}
+html:root:root:root[data-theme="dark"][data-theme-skin="obsidian"] .neox-shell .neox-plugin-card__switch > span {
+  background: #d2d5dc;
+}
+html:root:root:root[data-theme="dark"][data-theme-skin="obsidian"] .neox-shell .neox-plugin-card__switch.is-on {
+  background: #e6e8ec;
+}
+html:root:root:root[data-theme="dark"][data-theme-skin="obsidian"] .neox-shell .neox-plugin-card__switch.is-on > span {
+  background: var(--obs-on-accent, #141414);
+}
+html:root:root:root[data-theme="dark"][data-theme-skin="obsidian"] .neox-shell .settings-level-row__switch {
+  background: rgba(255, 255, 255, 0.18);
+}
+html:root:root:root[data-theme="dark"][data-theme-skin="obsidian"] .neox-shell .settings-level-row__switch::after {
+  background: #d2d5dc;
+}
+html:root:root:root[data-theme="dark"][data-theme-skin="obsidian"] .neox-shell .settings-level-row.is-on .settings-level-row__switch {
+  background: #e6e8ec;
+}
+html:root:root:root[data-theme="dark"][data-theme-skin="obsidian"] .neox-shell .settings-level-row.is-on .settings-level-row__switch::after {
+  background: var(--obs-on-accent, #141414);
+}
+html:root:root:root[data-theme="dark"][data-theme-skin="obsidian"] .neox-shell .apf-switch {
+  background: rgba(255, 255, 255, 0.16);
+}
+html:root:root:root[data-theme="dark"][data-theme-skin="obsidian"] .neox-shell .apf-switch::after {
+  background: #d2d5dc;
+}
+html:root:root:root[data-theme="dark"][data-theme-skin="obsidian"] .neox-shell .apf-switch.is-on {
+  background: #e6e8ec;
+}
+html:root:root:root[data-theme="dark"][data-theme-skin="obsidian"] .neox-shell .apf-switch.is-on::after {
+  background: var(--obs-on-accent, #141414);
+}
+html:root:root:root[data-theme="dark"][data-theme-skin="obsidian"] .team-dash .team-dash__switch {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 255, 255, 0.12);
+}
+html:root:root:root[data-theme="dark"][data-theme-skin="obsidian"] .team-dash .team-dash__switch.is-on {
+  background: #e6e8ec;
+  border-color: transparent;
+}
+html:root:root:root[data-theme="dark"][data-theme-skin="obsidian"] .team-dash .team-dash__switch.is-on .team-dash__switch-knob {
+  background: var(--obs-on-accent, #141414);
+}
+html:root:root:root[data-theme="dark"][data-theme-skin="obsidian"] .pim .pim-switch {
+  background: rgba(255, 255, 255, 0.16);
+}
+html:root:root:root[data-theme="dark"][data-theme-skin="obsidian"] .pim .pim-switch i {
+  background: #d2d5dc;
+}
+html:root:root:root[data-theme="dark"][data-theme-skin="obsidian"] .pim .pim-switch.is-on {
+  background: #e6e8ec;
+}
+html:root:root:root[data-theme="dark"][data-theme-skin="obsidian"] .pim .pim-switch.is-on i {
+  background: var(--obs-on-accent, #141414);
+}
+html:root:root:root[data-theme="dark"][data-theme-skin="obsidian"] :is(.nx-pm__switch, .orch-mm__switch) {
+  background: rgba(255, 255, 255, 0.16);
+}
+html:root:root:root[data-theme="dark"][data-theme-skin="obsidian"] :is(.nx-pm__switch, .orch-mm__switch) > span {
+  background: #d2d5dc;
+}
+html:root:root:root[data-theme="dark"][data-theme-skin="obsidian"] :is(.nx-pm__switch, .orch-mm__switch).is-on {
+  background: #e6e8ec;
+}
+html:root:root:root[data-theme="dark"][data-theme-skin="obsidian"] :is(.nx-pm__switch, .orch-mm__switch).is-on > span {
+  background: var(--obs-on-accent, #141414);
+}
+
+/* ── 3. 泥塑图标 ──
+ * 不再一律去色 (用户 11-24: 「没必要全部灰色」—— 去色后是一团灰泥, 整屏发闷)。
+ * 设计稿的做法: 底色中性、字亮、功能图标是细线; 品牌 / 模型 logo / 头像 / 状态保留原色点睛。
+ * 能换成线图标的地方 (输入框思考档、首页快捷、侧栏卡片) 在各自段落里换, 其余泥塑保持原色。 */
+
+/* ════════════════ 外壳 (RESTORE.md A) ════════════════
+ * A1 面板顶到窗口顶: 11-24 起三个主题共用, 规则在 modules/shell/shell-lift.css (只在 mac)。
+ * A2 侧栏 280 (原 320; Surface 开时按可用宽 / 5)。用户拖过照样以拖的为准。 */
+:root[data-theme-skin="obsidian"] .neox-shell {
+  --neox-sidebar-width: var(--neox-shell-sidebar-user, min(280px, 24vw));
+}
+
+/* ════════════════ 输入框 (RESTORE.md C) ════════════════
+ * 尺寸都是变量 (dock.css / type-system.css 读), 这里只改变量。
+ * 变量必须声明在**读它的那个元素**上 (type-system 在 box 上又声明了一次 --nx-mini-h), 所以 box 也要写。 */
+html:root[data-theme-skin="obsidian"][data-theme] .neox-shell .atl-composer.atl-composer--minimal {
+  --nx-mini-h: 48px;
+  --nx-mini-pad: 7px;
+  --nx-mini-btn: 34px;
+  --nx-send-size: 34px;
+  --nx-model-h: 34px;
+  --nx-model-pad: 0 10px 0 8px;
+  --nx-plus-ring: none;
+  --nx-model-ring: none;
+  /* 不要描边勾形: 比板子亮一阶的实底 + 几乎看不见的发丝边 + 顶部一线高光 + 柔和落影 */
+  --nx-composer-border: 0.5px solid rgba(255, 255, 255, 0.055);
+  --nx-composer-shadow:
+    inset 0 0.5px 0 rgba(255, 255, 255, 0.08),
+    0 1px 2px rgba(0, 0, 0, 0.35),
+    0 14px 32px -14px rgba(0, 0, 0, 0.75);
+  --nx-composer-focus-border: rgba(255, 255, 255, 0.1);
+  --nx-card-radius: 18px;
+  --nx-card-pad: 14px 14px 10px;
+}
+html:root[data-theme-skin="obsidian"] .neox-shell .agent-timeline .atl-composer.atl-composer--minimal:not(.is-expanded) .atl-composer__box.atl-composer__box {
+  --nx-mini-h: 48px;
+  /* 24 = 48 高的一半, 单行时就是完整胶囊; 里面冒出审批 / 提问等内容把框撑高时变圆角矩形, 不会成大椭圆 (999 会) */
+  --nx-mini-radius: 24px;
+  /* 上下 6 给 36 的发送键 (C8), 左右 7 */
+  --nx-mini-box-pad: 6px 7px;
+}
+/* C4 输入字 14/400 (夜陶把它锁在 13, 原规则改读 --nx-composer-fs) */
+html:root[data-theme-skin="obsidian"] .neox-shell .atl-composer .atl-composer__input {
+  --nx-composer-fs: 14px;
+  font-weight: 400;
+}
+/* C8 发送 36 白圆 (空时 .10 灰底), 箭头 18 */
+html:root[data-theme-skin="obsidian"][data-theme] .neox-shell .atl-composer.atl-composer--minimal .atl-composer__send.atl-composer__send {
+  --nx-send-size: 36px;
+}
+/* 底色被主题包强制写成 var(--neox-bg-card) —— 在 box 自己身上改这个变量 */
+html:root[data-theme-skin="obsidian"] .neox-shell .agent-timeline .atl-composer .atl-composer__box.atl-composer__box {
+  --neox-bg-card: #262626;
+  --neox-shell-flat-composer-box-bg: #262626;
+}
+html:root[data-theme-skin="obsidian"] .neox-shell .agent-timeline .atl-composer .atl-composer__box.has-cmd-target {
+  box-shadow: inset 0 0 0 1px rgba(245, 158, 11, 0.36), 0 0 0 1px rgba(245, 158, 11, 0.08);
+}
+html:root[data-theme-skin="obsidian"] .neox-shell .agent-timeline .atl-composer .atl-composer__box.has-cmd-research {
+  box-shadow: inset 0 0 0 1px rgba(91, 140, 255, 0.38), 0 0 0 1px rgba(91, 140, 255, 0.08);
+}
+html:root[data-theme-skin="obsidian"] .neox-shell .agent-timeline .atl-composer .atl-composer__box.has-cmd-skill {
+  box-shadow: inset 0 0 0 1px rgba(129, 140, 248, 0.34), 0 0 0 1px rgba(129, 140, 248, 0.08);
+}
+html:root[data-theme-skin="obsidian"][data-theme] .neox-shell .atl-composer.atl-composer--minimal .atl-composer__plus {
+  --nx-plus-icon: 18px;
+}
+/* 图标一套比例 (设计稿 .cbtn): 34 圆钮里 18px 线图标, 1.6 线宽; 发送 34 里 17 */
+html:root[data-theme-skin="obsidian"] .neox-shell .atl-composer :is(.atl-composer__plus, .atl-composer__iconbtn) svg {
+  width: 18px;
+  height: 18px;
+  stroke-width: 1.6;
+}
+html:root[data-theme-skin="obsidian"] .neox-shell .atl-composer :is(.atl-composer__plus, .atl-composer__iconbtn) {
+  color: #a3a3a3;
+  transition: background-color 0.16s ease, color 0.16s ease, transform 0.16s cubic-bezier(0.34, 1.4, 0.5, 1);
+}
+html:root[data-theme-skin="obsidian"] .neox-shell .atl-composer :is(.atl-composer__plus, .atl-composer__iconbtn, .atl-composer__thinkchip):hover {
+  color: #ececec;
+  background: rgba(255, 255, 255, 0.07);
+}
+html:root[data-theme-skin="obsidian"] .neox-shell .atl-composer :is(.atl-composer__plus, .atl-composer__iconbtn, .atl-composer__thinkchip, .atl-composer__send):active {
+  transform: scale(0.92);
+}
+html:root[data-theme-skin="obsidian"] .neox-shell .atl-composer .atl-composer__send svg {
+  width: 18px;
+  height: 18px;
+}
+/* 模型 logo: 官方原色 (点睛色之一), 17px */
+html:root[data-theme-skin="obsidian"] .neox-shell .atl-composer .atl-composer__model img {
+  width: 17px;
+  height: 17px;
+}
+/* 右侧按钮组: 模型 / 思考 / 麦克风 / 发送 一律 4px, 原来 12-8-12 参差 */
+html:root[data-theme-skin="obsidian"][data-theme] .neox-shell .atl-composer--minimal .atl-composer__right.atl-composer__right {
+  gap: 4px;
+}
+html:root[data-theme-skin="obsidian"][data-theme] .neox-shell .atl-composer--minimal .atl-composer__right > :is(.atl-composer__thinkchip, .atl-composer__iconbtn, .atl-composer__send) {
+  margin-left: 0;
+  margin-right: 0;
+  --nx-voice-gap: 0px;
+}
+html:root[data-theme-skin="obsidian"][data-theme] .neox-shell .atl-empty-composer .atl-composer--minimal.is-expanded .atl-composer__right > .voice-input-btn,
+html:root[data-theme-skin="obsidian"][data-theme] .neox-shell .atl-empty-composer .atl-composer--minimal.is-expanded .atl-composer__right:not(:has(> .voice-input-btn)) > :is(.atl-composer__send, .atl-composer__stop, .atl-composer__retry) {
+  margin-left: auto;
+}
+/* 思考档: 陶土小人去色后是一团灰, 换成和其它按钮同一套的线图标 (灯泡); 档位只用亮度区分 */
+html:root[data-theme-skin="obsidian"] .neox-shell .atl-composer .atl-composer__thinkchip .nx-thinkchip__icon {
+  content: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a3a3a3' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 18h6M10 21h4'/%3E%3Cpath d='M12 3a6 6 0 0 0-3.6 10.8c.7.5 1.1 1.3 1.1 2.2h5c0-.9.4-1.7 1.1-2.2A6 6 0 0 0 12 3z'/%3E%3C/svg%3E");
+  width: 18px;
+  height: 18px;
+  filter: none;
+}
+html:root[data-theme-skin="obsidian"] .neox-shell .atl-composer .atl-composer__thinkchip:is(.nx-thinkchip--high, .nx-thinkchip--xhigh, .nx-thinkchip--max, .nx-thinkchip--ultra) .nx-thinkchip__icon {
+  content: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e6e6e6' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 18h6M10 21h4'/%3E%3Cpath d='M12 3a6 6 0 0 0-3.6 10.8c.7.5 1.1 1.3 1.1 2.2h5c0-.9.4-1.7 1.1-2.2A6 6 0 0 0 12 3z'/%3E%3C/svg%3E");
+}
+html:root[data-theme-skin="obsidian"] .neox-shell .atl-composer .atl-composer__thinkchip.nx-thinkchip--off .nx-thinkchip__icon {
+  opacity: 0.55;
+}
+/* type-system 在模型芯片自己身上声明了 --nx-model-h / pad, 同样要落在这个元素上 */
+html:root[data-theme-skin="obsidian"][data-theme] .neox-shell .atl-composer.atl-composer--minimal .atl-composer__model {
+  --nx-model-h: 34px;
+  --nx-model-pad: 0 10px 0 8px;
+  --nx-model-ring: none;
+  font-size: 13px;
+  color: #cfcfcf;
+}
+/* 圆钮统一无描边 (设计稿); 悬停才出一层浅底 */
+html:root[data-theme-skin="obsidian"][data-theme] .neox-shell .atl-composer .atl-composer__thinkchip.atl-composer__thinkchip {
+  box-shadow: none;
+}
+html:root[data-theme-skin="obsidian"][data-theme] .neox-shell .atl-composer .atl-composer__thinkchip:hover {
+  background: rgba(255, 255, 255, 0.07);
+}
+/* 思考档: 只留图标的圆钮, 档位在悬浮提示里 (title 已有「思考档位」) */
+html:root[data-theme-skin="obsidian"] .neox-shell .atl-composer--minimal .atl-composer__thinkchip .nx-thinkchip__label {
+  display: none;
+}
+html:root[data-theme-skin="obsidian"] .neox-shell .atl-composer--minimal .atl-composer__thinkchip {
+  width: var(--nx-mini-btn);
+  padding: 0;
+  justify-content: center;
+}
+html:root[data-theme-skin="obsidian"] .neox-shell .atl-composer__input::placeholder {
+  color: #6a6a6a;
+}
+
+/* ── 4. 生成中输入框流光 ──
+ * 挂在 boxwrap::before, 垫在输入框背后 1px: 输入框本身不透明, 只露出外沿一圈。
+ * 不碰 .atl-composer__box 的 box-shadow / outline —— 那几条被主题包 !important 占着,
+ * 也和团队模式光环 (boxwrap::after + outline) 互不干扰。
+ * 角度走 @property 动画: 只在生成中跑, 关动效 / 系统减弱动态时静止。 */
+@property --obs-ang {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+:root[data-theme-skin="obsidian"] .atl-composer .atl-composer__boxwrap {
+  isolation: isolate;
+}
+:root[data-theme-skin="obsidian"] .atl-composer .atl-composer__box {
+  anchor-name: --obs-composer-box;
+}
+:root[data-theme-skin="obsidian"] .atl-composer .atl-composer__boxwrap::before {
+  content: '';
+  position: absolute;
+  position-anchor: --obs-composer-box;
+  top: calc(anchor(top) - 1px);
+  left: calc(anchor(left) - 1px);
+  right: calc(anchor(right) - 1px);
+  bottom: calc(anchor(bottom) - 1px);
+  z-index: -1;
+  /* 12-04 用户「彩圈不贴合」: 这里写死 19, 输入框实际是 24 (--neox-shell-flat-composer-radius) —— 四个角彩圈切进框里。
+   * 跟输入框同一个变量 +1 (外扩 1px 的同心圆角) */
+  border-radius: calc(var(--neox-shell-flat-composer-radius, 18px) + 1px);
+  background: conic-gradient(from var(--obs-ang),
+    transparent 0turn 0.42turn,
+    var(--obs-ring-1) 0.6turn,
+    var(--obs-ring-2) 0.75turn,
+    var(--obs-ring-3) 0.88turn,
+    transparent 1turn);
+  opacity: 0;
+  transition: opacity 0.5s var(--neox-ease-out, ease);
+  pointer-events: none;
+  padding: 1px;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+:root[data-theme-skin="obsidian"] .atl-composer--minimal:not(.is-expanded) .atl-composer__boxwrap::before {
+  border-radius: calc(var(--nx-mini-radius, 24px) + 1px);
+}
+:root[data-theme-skin="obsidian"] .atl-composer--minimal.is-expanded .atl-composer__boxwrap::before {
+  border-radius: calc(var(--nx-card-radius, 18px) + 1px);
+}
+/* 用户可在设置里关掉跑着时的彩圈 (data-composer-ring="off") */
+html[data-composer-ring='off'] .atl-composer .atl-composer__boxwrap::before { display: none; }
+:root[data-theme-skin="obsidian"] .atl-composer.is-streaming .atl-composer__boxwrap::before {
+  opacity: 0.9;
+  animation: obs-ring-turn 3.6s linear infinite;
+}
+@keyframes obs-ring-turn {
+  to { --obs-ang: 360deg; }
+}
+:root[data-theme-skin="obsidian"] .atl-composer__boxwrap.is-mode-kind-target { --obs-ring-1: #ffb84d; --obs-ring-2: #ffd98a; --obs-ring-3: #ff9466; }
+:root[data-theme-skin="obsidian"] .atl-composer__boxwrap.is-mode-kind-team { --obs-ring-1: #5fd47a; --obs-ring-2: #9be8b0; --obs-ring-3: #3fd0b0; }
+:root[data-theme-skin="obsidian"] .atl-composer.is-streaming .atl-composer__box.is-mode-glow { outline-color: transparent; }
+:root[data-theme-skin="obsidian"] .atl-composer.is-streaming .atl-composer__boxwrap.is-mode-glow { box-shadow: none; }
+:root[data-theme-skin="obsidian"] .atl-composer.is-streaming .atl-composer__boxwrap.is-mode-running::after { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  :root[data-theme-skin="obsidian"] .atl-composer.is-streaming .atl-composer__boxwrap::before { animation: none; }
+}
+html[data-motion='off'][data-theme-skin="obsidian"] .atl-composer.is-streaming .atl-composer__boxwrap::before {
+  animation: none;
+}
+
+/* ════════════════ 侧栏 (RESTORE.md B) ════════════════ */
+html:root[data-theme-skin="obsidian"][data-theme] .neox-shell .neox-sidebar .neox-sidebar__newchat {
+  height: 32px;
+  font-size: 13px;
+  border-radius: 10px;
+  background: transparent;
+  box-shadow: none;
+}
+html:root[data-theme-skin="obsidian"][data-theme] .neox-shell .neox-sidebar .neox-sidebar__newchat:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+html:root[data-theme-skin="obsidian"][data-theme] .neox-shell .neox-sidebar .neox-sidebar__newchat-kbd {
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.38);
+}
+html:root[data-theme-skin="obsidian"][data-theme] .neox-shell .neox-sidebar .neox-wb__label {
+  font-size: 11.5px;
+  font-weight: 500;
+  color: #7d7d7d;
+  letter-spacing: 0.02em;
+}
+/* 会话行: 32 高 · 14/400 · 日期等宽 */
+/* 行与行之间留 3px 缝 (上下各 1.5): 悬停行和选中行各是一颗独立的胶囊, 不会贴成一整块 (用户 11-24「粘贴了」) */
+/* 12-04: 32 → 30, 会话字 14 → 13 (跟 Codex 同比例截图对比, 侧栏行距大了约 25%) */
+html:root[data-theme-skin="obsidian"][data-theme] .neox-shell .neox-sidebar .neox-wb-row {
+  height: 31px; /* 12-11 跟白玻璃同步: 会话行 30 → 32; 12-13 用户「大了一丢丢」→ 31 */
+  border-radius: 10px;
+  margin-block: 3px 0;
+  transition: background-color 140ms ease, box-shadow 140ms ease;
+}
+html:root[data-theme-skin="obsidian"][data-theme] .neox-shell .neox-sidebar .neox-wb-proj__head {
+  margin-block: 3px 0;
+  transition: background-color 140ms ease;
+}
+html:root[data-theme-skin="obsidian"][data-theme] .neox-shell .neox-sidebar .neox-wb-row__title {
+  font-size: 13px;
+  font-weight: 400;
+  color: #cfcfcf;
+}
+html:root[data-theme-skin="obsidian"][data-theme] .neox-shell .neox-sidebar :is(.neox-wb-row__time, .neox-wb-proj__count) {
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 11.5px;
+  color: #7d7d7d;
+}
+/* 日期平时不摆 (一列等宽数字很碎), 悬停那一行才出来 */
+html:root[data-theme-skin="obsidian"][data-theme] .neox-shell .neox-sidebar .neox-wb-row .neox-wb-row__time { opacity: 0; transition: opacity 140ms ease; }
+html:root[data-theme-skin="obsidian"][data-theme] .neox-shell .neox-sidebar .neox-wb-row:is(:hover, :focus-visible) .neox-wb-row__time { opacity: 1; }
+html:root[data-theme-skin="obsidian"][data-theme] .neox-shell .neox-sidebar .neox-wb-row.is-active {
+  background: rgba(255, 255, 255, 0.09);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+html:root[data-theme-skin="obsidian"][data-theme] .neox-shell .neox-sidebar .neox-wb-row.is-active .neox-wb-row__title {
+  color: #fff;
+  font-weight: 400;
+}
+html:root[data-theme-skin="obsidian"][data-theme] .neox-shell .neox-sidebar .neox-wb-row:not(.is-active):hover {
+  background: rgba(255, 255, 255, 0.045);
+}
+/* 项目行 34 → 32 高, 14 → 13 (12-04 跟会话行一起降) */
+html:root[data-theme-skin="obsidian"][data-theme] .neox-shell .neox-sidebar .neox-wb-proj__head {
+  height: 32px;
+  font-size: 13px;
+  font-weight: 400;
+  color: #e2e2e2;
+}
+/* B6 账户行 54 高: 头像 26、名 15/500、套餐徽章 .5px 描边。
+ * 右侧铃铛 / 工具是绝对定位 (bottom 26 = 40 高行的中线), 行加高 14 → 跟着抬 7 */
+html:root[data-theme-skin="obsidian"][data-theme] .neox-shell .neox-sidebar .neox-sidebar__acct-row {
+  height: 54px;
+}
+html:root[data-theme-skin="obsidian"][data-theme] .neox-shell .neox-sidebar .neox-sidebar__tools {
+  bottom: 33px;
+}
+/* 名字 14 (稿是 15, 但稿里这一行右边没有铃铛 + 工具两颗键; 15 时「example」被挤成省略号) */
+html:root[data-theme-skin="obsidian"][data-theme] .neox-shell .neox-sidebar .neox-sidebar__acct-name {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+}
+/* 更新小圆点钉在头像右上: 原 top 5 是按 40 高行算的 (头像顶 7), 行 54 时头像顶 14 */
+html:root[data-theme-skin="obsidian"][data-theme] .neox-shell .neox-sidebar .neox-sidebar__acct-update:not(.is-err) {
+  top: 12px;
+}
+html:root[data-theme-skin="obsidian"][data-theme] .neox-shell .neox-sidebar .neox-sidebar__acct-plan {
+  background: transparent;
+  box-shadow: inset 0 0 0 0.5px rgba(255, 255, 255, 0.18);
+  color: #a3a3a3;
+}
+
+/* B4 进行中 / 刚做完: 紧凑一行 (设计稿侧栏没有大卡) —— 缩略图 22 · 标题 · 右侧灰字状态; 进度是底部 2px 细线。
+ * 跟会话行同一套胶囊: 平时透明, 悬停 / 选中才浮出浅底。 */
+html:root[data-theme-skin="obsidian"][data-theme] .neox-shell .neox-sidebar .neox-wb-card {
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 10px;
+  min-height: 36px;
+  margin: 3px 0 0;
+  padding: 0 10px;
+  border-radius: 10px;
+  background: transparent;
+  box-shadow: none;
+  transition: background-color 140ms ease;
+}
+html:root[data-theme-skin="obsidian"][data-theme] .neox-shell .neox-sidebar .neox-wb-card:hover {
+  background: rgba(255, 255, 255, 0.045);
+}
+html:root[data-theme-skin="obsidian"][data-theme] .neox-shell .neox-sidebar .neox-wb-card.is-active {
+  background: rgba(255, 255, 255, 0.09);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+html:root[data-theme-skin="obsidian"][data-theme] .neox-shell .neox-sidebar .neox-wb-card .neox-wb-card__head {
+  grid-column: 2;
+  grid-row: 1;
+  min-width: 0;
+}
+html:root[data-theme-skin="obsidian"][data-theme] .neox-shell .neox-sidebar .neox-wb-card__title {
+  font-size: 14px;
+  font-weight: 400;
+  color: #e2e2e2;
+}
+html:root[data-theme-skin="obsidian"][data-theme] .neox-shell .neox-sidebar .neox-wb-card.is-active .neox-wb-card__title {
+  font-weight: 500;
+  color: #fff;
+}
+html:root[data-theme-skin="obsidian"][data-theme] .neox-shell .neox-sidebar .neox-wb-card .neox-wb-card__line {
+  grid-column: 3;
+  grid-row: 1;
+  max-width: 88px;
+  padding-left: 0;
+  font-size: 11.5px;
+  color: #7d7d7d;
+  white-space: nowrap;
+  overflow: hidden;
+}
+/* 没有缩略图子项的卡片不留空的第 1 列, 标题直接与分区标签左对齐 */
+html:root[data-theme-skin="obsidian"][data-theme] .neox-shell .neox-sidebar .neox-wb-card:not(:has(> .neox-wb-art)) {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+html:root[data-theme-skin="obsidian"][data-theme] .neox-shell .neox-sidebar .neox-wb-card:not(:has(> .neox-wb-art)) .neox-wb-card__head {
+  grid-column: 1;
+}
+html:root[data-theme-skin="obsidian"][data-theme] .neox-shell .neox-sidebar .neox-wb-card:not(:has(> .neox-wb-art)) .neox-wb-card__line {
+  grid-column: 2;
+}
+html:root[data-theme-skin="obsidian"][data-theme] .neox-shell .neox-sidebar .neox-wb-card:not(:has(> .neox-wb-art)) .neox-wb-card__bar {
+  left: 10px;
+}
+html:root[data-theme-skin="obsidian"][data-theme] .neox-shell .neox-sidebar .neox-wb-card .neox-wb-card__proj {
+  display: none;
+}
+html:root[data-theme-skin="obsidian"][data-theme] .neox-shell .neox-sidebar .neox-wb-card .neox-wb-card__bar {
+  position: absolute;
+  left: 42px;
+  right: 10px;
+  bottom: 3px;
+  height: 2px;
+  margin: 0;
+}
+html:root[data-theme-skin="obsidian"][data-theme] .neox-shell .neox-sidebar .neox-wb-card .neox-wb-art.neox-wb-art {
+  position: static;
+  translate: none;
+  grid-column: 1;
+  grid-row: 1;
+  width: 22px;
+  height: 22px;
+}
+html:root[data-theme-skin="obsidian"][data-theme] .neox-shell .neox-sidebar .neox-wb-card .neox-wb-art.neox-wb-art img {
+  width: 22px;
+  height: 22px;
+  border-radius: 5px;
+}
+
+/* ════════════════ 对话 (RESTORE.md D) ════════════════ */
+html:root[data-theme-skin="obsidian"][data-theme] .neox-shell :is(.neox-shell__main > .neox-shell__tab-stack, .neox-shell__right > .neox-shell__right-stack) {
+  /* 12-06: 「卡片透明」磨砂 / 通透时读 --nx-card-board (glass-tint.css) —— 这条优先级高, 原来把玻璃板盖成了纯黑 */
+  background-color: var(--nx-card-board, #181818);
+}
+html:root[data-theme-skin="obsidian"][data-theme] .neox-shell .agent-timeline {
+  --nx-msg-fg: #f7f7f7;
+  --nx-tool-fg: #adadad;
+}
+html:root[data-theme-skin="obsidian"][data-theme] .neox-shell .atl-msg__text.atl-msg__text--user {
+  background: #1f3a60;
+  color: #edf2fa;
+  border-radius: 16px;
+  box-shadow: inset 0 0 0 0.5px rgba(140, 180, 255, 0.12);
+}
+html:root[data-theme-skin="obsidian"][data-theme] .neox-shell .agent-timeline {
+  --nx-icode-bg: #2b2b2b;
+  --nx-icode-border: rgba(255, 255, 255, 0.07);
+}
+html:root[data-theme-skin="obsidian"][data-theme] .neox-shell :is(.atl-feed > .atl-row-clamp, .atl-feed__virtual-item > .atl-row-clamp, .atl-shell .atl-composer, .atl-shell .atl-approve-dock, .atl-shell .nx-dock) {
+  --atl-content-max: 720px;
+  padding-left: max(56px, calc((100% - 720px) / 2));
+  padding-right: max(33px, calc((100% - 720px) / 2));
+}
+html:root[data-theme-skin="obsidian"][data-theme] .neox-shell .atl-shell .agent-timeline--empty-focus :is(.atl-composer, .atl-approve-dock, .nx-dock) {
+  padding-left: 0;
+  padding-right: 0;
+}
+
+html:root[data-theme-skin="obsidian"][data-theme] .neox-shell .atl-text-renderer .markdown-content {
+  --md-gap: 12px;
+  /* 12-11 对标 WorkBuddy (跟白玻璃同一套): 字 14 (type-system), 行距 24, 列表项之间 4 */
+  --nx-para-lh: 24px;
+  --nx-li-lh: 24px;
+  --nx-li-gap: 4px;
+}
+/* 段落 → 紧跟的列表: 列表是这一段的展开, 4 (不是新起一块的 12) */
+html:root[data-theme-skin="obsidian"][data-theme] .neox-shell .atl-text-renderer .markdown-content > :is(.md-paragraph, p) + :is(ul, ol) {
+  --md-block-gap: 4px;
+}
+html:root[data-theme-skin="obsidian"][data-theme] .neox-shell .atl-text-renderer .markdown-content :is(.md-paragraph, p, ul, ol, .md-table-scroller, pre, blockquote) {
+  --md-block-gap: var(--md-gap);
+}
+html:root[data-theme-skin="obsidian"][data-theme] .neox-shell .atl-text-renderer .markdown-content :is(h1, h2, h3, h4) {
+  --md-block-gap: 16px;
+}
+/* 标题 → 下一块 6 (12-11 跟白玻璃 / WorkBuddy 一致: 1.25 行; 4 时标题贴得太紧) */
+html:root[data-theme-skin="obsidian"][data-theme] .neox-shell .atl-text-renderer .markdown-content :is(h1, h2, h3, h4) + :is(.md-paragraph, p, ul, ol, .md-table-scroller, pre, blockquote) {
+  --md-block-gap: 6px;
+}
+/* 列表项里的段落 / 子列表: 跟项本身贴着 */
+html:root[data-theme-skin="obsidian"][data-theme] .neox-shell .atl-text-renderer .markdown-content li :is(.md-paragraph, p, ul, ol) {
+  --md-block-gap: 4px;
+}
+html:root[data-theme-skin="obsidian"][data-theme] .neox-shell .atl-text-renderer .markdown-content :is(h1, h2) {
+  font-size: 17px;
+  line-height: 1.5;
+}
+html:root[data-theme-skin="obsidian"][data-theme] .neox-shell .atl-text-renderer .markdown-content h3 {
+  font-size: 16px;
+  line-height: 1.5;
+}
+html:root[data-theme-skin="obsidian"][data-theme] .neox-shell .atl-text-renderer .markdown-content h4 {
+  font-size: 14px;
+  line-height: 1.5;
+}
+html:root[data-theme-skin="obsidian"][data-theme] .neox-shell .atl-text-renderer .markdown-content :is(ul, ol) {
+  padding-left: 22px;
+}
+/* 圆点跟字同色 (12-11 对标 WorkBuddy 实心点, 一眼数得出几条); 序号仍降一档灰 */
+html:root[data-theme-skin="obsidian"][data-theme] .neox-shell .atl-text-renderer .markdown-content li::marker {
+  color: #9a9a9a;
+  font-variant-numeric: tabular-nums;
+}
+html:root[data-theme-skin="obsidian"][data-theme] .neox-shell .atl-text-renderer .markdown-content ul > li::marker {
+  color: #ececec;
+  font-size: 1.15em;
+}
+html:root[data-theme-skin="obsidian"][data-theme] .neox-shell .atl-text-renderer .markdown-content strong {
+  color: #fafafa;
+  font-weight: 600;
+}
+html:root[data-theme-skin="obsidian"][data-theme] .neox-shell .atl-text-renderer .markdown-content a:not(.md-heading-link) {
+  color: var(--nx-link, #6ea8fe);
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  transition: text-decoration-color 0.15s ease, color 0.15s ease;
+}
+html:root[data-theme-skin="obsidian"][data-theme] .neox-shell .atl-text-renderer .markdown-content a:not(.md-heading-link):hover {
+  color: var(--nx-link, #6ea8fe);
+  text-decoration-color: currentColor;
+}
+/* 代码块跟上下文的距离跟段距一致 (原来 14.4, 而段距 6 —— 两种节奏打架) */
+html:root[data-theme-skin="obsidian"][data-theme] .neox-shell .atl-text-renderer .markdown-content .md-code-block {
+  margin-block: var(--md-gap);
+}
+
+/* 代码块底色是 color-mix(fg 5.5%, --neox-bg-base) !important —— 改它读的底色 */
+html:root[data-theme-skin="obsidian"][data-theme] .neox-shell .agent-timeline .md-code-block {
+  --neox-bg-base: #191919;
+  box-shadow: inset 0 0 0 0.5px rgba(255, 255, 255, 0.07);
+}
+html:root[data-theme-skin="obsidian"][data-theme] .neox-shell .agent-timeline :is(.md-code-line, .md-code-linenum, .md-code-linetext) {
+  font-size: 12.5px;
+  line-height: 22px;
+}
+html:root[data-theme-skin="obsidian"][data-theme] .neox-shell .agent-timeline .md-code-linenum {
+  color: #4d4d4d;
+}
+html:root[data-theme-skin="obsidian"][data-theme] .neox-shell .agent-timeline :is(.atl-msg__footer-time, .atl-msg__footer-model, .atl-msg__footer-meta) {
+  font-variant-numeric: tabular-nums;
+  font-size: 12px;
+  color: #666;
+}
+html:root[data-theme-skin="obsidian"][data-theme] .neox-shell .agent-timeline .atl-changes {
+  background: #232323;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.035), 0 0 0 0.5px rgba(255, 255, 255, 0.07);
+}
+html:root[data-theme-skin="obsidian"][data-theme] .neox-shell .agent-timeline .atl-commit {
+  background: #232323;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.035), 0 0 0 0.5px rgba(255, 255, 255, 0.07);
+}
+html:root[data-theme-skin="obsidian"][data-theme] .neox-shell .agent-timeline .atl-commit__stat .is-add { color: color-mix(in srgb, #86efac 60%, #cfcfcf); }
+html:root[data-theme-skin="obsidian"][data-theme] .neox-shell .agent-timeline .atl-commit__stat .is-del { color: color-mix(in srgb, #fca5a5 60%, #cfcfcf); }
+html:root[data-theme-skin="obsidian"][data-theme] .neox-shell .agent-timeline .atl-changes__head {
+  border-bottom: 0.5px solid rgba(255, 255, 255, 0.06);
+}
+/* 只有 +N / −N 这类数字用等宽; 「1 个文件」这种字不用 (12-04: 「1 file」等宽体跟标题挤在一起像代码) */
+html:root[data-theme-skin="obsidian"][data-theme] .neox-shell .agent-timeline :is(.atl-turn-summary__stat, .atl-turn-summary__add, .atl-turn-summary__del) {
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+}
+html:root[data-theme-skin="obsidian"][data-theme] .neox-shell .agent-timeline .atl-scroll-bottom {
+  background: #2a2a2a;
+  border-color: transparent;
+  color: #cfcfcf;
+  box-shadow: inset 0 0.5px 0 rgba(255, 255, 255, 0.1), 0 0 0 0.5px rgba(255, 255, 255, 0.07), 0 6px 16px -6px rgba(0, 0, 0, 0.7);
+}
+
+/* ════════════════ 窗口底层 ════════════════
+ * 夜陶的 --anye-graphite-* 是 :root 上的 !important 变量 (#151515 起), 外面压不动;
+ * 它铺在 .neox-shell::before 上, 板子提到顶后从 8px 缝里露成一条黑带 —— 让那条规则读 --nx-shell-underlay。 */
+html:root[data-theme-skin="obsidian"] .neox-shell {
+  --nx-shell-underlay: var(--neox-bg-canvas);
+}
+
+/* ════════════════ H1 mac 真玻璃 ════════════════
+ * syncSkinWindowGlass (state/motionPreferences.ts) 在 mac + 黑玻璃时让窗口走系统 sidebar 材质
+ * 并挂 data-skin-glass="on"。这里把「画布」那几层全部掏空 (外壳 / 侧栏 / 顶栏 / 板子外框),
+ * 只在最底下 ::before 留一层淡墨, 统一压暗系统材质; 对话板和 Surface 仍是实色。 */
+html:root:root:root[data-theme-pack][data-skin-glass="on"] .neox-shell.neox-shell {
+  --nx-shell-bg: transparent;
+  /* 设计稿: 外框是浅一阶的灰玻璃 rgba(42,44,46,.74), 上面压 #1E1E1E 深色板 —— 对比就从这来。
+   * 不能用深墨 (外框和板子糊成一片); 不透明度 .8 让背后窗口不透出轮廓。 */
+  /* 12-04: .8 灰 → 更深更实 (用户对比 Codex: 侧栏「灰不溜秋」, 背后桌面透出来发灰) */
+  --nx-shell-underlay: rgba(34, 34, 36, 0.9);
+  /* 外壳 / 侧栏 / 顶栏 / 板外框的底色都改读这个 (anye-flat.css 里 var(--nx-chrome-fill, 原值)) */
+  --nx-chrome-fill: transparent;
+  background: transparent;
+}
+
+/* ════════════════ H2 浮层模糊 ════════════════
+ * 菜单 / 选择器 / 加号菜单 / 侧栏工具坞 / 通知都读 --nx-menu-* (context-menu.css 的共享面)。
+ * 半透明底 + 背景模糊 + .5px 亮边 + 顶部 1px 高光, 背后的对话透出一点轮廓。 */
+html:root[data-theme-skin="obsidian"][data-theme="dark"] {
+  --nx-menu-bg: rgba(38, 38, 38, 0.72);
+  --nx-menu-blur: blur(28px) saturate(1.6);
+  --nx-menu-border: rgba(255, 255, 255, 0.11);
+  /* 落影收紧: 原先 60px 大晕在侧栏上糊出一团黑 */
+  --nx-menu-shadow:
+    inset 0 0.5px 0 rgba(255, 255, 255, 0.08),
+    0 0 0 0.5px rgba(0, 0, 0, 0.5),
+    0 10px 28px -10px rgba(0, 0, 0, 0.55),
+    0 2px 6px -2px rgba(0, 0, 0, 0.35);
+  --nx-menu-item-hover: rgba(255, 255, 255, 0.085);
+  --nx-menu-divider: rgba(255, 255, 255, 0.07);
+  --nx-menu-fg: #ececec;
+  --nx-menu-muted: rgba(236, 236, 236, 0.56);
+}
+/* 子菜单箭头: 实心 ▶ 换成和菜单图标同粗细的细 chevron */
+html:root[data-theme-skin="obsidian"] .neox-context-menu-arrow {
+  font-size: 0;
+  width: 14px;
+  height: 14px;
+  display: inline-block;
+  background: currentColor;
+  opacity: 0.5;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 6 6 6-6 6'/%3E%3C/svg%3E") center / 14px no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 6 6 6-6 6'/%3E%3C/svg%3E") center / 14px no-repeat;
+}
+html:root[data-theme-skin="obsidian"] :is(.atl-plusmenu, .neox-sidebar__dock) {
+  -webkit-backdrop-filter: var(--nx-menu-blur);
+  backdrop-filter: var(--nx-menu-blur);
+}
+html:root[data-theme-skin="obsidian"][data-theme="dark"][data-skin-glass="on"] {
+  --nx-menu-blur: none;
+  /* 实底: 没有模糊时 .97 那 3% 会让背后的正文透出一层字影 */
+  --nx-menu-bg: #262627;
+}
+
+/* ════════════════ F 丝滑 (设计稿 ui5-graphite) ════════════════
+ * F1 新段落「从模糊里浮现」: 只动 opacity + filter, 不动 transform —— 位移会改滚动高度, 打扰贴底滚动。
+ *    agent-timeline.css 原本是纯淡入 320ms, 黑玻璃换成 blur 4px → 0, 420ms。
+ * F1b 正在长的最后一段, 底部一行渐隐 (像设计稿那样新字先淡后实)。mask 不改布局。
+ * F4 刚发出的气泡: 从右下 (输入框方向) 轻轻回弹落位; 只给 --fresh 行, 打开历史不播。 */
+html:root[data-theme-skin="obsidian"] .atl-row-clamp--fresh .atl-msg__text--user {
+  transform-origin: 100% 100%;
+  animation: obs-send 460ms cubic-bezier(0.34, 1.3, 0.5, 1) both;
+}
+@keyframes obs-send {
+  from { opacity: 0.3; transform: translate(0, 18px) scale(0.96); }
+  to   { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html:root[data-theme-skin="obsidian"] .atl-text-renderer.is-streaming :is(.markdown-content > *, .markdown-content li, .markdown-content tr),
+  html:root[data-theme-skin="obsidian"] .atl-row-clamp--fresh .atl-msg__text--user { animation: none; }
+}
+html[data-motion='off'][data-theme-skin="obsidian"] :is(.atl-text-renderer.is-streaming .markdown-content > *, .atl-row-clamp--fresh .atl-msg__text--user) {
+  animation: none;
+}
+
+
+/* 项目选择弹层 (project-picker.css 自带一套暗色, 是夜陶暖棕 #26241f) → 黑玻璃浮层 */
+html:root[data-theme-skin="obsidian"][data-theme="dark"] .nx-projpick {
+  --pp-face: var(--nx-menu-bg);
+  --pp-edge: var(--nx-menu-border);
+  --pp-ink: #ececec;
+  --pp-muted: rgba(236, 236, 236, 0.5);
+  --pp-hover: rgba(255, 255, 255, 0.075);
+  --pp-current: rgba(255, 255, 255, 0.09);
+  --pp-field: rgba(255, 255, 255, 0.06);
+  --pp-blue: #ececec;
+  box-shadow: var(--nx-menu-shadow);
+  -webkit-backdrop-filter: var(--nx-menu-blur);
+  backdrop-filter: var(--nx-menu-blur);
+}
+
+/* ════════════════ 首页 (RESTORE.md E) ════════════════
+ * 漩涡 72 → 56、问候 28 → 22/600、快捷芯片 34 高 .5px 描边、成品架浮钮 34。 */
+html:root[data-theme-skin="obsidian"][data-theme] .neox-shell .agent-timeline .atl-empty-stage .nx-mk {
+  width: 56px;
+  height: 56px;
+}
+html:root[data-theme-skin="obsidian"][data-theme] .neox-shell .agent-timeline .atl-empty-stage__title {
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+html:root[data-theme-skin="obsidian"] .work-starters :is(.work-starters__item, button) {
+  height: 35px;
+  font-size: 13px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.038);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), inset 0 0 0 0.5px rgba(255, 255, 255, 0.11);
+  transition: background-color 160ms ease, box-shadow 160ms ease, color 160ms ease, transform 180ms cubic-bezier(0.22, 1.18, 0.36, 1);
+}
+html:root[data-theme-skin="obsidian"] .work-starters :is(.work-starters__item, button):hover {
+  background: rgba(255, 255, 255, 0.075);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10), inset 0 0 0 0.5px rgba(255, 255, 255, 0.18), 0 6px 16px -10px rgba(0, 0, 0, 0.55);
+  transform: translateY(-1px);
+}
+html:root[data-theme-skin="obsidian"] .work-starters :is(.work-starters__item, button):active {
+  transform: scale(0.975);
+}
+/* 快捷芯片: 使用手绘极简光学矢量图标（无底框、主墨色外廓 + 克制单点语义色），去掉廉价 ↗ 尾箭头 */
+html:root[data-theme-skin="obsidian"] .work-starters__art {
+  display: none;
+}
+html:root[data-theme-skin="obsidian"][data-theme] .neox-shell .work-starters .work-starters__card {
+  gap: 7.5px;
+  padding: 0 14px 0 12px;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.78);
+}
+html:root[data-theme-skin="obsidian"][data-theme] .neox-shell .work-starters .work-starters__card .work-starters__glyph {
+  color: rgba(255, 255, 255, 0.68);
+}
+html:root[data-theme-skin="obsidian"][data-theme] .neox-shell .work-starters .work-starters__card:hover {
+  color: #fff;
+}
+html:root[data-theme-skin="obsidian"][data-theme] .neox-shell .work-starters .work-starters__card:hover .work-starters__glyph {
+  color: rgba(255, 255, 255, 0.94);
+}
+/* 右下角「成品架」/ 左下头像: 跟快捷芯片同一种 —— 极淡白底 + .5px 亮边 (不加 backdrop-filter, mac 真玻璃下会出发暗的框) */
+html:root[data-theme-skin="obsidian"][data-theme] .neox-shell .atl-shelf-btn {
+  background: rgba(255, 255, 255, 0.05);
+  box-shadow: inset 0 0 0 0.5px rgba(255, 255, 255, 0.1), 0 8px 20px -10px rgba(0, 0, 0, 0.5);
+  color: #d8d8d8;
+}
+html:root[data-theme-skin="obsidian"][data-theme] .neox-shell .atl-shelf-btn:hover {
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 0 0 0.5px rgba(255, 255, 255, 0.16), 0 8px 20px -10px rgba(0, 0, 0, 0.5);
+  color: #fff;
+}
+html:root[data-theme-skin="obsidian"][data-theme] .neox-shell .neox-rail__avatar {
+  background: rgba(255, 255, 255, 0.06);
+  box-shadow: inset 0 0 0 0.5px rgba(255, 255, 255, 0.12);
+}
+html:root[data-theme-skin="obsidian"][data-theme] .neox-shell .neox-rail__avatar .neox-rail__avatar-fallback { background: transparent; }
+html:root[data-theme-skin="obsidian"][data-theme] .neox-shell .neox-rail__avatar:hover {
+  background: rgba(255, 255, 255, 0.1);
+  box-shadow: inset 0 0 0 0.5px rgba(255, 255, 255, 0.2);
+}
+
+/* ════════════════ Surface (RESTORE.md G) ════════════════
+ * 工作台首页: 去掉点阵 / 弧线装饰和那句说明; 启动格 .5px 亮边 + 悬停抬一档 + 按下回弹; 图标 28。 */
+html:root[data-theme-skin="obsidian"] .neox-shell__right :is(.sfc-landing__dots, .sfc-landing__curve, .sfc-landing__desc) {
+  display: none;
+}
+html:root[data-theme-skin="obsidian"] .neox-shell__right .sfc-landing__title {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 18px;
+}
+html:root[data-theme-skin="obsidian"] .neox-shell__right .sfc-launch__tile {
+  background: rgba(255, 255, 255, 0.03);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.035), inset 0 0 0 0.5px rgba(255, 255, 255, 0.075);
+  transition: background-color 160ms ease, transform 200ms cubic-bezier(0.34, 1.4, 0.5, 1);
+}
+html:root[data-theme-skin="obsidian"] .neox-shell__right .sfc-launch__tile:hover {
+  background: rgba(255, 255, 255, 0.065);
+}
+html:root[data-theme-skin="obsidian"] .neox-shell__right .sfc-launch__tile:active {
+  transform: scale(0.97);
+}
+html:root[data-theme-skin="obsidian"] .neox-shell__right .sfc-launch__icon {
+  width: 28px;
+  height: 28px;
+}
+html:root[data-theme-skin="obsidian"] .neox-shell__right .sfc-launch__name {
+  font-weight: 500;
+  color: #ececec;
+}
+html:root[data-theme-skin="obsidian"] .neox-shell__right .sfc-launch__hint {
+  color: #7d7d7d;
+}
+
+/* 终端 (TerminalView 读 --xterm-*, 切皮肤时 MutationObserver 已监听 data-theme-skin): 光标 / 选区去掉金色 */
+html:root[data-theme-skin="obsidian"][data-theme="dark"],
+html:root[data-theme-skin="obsidian"][data-theme="dark"] :is(.xterm, .neox-shell) {
+  --xterm-cursor: #ececec;
+  --xterm-cursor-accent: #1e1e1e;
+  --xterm-selection: rgba(255, 255, 255, 0.18);
+  --xterm-fg: #e2e2e2;
+}
+
+/* ════════════════ 状态色 (H3 对比度) ════════════════
+ * 陶土的危险红 #C2492F / 警告琥珀 #B7791F 是给暖纸调的, 黑底上发闷 (对比 < 4.5)。
+ * 黑玻璃用设计稿的暗色信号色: 错 #F2555A、警 #E3A33B、好 #3FB950。 */
+html:root[data-theme-skin="obsidian"][data-theme="dark"] {
+  --color-danger: #f2555a;
+  --color-warning: #e3a33b;
+  --color-success: #3fb950;
+  --neox-warning-600: #e3a33b;
+  --neox-warn: #e3a33b;
+}
+html:root[data-theme-skin="obsidian"][data-theme="dark"] .settings-page {
+  --acc3-red: #f2555a;
+}
+html:root[data-theme-skin="obsidian"][data-theme="dark"] .mcp3 .mcp3-preset__tag {
+  color: #ff7b72;
+  background: rgba(242, 85, 90, 0.12);
+}
+html:root[data-theme-skin="obsidian"][data-theme="dark"] .mcp3 .mcp3-preset__act.is-key {
+  color: #e3a33b;
+  background: rgba(227, 163, 59, 0.12);
+}
+html:root[data-theme-skin="obsidian"][data-theme="dark"] :is(.pv-row__status.is-err, .pv-btn--danger, .pv-row__err, .ag-seg__btn.is-danger.is-on, .atl-bgcard__state.is-bad) {
+  color: #f2555a;
+}
+html:root[data-theme-skin="obsidian"][data-theme="dark"] :is(.pv-row__status.is-warn, .pv-row__status.is-slow, .acc3-risk svg) {
+  color: #e3a33b;
+}
+/* 写死 #C2492F 的失败态 (clay-studio.css / 各设置 tab): 黑底上换亮一档的中性红 */
+html:root[data-theme-skin="obsidian"][data-theme] .neox-shell .agent-timeline :is(
+  .atl-bgcard__state.is-bad em,
+  .nx-trow__m.is-bad,
+  .nx-tool.is-failed > .nx-trow .nx-trow__v,
+  .nx-office__doc del,
+  .nx-tool__body .atl-computer__badge--err,
+  .atl-computer__steps li.is-failed .atl-computer__step-mark,
+  .nx-tool__body .atl-plan__row.is-fail,
+  .nx-tool__body .atl-term__chip.is-fail,
+  .nx-tgroup.is-failed .nx-tgroup__head .nx-trow__ic
+) {
+  color: #ff7b72;
+}
+html:root[data-theme-skin="obsidian"][data-theme] .neox-shell .agent-timeline :is(.atl-bgcard__state.is-bad em, .nx-tool__body .atl-computer__badge--err, .nx-tool__body .atl-term__chip.is-fail) {
+  background: rgba(242, 85, 90, 0.12);
+}
+html:root[data-theme-skin="obsidian"][data-theme] {
+  --neox-danger-600: #f2555a;
+}
+html:root[data-theme-skin="obsidian"][data-theme] .settings-page {
+  --ci3-red: #f2555a;
+}
+html:root[data-theme-skin="obsidian"][data-theme] .neox-shell :is(.nx-mem-page .mem-foot__clear, .gh3 .gh3-state.is-warn) {
+  color: #ff7b72;
+  background: rgba(242, 85, 90, 0.1);
+}
+html:root[data-theme-skin="obsidian"][data-theme] .neox-shell .settings-page :is(.acc3, .br3, .sh3) {
+  --acc3-red: #f2555a;
+  --acc3-amber: #e3a33b;
+}
+html:root[data-theme-skin="obsidian"][data-theme] .neox-shell .br3 .br-sites.is-danger .br-sites__label {
+  color: #ff7b72;
+}
+html:root[data-theme-skin="obsidian"][data-theme] .neox-shell .sh3 .sh3-badge.is-warm {
+  color: #e3a33b;
+  background: rgba(227, 163, 59, 0.12);
+}
+
+
+html:root[data-theme-skin="obsidian"] .neox-shell .mcp3 .mcp3-preset:hover:not(:disabled) .mcp3-preset__act:not(.is-key) {
+  color: #141414;
+  background: #ececec;
+}
+
+
+/* ════════════════ 设置页 (照设计稿的语言: 左侧玻璃导航 + 右侧深色板, 单色、细线、无泥塑) ════════════════ */
+/* 页头: 64px 陶土小物件去掉, 标题 22 / 副标 13 灰, 一列排 */
+html:root[data-theme-skin="obsidian"] .neox-shell .settings-page .nx-page-title {
+  grid-template-columns: 1fr;
+  column-gap: 0;
+  row-gap: 4px;
+  margin-bottom: 22px;
+}
+html:root[data-theme-skin="obsidian"] .neox-shell .settings-page :is(.usage-head, .pv-head, .subv2__head--plan, .mp-titlebar) .nx-page-title,
+html:root[data-theme-skin="obsidian"] .neox-shell .settings-page :is(.share-tab, .diag-tab) > .nx-page-title {
+  margin-bottom: 0;
+}
+html:root[data-theme-skin="obsidian"] .neox-shell .settings-page .nx-page-title::before {
+  content: none;
+}
+html:root[data-theme-skin="obsidian"] .neox-shell .settings-page .nx-page-title :is(.nx-page-title__title, .nx-page-title__subtitle) {
+  grid-column: 1;
+}
+html:root[data-theme-skin="obsidian"] .neox-shell .settings-page .nx-page-title__title {
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: #f2f2f2;
+}
+html:root[data-theme-skin="obsidian"] .neox-shell .settings-page .nx-page-title__subtitle {
+  margin: 0;
+  font-size: 13px;
+  color: #8a8a8a;
+}
+/* 分组卡: 比板子亮一阶的实底, 描边压到几乎看不见 (原来 .08 白线一圈一圈勾出来, 很「表格」) */
+html:root[data-theme-skin="obsidian"][data-theme] .neox-shell .settings-page :is(
+  .nx-card.neox-material--regular, .nx-card.neox-material--thin, .settings-section, .mp-pane, .mp-section,
+  .memory-browser-compact, .keymap-group, .keymap-footer-hint, .cloud-agent-tab__stat, .cloud-agent-tab__empty,
+  .cloud-agent-tab__item, .theme-surface-group, .account-overview__hero, .account-overview__stat,
+  .account-overview__panel, .apiv2__card, .ppg-card, .ppg-hero, .apf-picked, .apf-card, .sub-soft,
+  .sub-duo__card, .subv2__compare-col, .usg-soft
+) {
+  --nx-card-border: rgba(255, 255, 255, 0.05);
+  --nx-soft-card-bg: #242424;
+}
+/* 行图标的小方底去掉, 只留线图标 */
+html:root[data-theme-skin="obsidian"] .neox-shell .settings-page .th3-ico {
+  background: transparent;
+  color: #a3a3a3;
+}
+/* 左侧导航: 跟主侧栏同一套 —— 13px 常规字重, 选中浅白底 + 顶部高光, 图标灰 */
+html:root[data-theme-skin="obsidian"] .neox-shell .settings-page .settings-nav .nav-item {
+  --nx-nav-weight: 400;
+  --nx-nav-fg: #c8c8c8;
+}
+html:root[data-theme-skin="obsidian"] .neox-shell .settings-page .settings-nav .nav-item.active {
+  --nx-nav-weight-active: 500;
+  --nx-nav-active-bg: rgba(255, 255, 255, 0.09);
+  --nx-nav-active-fg: #fff;
+}
+html:root[data-theme-skin="obsidian"] .neox-shell .settings-page .settings-nav .nav-item svg {
+  color: #9a9a9a;
+}
+html:root[data-theme-skin="obsidian"] .neox-shell .settings-page .settings-nav .nav-item:hover:not(.active) {
+  background: rgba(255, 255, 255, 0.05);
+}
+html:root[data-theme-skin="obsidian"] .neox-shell .settings-page .settings-nav .nav-item.active.active {
+  font-weight: 500;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.09);
+  box-shadow: inset 0 0.5px 0 rgba(255, 255, 255, 0.06);
+}
+html:root[data-theme-skin="obsidian"] .neox-shell .settings-page .settings-nav .nav-item.active svg {
+  color: #fff;
+}
+html:root[data-theme-skin="obsidian"] .neox-shell .settings-page :is(.settings-nav__group-label, .settings-nav__group-title) {
+  font-size: 11.5px;
+  color: #7d7d7d;
+}
+html:root[data-theme-skin="obsidian"] .neox-shell .settings-page .settings-sidebar__search {
+  background: rgba(255, 255, 255, 0.06);
+  box-shadow: inset 0 0.5px 0 rgba(255, 255, 255, 0.05), 0 0 0 0.5px rgba(255, 255, 255, 0.06);
+}
+html:root[data-theme-skin="obsidian"] .neox-shell .settings-page.is-embedded.has-nav .settings-main {
+  --nx-settings-pane-surface: #1e1e1e;
+}
+
+/* ════════════════ 首次引导 / 登录 (H7) ════════════════
+ * 黑玻璃皮肤同步主界面 --nx-glass-wash 氛围渐变，通透深灰玻璃卡 + 发丝高光 + 银白描边。 */
+html:root[data-theme-skin="obsidian"][data-theme="dark"] .obv3 {
+  --ob-bg: var(--nx-glass-wash, #111214);
+  --ob-ambient: radial-gradient(64% 48% at 50% -8%, rgba(255, 255, 255, 0.05) 0%, transparent 72%);
+  --ob-fg: #f2f2f4;
+  --ob-muted: rgba(255, 255, 255, 0.58);
+  --ob-hint: rgba(255, 255, 255, 0.42);
+  --ob-card: rgba(255, 255, 255, 0.036);
+  --ob-card-hover: rgba(255, 255, 255, 0.06);
+  --ob-card-active: rgba(255, 255, 255, 0.082);
+  --ob-border: rgba(255, 255, 255, 0.09);
+  --ob-border-hover: rgba(255, 255, 255, 0.2);
+  --ob-hairline: rgba(255, 255, 255, 0.08);
+  --ob-ring: rgba(255, 255, 255, 0.56);
+  --ob-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 16px 40px -18px rgba(0, 0, 0, 0.48);
+  --ob-ring-glow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 18px 44px -18px rgba(0, 0, 0, 0.62);
+  --ob-icon-accent: #9b95ff;
+  --ob-primary-bg: #f2f2f4;
+  --ob-primary-fg: #111214;
+  --ob-soft-bg: rgba(255, 255, 255, 0.045);
+  --ob-soft-hover: rgba(255, 255, 255, 0.095);
+  --ob-accent: #f2f2f4;
+}
+
+/* 黑玻璃下外框底色一律透明: 开了窗口玻璃透出系统材质, 没开 (Windows / 关玻璃) 透出外壳本身的画布色, 看起来一样 */
+html:root:root:root[data-theme-pack][data-theme-skin="obsidian"] .neox-shell.neox-shell {
+  --nx-chrome-fill: transparent;
+}
+
+html:root[data-theme-skin="obsidian"] .neox-shell .settings-page :is(.ws-engine, .nx-radio-card) {
+  background: rgba(255, 255, 255, 0.035);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.07);
+}
+html:root[data-theme-skin="obsidian"] .neox-shell .settings-page :is(.ws-engine.is-on, .nx-radio-card[data-on="true"]) {
+  background: rgba(255, 255, 255, 0.07);
+  border-color: var(--clay-blue);
+  box-shadow: none;
+}
+/* 12-02 逐页扫深色实边: 订阅页「还没有券」虚线框读的是浅色那份线色, 黑玻璃上成一圈黑线 */
+html:root[data-theme-skin="obsidian"] .neox-shell .cw-empty {
+  border-color: rgba(255, 255, 255, 0.14);
+}
+/* 12-11 黑玻璃巡检: 询问「已回答」那颗签 —— --clay-blue 在这里是近白, 白勾压在近白圆上看不见。
+ * 签身极淡白 + .5px 亮边, 圆点近白、勾用深色 */
+html:root[data-theme-skin="obsidian"] .neox-shell .agent-timeline .nx-ask-done__pick {
+  background: rgba(255, 255, 255, 0.06);
+  box-shadow: inset 0 0 0 0.5px rgba(255, 255, 255, 0.14);
+}
+html:root[data-theme-skin="obsidian"] .neox-shell .agent-timeline .nx-ask-done__pick > i {
+  background: #ececec;
+  color: #161616;
+}
+/* 「还有 N 行」小签 (浮在右下角) 在深色改动行上: 签底压深一点、亮边 .5px, 字中灰 */
+html:root[data-theme-skin="obsidian"] .neox-shell .agent-timeline .nx-diff.has-head .nx-diff__more {
+  background: rgba(25, 24, 23, 0.82);
+  box-shadow: 0 0 0 0.5px rgba(255, 255, 255, 0.1);
+  color: #9a9a9a;
+}
+html:root[data-theme-skin="obsidian"] .neox-shell .agent-timeline .nx-diff.has-head .nx-diff__more:hover { color: #fafafa; background: #191817; }

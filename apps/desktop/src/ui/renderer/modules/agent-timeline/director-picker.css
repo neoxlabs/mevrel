@@ -1,0 +1,65 @@
+/* 模型选择器顶上的 Director 行 + 悬停面板; 只动 transform / opacity */
+
+.nx-dp { display: flex; align-items: center; gap: 8px; height: 34px; padding: 0 8px 0 10px; border-radius: 8px; font-size: 13px; transition: background-color 0.15s ease; }
+.nx-dp:hover { background: var(--neox-bg-hover, rgba(127, 127, 127, 0.07)); }
+.nx-dp-name { font-weight: 600; letter-spacing: 0.01em; }
+.nx-dp-logos { display: inline-flex; align-items: center; }
+.nx-dp-logos img { width: 16px; height: 16px; object-fit: contain; margin-left: -4px; border-radius: 4px; background: var(--neox-bg-elevated, #fff); box-shadow: 0 0 0 1.5px var(--neox-bg-elevated, #fff); position: relative; transition: transform 0.2s cubic-bezier(0.2, 0.9, 0.3, 1.2); }
+.nx-dp-logos img:first-child { margin-left: 0; }
+/* 黑色字形的 logo (Pi / OpenCode / Kimi) 在暗色里反色, 跟 Agent Hub 同一条规矩 */
+[data-theme='dark'] img[data-hub-logo='pi'], [data-theme='dark'] img[data-hub-logo='opencode'], [data-theme='dark'] img[data-hub-logo='kimi_code'] { filter: invert(1); }
+.nx-dp:not(.is-on) .nx-dp-logos img { opacity: 0.55; filter: grayscale(0.4); }
+/* Neox 自己领头, 稍大一号, 跟后面几家隔开一点 */
+.nx-dp-logos img.is-neox { width: 18px; height: 18px; border-radius: 50%; background: none; box-shadow: none; }
+.nx-dp-logos img.is-neox + img { margin-left: 5px; }
+.nx-dp:not(.is-on) .nx-dp-logos img.is-neox { opacity: 1; filter: none; }
+.nx-dp-sp { flex: 1; }
+
+.nx-dp-panel {
+  position: fixed;
+  z-index: 10000;
+  min-width: 220px;
+  padding: 6px;
+  border-radius: 12px;
+  /* 11-29 跟 ⊞ 菜单 / 查看过程弹层同一套玻璃 */
+  background: rgba(255, 255, 255, 0.78);
+  -webkit-backdrop-filter: blur(24px) saturate(150%);
+  backdrop-filter: blur(24px) saturate(150%);
+  border: 0;
+  box-shadow: inset 0 0 0 0.5px rgba(30, 40, 60, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.8), 0 16px 40px -14px rgba(20, 30, 60, 0.3);
+  font-size: 13px;
+  color: var(--neox-fg-primary);
+  animation: nx-dp-in 0.2s cubic-bezier(0.2, 0.9, 0.3, 1.12);
+  transform-origin: left top;
+}
+@keyframes nx-dp-in { from { opacity: 0; transform: translateX(-4px) scale(0.98); } }
+[data-theme='dark'] .nx-dp-panel {
+  background: rgba(36, 37, 42, 0.78);
+  box-shadow: inset 0 0 0 0.5px rgba(255, 255, 255, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 16px 40px -14px rgba(0, 0, 0, 0.6);
+}
+/* 右边放不下翻到左边: 从右往左进 */
+.nx-dp-panel.is-flip { transform-origin: right top; animation-name: nx-dp-in-flip; }
+@keyframes nx-dp-in-flip { from { opacity: 0; transform: translateX(4px) scale(0.98); } }
+.nx-dp-row { display: grid; grid-template-columns: 18px auto 1fr auto; align-items: center; column-gap: 8px; height: 30px; padding: 0 8px; border-radius: 7px; animation: nx-dp-row 0.22s cubic-bezier(0.2, 0.9, 0.3, 1.12) backwards; }
+@keyframes nx-dp-row { from { opacity: 0; transform: translateY(2px); } }
+.nx-dp-row img, .nx-dp-row > i { width: 18px; height: 18px; object-fit: contain; }
+.nx-dp-row b { font-weight: 500; white-space: nowrap; }
+.nx-dp-detail { font-size: 12px; color: var(--neox-fg-hint); text-align: right; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.nx-dp-row.is-missing, .nx-dp-row.is-nologin { opacity: 0.55; }
+.nx-dp-row.is-limited .nx-dp-detail { color: #d0533f; }
+.nx-dp-ring .bg { fill: none; stroke: rgba(127, 127, 127, 0.18); stroke-width: 2.2; }
+.nx-dp-ring .fg { fill: none; stroke: var(--neox-fg-primary, #2f2b26); stroke-width: 2.2; stroke-linecap: round; transition: stroke-dashoffset 0.5s cubic-bezier(0.2, 0.9, 0.3, 1); animation: nx-dp-arc 0.5s cubic-bezier(0.2, 0.9, 0.3, 1) 0.08s backwards; }
+@keyframes nx-dp-arc { from { stroke-dashoffset: 100; opacity: 0; } }
+.nx-dp-ring.is-warn .fg { stroke: #d08a2a; }
+.nx-dp-ring.is-hot .fg { stroke: #d0533f; }
+
+/* 面板底部「分工和规则 ›」→ Agent Hub 调度页 */
+.nx-dp-more { display: flex; align-items: center; gap: 4px; width: 100%; height: 28px; margin-top: 4px; padding: 0 8px; border: 0; border-top: 0.5px solid var(--atl-card-border, rgba(15, 23, 42, 0.08)); border-radius: 0 0 7px 7px; background: none; font: inherit; font-size: 12px; color: var(--neox-fg-secondary, #6b6b6b); cursor: pointer; text-align: left; }
+.nx-dp-more span { flex: 1; }
+.nx-dp-more:hover { color: var(--neox-fg-primary); background: var(--neox-bg-hover, rgba(127, 127, 127, 0.07)); }
+
+/* 减少动效 (系统设置 / 动效档 off): 面板、行、环全关, 直接落终态 */
+@media (prefers-reduced-motion: reduce) {
+  :root :is(.nx-dp-panel, .nx-dp-row, .nx-dp-ring .fg, .nx-dp-logos img) { animation: none; transition: none; }
+}
+:root[data-motion='off'] :is(.nx-dp-panel, .nx-dp-row, .nx-dp-ring .fg, .nx-dp-logos img) { animation: none; transition: none; }

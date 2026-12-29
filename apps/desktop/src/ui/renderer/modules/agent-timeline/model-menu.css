@@ -1,0 +1,372 @@
+
+.atl-model__menu.orch-mm {
+  position: fixed;
+  bottom: auto;
+  right: auto;
+  display: block;
+  min-width: 0;
+  max-width: none;
+  z-index: 4000;
+  padding: 6px;
+  overflow: hidden;
+  font-size: 13px;
+  border-radius: 16px;
+  animation: orch-mm-in 160ms cubic-bezier(0.2, 0.9, 0.3, 1.15);
+  transform-origin: bottom right;
+}
+/* 二级「选择模型」: 默认弹在主菜单左侧, 从主菜单那边滑出来 */
+.atl-model__menu.orch-mm--sub.is-left { transform-origin: bottom right; animation: orch-sub-left 240ms cubic-bezier(0.3, 1.25, 0.5, 1); }
+.atl-model__menu.orch-mm--sub.is-right { transform-origin: bottom left; animation: orch-sub-right 240ms cubic-bezier(0.3, 1.25, 0.5, 1); }
+/* 往下弹 (输入框在中间): 从顶边长出来 */
+.atl-model__menu.orch-mm.is-below { transform-origin: top right; }
+.atl-model__menu.orch-mm--sub.is-below.is-left { transform-origin: top right; }
+.atl-model__menu.orch-mm--sub.is-below.is-right { transform-origin: top left; }
+@keyframes orch-sub-left { from { opacity: 0; transform: translateX(10px) scale(.98); } to { opacity: 1; transform: none; } }
+@keyframes orch-sub-right { from { opacity: 0; transform: translateX(-10px) scale(.98); } to { opacity: 1; transform: none; } }
+/* 基础菜单 (.atl-model__menu) 自带 max-height: 340px —— 外层整体裁掉会把列表尾巴切了又不能滚;
+ * 二级菜单改成上下两段: 标题固定, 列表自己滚 */
+.atl-model__menu.orch-mm { max-height: min(72vh, 560px); }
+.atl-model__menu.orch-mm--sub { display: flex; flex-direction: column; }
+.orch-mm__list { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+.orch-mm__row--model { min-height: 34px; }
+@keyframes orch-mm-in { from { opacity: 0; transform: translateY(4px) scale(.97); } to { opacity: 1; transform: none; } }
+.orch-mm__head { padding: 8px 12px 6px; font-size: 12.5px; font-weight: 500; opacity: .5; }
+.orch-mm__row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 32px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.orch-mm__row:hover, .orch-mm__row.is-hover, .orch-mm__row:focus-visible { background: color-mix(in srgb, currentColor 7%, transparent); outline: none; }
+.orch-mm__row.is-on { font-weight: 500; background: color-mix(in srgb, var(--neox-primary-600, #3b82f6) 8%, transparent); }
+.orch-mm__label { flex: 1; min-width: 0; display: flex; align-items: baseline; gap: 6px; overflow: hidden; }
+.orch-mm__name { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.orch-mm__provider { flex: 0 2 auto; max-width: 78px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 11px; font-weight: 400; opacity: .52; }
+.orch-mm__badge { flex: none; padding: 1px 6px; border-radius: 999px; font-size: 10.5px; font-weight: 500; line-height: 1.4; background: color-mix(in srgb, currentColor 9%, transparent); opacity: .78; }
+.orch-mm__badge.is-warn { background: color-mix(in srgb, #dc2626 14%, transparent); color: #dc2626; opacity: 1; }
+.orch-mm__badge.is-promo { background: color-mix(in srgb, #d97706 14%, transparent); color: #b45309; opacity: 1; }
+.orch-mm__badge.is-info { background: color-mix(in srgb, var(--neox-primary-600, #3b82f6) 13%, transparent); color: var(--neox-primary-600, #2563eb); opacity: 1; }
+:root[data-theme="dark"] .orch-mm__badge.is-warn { color: #f87171; }
+:root[data-theme="dark"] .orch-mm__badge.is-promo { color: #fbbf24; }
+.orch-mm__check { flex: none; color: var(--neox-primary-600, currentColor); opacity: .95; }
+.orch-mm__icon { flex: none; display: grid; place-items: center; width: 16px; height: 16px; }
+.orch-mm__chev { flex: none; opacity: .45; transition: transform 160ms ease; }
+.orch-mm__chev.is-open { transform: rotate(90deg); }
+.orch-mm__sep { height: 1px; margin: 5px 12px; background: color-mix(in srgb, currentColor 9%, transparent); }
+.orch-mm__empty { padding: 8px 12px; opacity: .55; font-size: 13px; }
+.orch-mm__row--older { opacity: .7; }
+.orch-mm__older { animation: orch-mm-in 140ms ease-out; }
+.orch-mm__sub { font-size: 12px; opacity: .5; font-weight: 400; }
+.orch-mm__switch { flex: none; position: relative; width: 28px; height: 16px; border-radius: 8px; background: color-mix(in srgb, currentColor 18%, transparent); transition: background 160ms ease; }
+.orch-mm__switch > span { position: absolute; top: 2px; left: 2px; width: 12px; height: 12px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.2); transition: transform 180ms cubic-bezier(0.3, 1.4, 0.5, 1); }
+.orch-mm__switch.is-on { background: #3b82f6; }
+.orch-mm__switch.is-on > span { transform: translateX(12px); }
+
+/* ── 思考强度滑杆 (12-01 从 orch.css 搬来): 一张内嵌小卡, 渐变条 + 白钮; 钮右边的那段压暗, 一眼看出档位高低 ──
+ * 动起来 (只动 transform / opacity): 星点往右漂 (档位越高越快) / 光带隔几秒扫过 / 换档时钮弹簧滑过去、落定轻弹 */
+.orch-effort { display: flex; align-items: center; gap: 10px; margin: 2px 2px 4px; padding: 6px 8px 6px 12px; }
+.orch-effort__head { display: flex; align-items: baseline; gap: 6px; margin: 0; flex: none; }
+.orch-effort > .orch-effort__rail { flex: 1 1 auto; min-width: 0; }
+.orch-effort__title { font-size: 12px; opacity: .5; }
+.orch-effort__value { font-size: 14px; font-weight: 600; display: inline-block; animation: nx-effort-value-in 260ms cubic-bezier(0.3, 1.3, 0.5, 1); }
+@keyframes nx-effort-value-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.orch-effort__rail {
+  --knob: 24px;
+  --w: 212px;
+  --x: calc((var(--w) - var(--knob)) * var(--at));
+  position: relative;
+  height: 28px;
+  border-radius: 14px;
+  overflow: hidden;
+  isolation: isolate;
+  cursor: pointer;
+  touch-action: none;
+  outline: none;
+  background: linear-gradient(90deg, #6cc98a 0%, #1fbfa4 38%, #19a7d8 70%, #2f7dff 100%);
+}
+.orch-effort__rail:focus-visible { box-shadow: 0 0 0 2px color-mix(in srgb, #2f7dff 45%, transparent); }
+.orch-effort__stars {
+  position: absolute; inset: 0 auto 0 0; width: 200%;
+  pointer-events: none;
+  background-size: 50% 100%;
+  background-repeat: repeat-x;
+  animation: orch-stars-drift calc(7s - 4.6s * var(--at)) linear infinite, orch-stars-twinkle 2.4s ease-in-out infinite alternate;
+  will-change: transform, opacity;
+}
+.orch-effort__stars--a {
+  background-image:
+    radial-gradient(circle at 9% 42%, rgba(255,255,255,.75) 0 1.4px, transparent 2px),
+    radial-gradient(circle at 34% 30%, rgba(255,255,255,.6) 0 1.2px, transparent 1.8px),
+    radial-gradient(circle at 58% 36%, rgba(255,255,255,.7) 0 1.4px, transparent 2px),
+    radial-gradient(circle at 83% 34%, rgba(255,255,255,.65) 0 1.3px, transparent 1.9px);
+}
+.orch-effort__stars--b {
+  background-image:
+    radial-gradient(circle at 21% 68%, rgba(255,255,255,.55) 0 1px, transparent 1.6px),
+    radial-gradient(circle at 47% 62%, rgba(255,255,255,.5) 0 1px, transparent 1.6px),
+    radial-gradient(circle at 71% 66%, rgba(255,255,255,.55) 0 1px, transparent 1.6px),
+    radial-gradient(circle at 92% 64%, rgba(255,255,255,.6) 0 1.1px, transparent 1.7px);
+  animation-duration: calc(10s - 6s * var(--at)), 3.1s;
+  animation-delay: 0s, -1.2s;
+}
+@keyframes orch-stars-drift { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+@keyframes orch-stars-twinkle { from { opacity: .45; } to { opacity: 1; } }
+.orch-effort__sheen {
+  position: absolute; inset: 0 auto 0 0; width: 40%;
+  pointer-events: none;
+  background: linear-gradient(100deg, transparent 0%, rgba(255,255,255,.38) 50%, transparent 100%);
+  animation: orch-sheen 3.6s cubic-bezier(.4, 0, .2, 1) infinite;
+  will-change: transform, opacity;
+}
+@keyframes orch-sheen {
+  0% { transform: translateX(-100%); opacity: 0; }
+  10% { opacity: 1; }
+  55% { transform: translateX(calc(var(--w) * 2.5)); opacity: 0; }
+  100% { transform: translateX(calc(var(--w) * 2.5)); opacity: 0; }
+}
+/* 钮右边: 盖一层半透明, 档位越低露出的渐变越少 (整条宽的遮罩往右平移) */
+.orch-effort__fill {
+  position: absolute; inset: 0;
+  background: color-mix(in srgb, var(--nx-menu-bg, var(--neox-bg-card, #f4f4f6)) 72%, transparent);
+  transform: translateX(calc(var(--x) + var(--knob) / 2));
+  transition: transform 380ms cubic-bezier(0.3, 1.3, 0.5, 1);
+  z-index: 1;
+}
+.orch-effort__stop {
+  position: absolute; top: 50%; left: 0; width: 4px; height: 4px; margin: -2px 0 0 -2px; border-radius: 50%;
+  transform: translateX(calc(var(--knob) / 2 + (var(--w) - var(--knob)) * var(--p)));
+  background: rgba(255, 255, 255, .7);
+  pointer-events: none;
+  z-index: 2;
+}
+.orch-effort__knob {
+  position: absolute; top: 2px; left: 0; width: var(--knob); height: var(--knob);
+  transform: translateX(var(--x));
+  transition: transform 380ms cubic-bezier(0.3, 1.3, 0.5, 1);
+  z-index: 3;
+}
+.orch-effort__knob > span {
+  display: block; width: 100%; height: 100%; border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, .22), 0 0 0 .5px rgba(0, 0, 0, .06);
+  animation: orch-knob-pop 420ms cubic-bezier(0.3, 1.6, 0.5, 1);
+  transition: transform 160ms ease;
+}
+@keyframes orch-knob-pop { 0% { transform: scale(.82); } 60% { transform: scale(1.1); } 100% { transform: scale(1); } }
+.orch-effort__rail:hover .orch-effort__knob > span { transform: scale(1.05); }
+.orch-effort__rail.is-drag .orch-effort__knob { transition: transform 90ms ease-out; }
+.orch-effort__rail.is-drag .orch-effort__knob > span { transform: scale(1.12); }
+.orch-effort__rail.is-drag .orch-effort__fill { transition: transform 90ms ease-out; }
+@media (prefers-reduced-motion: reduce) {
+  .orch-effort__stars, .orch-effort__sheen { animation: none; }
+}
+/* 快速: 闪电 + 两行字 + 开关 */
+.orch-mm__row--fast { min-height: 44px; align-items: center; }
+.orch-mm__row--fast .orch-mm__label { display: flex; flex-direction: column; gap: 1px; }
+.orch-mm__bolt { flex: none; color: #e8a33a; }
+
+/* ── Code 的模型选择器塞进 Codex 菜单的几样 (.nx-cm) ── */
+/* Director 行: 放在思考强度下面 (Codex「快速」那个位置), 跟菜单行同高、同内边距; 它自带的分隔线由菜单的分隔线代替 */
+.orch-mm .nx-dp { min-height: 40px; height: 40px; padding: 0 12px; border-radius: 10px; font-size: 14px; }
+.orch-mm .nx-dp-name { font-weight: 500; }
+.orch-mm .atl-model__section-divider { display: none; }
+/* 来源 (订阅 / 按量 / BYOK): 小标题下一排轻量文字, 选中的一块淡底; 设置齿轮靠右 */
+.nx-cm__tabs { display: flex; align-items: center; gap: 2px; padding: 0 8px 6px; }
+.nx-cm__tab { flex: none; white-space: nowrap; height: 26px; padding: 0 8px; border: 0; border-radius: 8px; background: transparent; color: inherit; font: inherit; font-size: 13px; opacity: .55; cursor: pointer; transition: opacity 140ms ease, background-color 140ms ease; }
+.nx-cm__tab:hover { opacity: .85; }
+.nx-cm__tab.is-on { opacity: 1; font-weight: 500; background: color-mix(in srgb, currentColor 8%, transparent); }
+.nx-cm__gear { flex: none; margin-left: auto; display: grid; place-items: center; width: 24px; height: 24px; border: 0; border-radius: 7px; background: transparent; color: inherit; opacity: .5; cursor: pointer; }
+.nx-cm__gear:hover { opacity: .9; background: color-mix(in srgb, currentColor 7%, transparent); }
+/* 12-10: 搜索在设置左边, 两颗贴着 */
+.nx-cm__search-btn { margin-right: -2px; }
+.nx-cm__search-btn + .nx-cm__gear { margin-left: 0; }
+.nx-cm__search-btn.is-on { opacity: 1; background: color-mix(in srgb, currentColor 9%, transparent); }
+.nx-cm__search { padding: 2px 8px 6px; }
+.nx-cm__search > input { width: 100%; height: 30px; padding: 0 10px; border: 0; border-radius: 8px; font: inherit; font-size: 13px; color: var(--neox-fg-primary); background: color-mix(in srgb, var(--neox-fg-primary) 6%, transparent); outline: none; }
+.nx-cm__search > input:focus { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--clay-blue, #3b82f6) 50%, transparent); }
+/* 每行右边的 ⓘ: 平时淡, 悬停该行才显; 悬停 ⓘ 弹参数卡 */
+.orch-mm__info { display: inline-grid; place-items: center; flex: none; width: 22px; height: 22px; margin-left: 4px; border-radius: 6px; color: var(--neox-fg-hint); opacity: 0; transition: opacity .12s ease, background-color .12s ease; }
+.orch-mm__row:hover .orch-mm__info, .orch-mm__row:focus-visible .orch-mm__info { opacity: 1; }
+.orch-mm__info:hover { color: var(--neox-fg-primary); background: color-mix(in srgb, var(--neox-fg-primary) 8%, transparent); }
+.atl-model__info-pop { position: fixed; z-index: 100001; width: 260px; padding: 12px 14px; border-radius: 12px; background: var(--neox-bg-elevated, #fff); box-shadow: 0 0 0 0.5px color-mix(in srgb, var(--neox-fg-primary) 14%, transparent), 0 12px 32px rgba(0,0,0,.18); animation: atl-mip-in .14s cubic-bezier(.2,.8,.2,1); }
+@keyframes atl-mip-in { from { opacity: 0; transform: translateX(4px); } to { opacity: 1; transform: none; } }
+.atl-model__info-pop .atl-model__info-card { position: static; transform: none; padding: 0; border: 0; box-shadow: none; background: none; animation: none; width: auto; pointer-events: auto; }
+.atl-model__info-pop .atl-model__info-card-row { font-size: 12px; }
+.atl-model__info-pop .atl-model__info-card-v { text-align: right; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.atl-model__info-card-v--mono { font-family: var(--font-mono, ui-monospace, monospace); font-size: 11px; }
+/* 12-13: 标签不许折行 (原来「接口」被值挤成竖排两个字), 值自己省略 */
+.atl-model__info-pop .atl-model__info-card-k { flex: none; white-space: nowrap; }
+.atl-model__info-card-edit {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 26px;
+  margin-top: 10px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 7px;
+  background: color-mix(in srgb, var(--neox-fg-primary) 6%, transparent);
+  font: inherit;
+  font-size: 12px;
+  color: var(--neox-fg-secondary);
+  cursor: pointer;
+}
+.atl-model__info-card-edit:hover { background: color-mix(in srgb, var(--neox-fg-primary) 10%, transparent); color: var(--neox-fg-primary); }
+/* Director 一行在「+」菜单最下面 */
+.nx-pm__director:not(:empty) { margin-top: 4px; padding-top: 4px; border-top: 1px solid color-mix(in srgb, currentColor 8%, transparent); }
+/* 按量开关 / 活动说明 / 去登录 等: 列表下面一行淡字 */
+.nx-cm__note { padding: 6px 10px 2px; font-size: 12px; opacity: .55; line-height: 1.5; }
+.nx-cm__payg { display: flex; align-items: center; gap: 8px; min-height: 32px; padding: 0 10px; font-size: 13px; }
+.nx-cm__payg > span:first-child { flex: 1; }
+.nx-cm__link { display: block; width: 100%; padding: 6px 10px; border: 0; background: transparent; color: inherit; font: inherit; font-size: 12px; text-align: left; opacity: .7; cursor: pointer; border-radius: 8px; }
+.nx-cm__link:hover { opacity: 1; background: color-mix(in srgb, currentColor 7%, transparent); }
+.orch-mm .orch-mm__row:disabled { opacity: .4; cursor: default; background: transparent; }
+
+/* ── 模型胶囊上的思考档位 (12-02 取代单独的思考按钮): 跟在模型名后面, 档越高越暖 ── */
+.atl-composer__model__effort { margin-left: 5px; font-weight: 500; white-space: nowrap; transition: color 200ms ease; }
+.atl-composer__model__effort.is-lo { opacity: .5; }
+.atl-composer__model__effort.is-mid { opacity: .72; }
+.atl-composer__model__effort.is-hi { color: #c98a2b; }
+.atl-composer__model__effort.is-max {
+  background: linear-gradient(90deg, #e8913a, #c2588f);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+[data-theme="dark"] .atl-composer__model__effort.is-hi { color: #e8b35a; }
+[data-theme="dark"] .atl-composer__model__effort.is-max { background-image: linear-gradient(90deg, #f3b06a, #e08ab8); }
+
+/* ── 输入框「+」菜单 (ComposerPlusMenu): 外观是 dock.css 的 .atl-plusmenu, 这里只补「点进一层」用到的 ── */
+/* 行尾多一列 (› / 勾 / 开关) */
+.atl-plusmenu .atl-plusmenu__item { grid-template-columns: var(--nx-pm-icon) minmax(0, 1fr) auto; }
+.atl-plusmenu { overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; }
+.atl-plusmenu::-webkit-scrollbar { display: none; }
+.nx-pm__chev { opacity: .45; }
+.nx-pm__check { color: var(--neox-fg-primary); }
+.atl-plusmenu__item.nx-pm__opt.is-on .atl-plusmenu__label { font-weight: 500; }
+.atl-plusmenu__item:disabled .nx-pm__art img { filter: grayscale(1); }
+/* 换层: 新的一层从右边滑进来 (返回时从左边), 只动 transform / opacity */
+.nx-pm__level { animation: nx-pm-in 200ms cubic-bezier(0.32, 0.72, 0, 1) both; }
+.nx-pm__level:not(.is-sub) { animation-name: nx-pm-back; }
+@keyframes nx-pm-in { from { opacity: 0; transform: translateX(14px); } to { opacity: 1; transform: none; } }
+@keyframes nx-pm-back { from { opacity: 0; transform: translateX(-10px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .nx-pm__level { animation-duration: 1ms; } }
+html[data-motion='off'] .nx-pm__level { animation-duration: 1ms; }
+/* 返回行: 名字当标题 */
+.nx-pm__back .atl-plusmenu__label { font-weight: 600; }
+/* 选项前的小图: 原插画卡片那张缩到 22px */
+.nx-pm__art img { width: 22px; height: 22px; object-fit: contain; display: block; }
+.atl-plusmenu .nx-pm__art { width: var(--nx-pm-icon); overflow: visible; }
+.nx-pm__dot { width: 7px; height: 7px; border-radius: 50%; background: color-mix(in srgb, currentColor 30%, transparent); }
+.nx-pm__dot[data-on='1'] { background: var(--neox-ok, #10b981); }
+.nx-pm__empty { padding: 8px 12px; font-size: 13px; color: var(--neox-fg-hint); }
+/* 开关 (MCP) */
+.nx-pm__switch { position: relative; width: 28px; height: 16px; border-radius: 8px; background: color-mix(in srgb, currentColor 18%, transparent); transition: background-color 160ms ease; }
+.nx-pm__switch > span { position: absolute; top: 2px; left: 2px; width: 12px; height: 12px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.2); transition: transform 180ms cubic-bezier(0.3, 1.4, 0.5, 1); }
+.nx-pm__switch.is-on { background: var(--clay-blue, #3b82f6); }
+.nx-pm__switch.is-on > span { transform: translateX(12px); }
+/* 分组小标题 (指挥模式: 干活模型 · 订阅 / 花费上限) */
+.nx-pm__section { padding: 10px calc(var(--nx-pm-item-pl, 10px) + 2px) 4px; font-size: 12px; color: var(--neox-fg-hint); }
+/* 上下文这一层: 顶上「45k / 1M  5%」+ 一根细条 (只动 transform), 下面一行一个数 */
+.nx-pm__usage { padding: 8px var(--nx-pm-item-pr, 12px) 10px var(--nx-pm-item-pl, 10px); }
+/* 用量卡左右两栏 (12-03): 左上下文, 右额度; 右栏是商业插槽, 空时整栏消失 */
+.nx-pm__ctx2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 4px; padding-top: 4px; }
+.nx-pm__ctx-r { border-left: 1px solid color-mix(in srgb, currentColor 8%, transparent); padding-left: 6px; }
+.nx-pm__ctx-r:empty { display: none; }
+.nx-pm__ctx2:has(> .nx-pm__ctx-r:empty) { grid-template-columns: minmax(0, 1fr); }
+.nx-pm__col-title { padding: 6px var(--nx-pm-item-pr, 12px) 0 var(--nx-pm-item-pl, 10px); font-size: 12px; color: var(--neox-fg-hint); }
+.nx-pm__usage-head { display: flex; align-items: baseline; gap: 6px; margin-bottom: 8px; }
+.nx-pm__usage-head b { font-size: 20px; font-weight: 600; letter-spacing: -.01em; color: var(--neox-fg-primary); }
+.nx-pm__usage-head span { font-size: 13px; color: var(--neox-fg-hint); }
+.nx-pm__usage-head em { margin-left: auto; font-style: normal; font-size: 13px; font-weight: 500; color: var(--neox-fg-secondary); font-variant-numeric: tabular-nums; }
+.nx-pm__bar { height: 4px; border-radius: 2px; overflow: hidden; background: color-mix(in srgb, currentColor 10%, transparent); }
+.nx-pm__bar > span { display: block; height: 100%; background: var(--clay-blue, #3b82f6); transform-origin: left center; transition: transform 320ms cubic-bezier(0.32, 0.72, 0, 1); }
+.nx-pm__stat { display: flex; align-items: center; gap: var(--nx-pm-gap, 11px); height: 30px; padding: 0 var(--nx-pm-item-pr, 12px) 0 var(--nx-pm-item-pl, 10px); font-size: 13px; color: var(--neox-fg-secondary); }
+/* ── 上下文层 (ContextUsagePanel, 12-10) ── 两栏常在; 压缩 / 设置是右上角两颗图标 */
+.nx-cu { position: relative; padding: 2px var(--nx-pm-item-pr, 12px) 10px var(--nx-pm-item-pl, 10px); }
+.nx-pm__level.is-sub:has(> .nx-cu) { position: relative; }
+.nx-pm__level.is-sub:has(> .nx-cu) > .nx-pm__back { padding-right: 80px; }
+.nx-cu__acts { position: absolute; top: -40px; right: 8px; display: flex; gap: 2px; }
+/* 从输入框的用量环单开 (没有返回行) 时: 按钮不浮着压内容, 在卡片顶上自成一行靠右 */
+.nx-pm__level.is-sub > .nx-cu:first-child .nx-cu__acts { position: static; justify-content: flex-end; margin: 4px 0 2px; }
+/* 自适应: 卡窄了 (锁定卡 / 小窗口) 两栏改成上下两段, 分隔线从竖线换成横线 */
+.nx-cu { container-type: inline-size; }
+@container (max-width: 470px) {
+  .nx-cu__cols { grid-template-columns: minmax(0, 1fr); }
+  .nx-cu__col.is-right { padding-left: 0; margin-left: 0; border-left: 0; margin-top: 12px; padding-top: 12px; border-top: 1px solid color-mix(in srgb, currentColor 8%, transparent); }
+}
+/* 能滚的时候露出细滚动条 —— 藏起来的话下半截被裁掉看不出还有东西 */
+.atl-plusmenu:has(.nx-cu) { scrollbar-width: thin; }
+/* 两颗都是看得出是按钮的块: 淡底 + 发丝边; 压缩带字 */
+.nx-cu__act { display: inline-flex; align-items: center; justify-content: center; gap: 5px; min-width: 28px; height: 28px; padding: 0 7px; border: 0; border-radius: 8px; font: inherit; font-size: 12px; color: var(--neox-fg-secondary); background: color-mix(in srgb, var(--neox-fg-primary) 6%, transparent); box-shadow: inset 0 0 0 0.5px color-mix(in srgb, var(--neox-fg-primary) 12%, transparent); cursor: pointer; transition: background-color .15s ease, color .15s ease; }
+.nx-cu__act.is-text { padding: 0 10px 0 8px; }
+.nx-cu__act svg { width: 14px; height: 14px; }
+.nx-cu__act:hover:not(:disabled) { background: color-mix(in srgb, var(--neox-fg-primary) 11%, transparent); color: var(--neox-fg-primary); }
+.nx-cu__act:disabled { opacity: .4; cursor: default; }
+.nx-cu__acts { gap: 6px; }
+/* 两栏的标题行同高 (右边带分段切换, 左边只有字): 大数字和条才落在同一条水平线上 */
+.nx-cu__head { display: flex; align-items: center; justify-content: space-between; gap: 8px; height: 26px; }
+.nx-cu__quota:empty, .nx-cu__quota:not(:has(*)) { display: none; }
+.nx-cu__quota { padding-top: 12px; border-top: 1px solid color-mix(in srgb, currentColor 7%, transparent); }
+.nx-cu__cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 20px; }
+.nx-cu__col { min-width: 0; padding-top: 6px; }
+.nx-cu__col.is-right { padding-left: 20px; margin-left: -1px; border-left: 1px solid color-mix(in srgb, currentColor 8%, transparent); display: flex; flex-direction: column; gap: 14px; }
+.nx-cu__title { font-size: 12px; color: var(--neox-fg-hint); }
+.nx-cu__big { display: flex; align-items: baseline; gap: 6px; margin: 6px 0 8px; }
+.nx-cu__big b { font-size: 20px; font-weight: 600; letter-spacing: -.01em; color: var(--neox-fg-primary); font-variant-numeric: tabular-nums; }
+.nx-cu__big span { font-size: 13px; color: var(--neox-fg-hint); }
+.nx-cu__big em { margin-left: auto; font-style: normal; font-size: 12px; color: var(--neox-fg-hint); font-variant-numeric: tabular-nums; }
+.nx-cu__bar { position: relative; height: 6px; border-radius: 3px; overflow: hidden; background: color-mix(in srgb, currentColor 9%, transparent); margin-bottom: 8px; }
+.nx-cu__bar > span { position: absolute; top: 0; bottom: 0; transition: left 320ms cubic-bezier(0.32, 0.72, 0, 1), width 320ms cubic-bezier(0.32, 0.72, 0, 1); }
+.nx-cu__bar > span + span { box-shadow: -1px 0 0 var(--neox-bg-elevated, #2a2725); }
+.nx-cu__mark { position: absolute; top: -1px; bottom: -1px; width: 1.5px; margin-left: -.75px; background: var(--neox-fg-secondary); opacity: .55; }
+.nx-cu__legend { display: flex; flex-direction: column; }
+.nx-cu__row { display: flex; align-items: center; gap: 8px; height: 26px; font-size: 13px; color: var(--neox-fg-secondary); }
+.nx-cu__row > i { width: 7px; height: 7px; border-radius: 2px; flex: none; }
+.nx-cu__row > span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.nx-cu__row > b { font-weight: 500; color: var(--neox-fg-primary); font-variant-numeric: tabular-nums; }
+.nx-cu__row.is-plain { color: var(--neox-fg-hint); }
+.nx-cu__seg { display: inline-flex; padding: 2px; border-radius: 7px; background: color-mix(in srgb, currentColor 7%, transparent); }
+.nx-cu__seg > button { height: 22px; padding: 0 9px; border: 0; border-radius: 5px; background: none; font-size: 12px; color: var(--neox-fg-muted); cursor: pointer; transition: background-color .15s ease, color .15s ease; }
+.nx-cu__seg > button.is-on { background: color-mix(in srgb, var(--neox-fg-primary) 11%, transparent); color: var(--neox-fg-primary); }
+/* 额度插槽在右栏里: 去掉它自带的左右内边距, 跟缓存块对齐 */
+.nx-cu__col.is-right .nx-quota-rows { padding: 0; }
+
+.nx-cu__act { background: none !important; box-shadow: none !important; color: var(--neox-fg-muted); }
+.nx-cu__act:hover:not(:disabled) { background: color-mix(in srgb, var(--neox-fg-primary) 6%, transparent) !important; color: var(--neox-fg-primary); }
+.nx-cu__seg { padding: 0; gap: 12px; background: none; border-radius: 0; }
+.nx-cu__seg > button { height: 22px; padding: 0; background: none !important; color: var(--neox-fg-hint); transition: color 120ms ease; }
+.nx-cu__seg > button:hover { color: var(--neox-fg-secondary); }
+.nx-cu__seg > button.is-on { background: none !important; color: var(--neox-fg-primary); font-weight: 500; }
+.nx-cu__cols { gap: 0 36px; }
+.nx-cu__col.is-right { padding-left: 0; margin-left: 0; border-left: 0; }
+.nx-cu__quota { padding-top: 0; margin-top: 18px; border-top: 0; }
+.nx-cu__pages { display: flex; gap: 16px; height: 28px; align-items: center; margin: 2px 0 4px; }
+.nx-cu__pages > button { padding: 0; border: 0; background: none; font: inherit; font-size: 13px; color: var(--neox-fg-hint); cursor: pointer; transition: color 120ms ease; }
+.nx-cu__pages > button.is-on { color: var(--neox-fg-primary); font-weight: 500; }
+.nx-cu.is-narrow .nx-cu__acts { position: absolute; top: 2px; right: var(--nx-pm-item-pr, 12px); margin: 0; }
+.nx-cu.is-narrow .nx-cu__cols { grid-template-columns: minmax(0, 1fr); }
+.nx-cu.is-narrow .nx-cu__col.is-right { margin-top: 0; padding-top: 0; border-top: 0; }
+.nx-cu.is-narrow.is-page-ctx .nx-cu__col.is-right, .nx-cu.is-narrow.is-page-cache .nx-cu__col:not(.is-right) { display: none; }
+/* 主题包有一条全局「[aria-selected=true] 铺底色 !important」, 这两组字签不吃它 */
+:root[data-theme-pack] :is(.nx-cu__seg, .nx-cu__pages) > button[aria-selected="true"] { background: transparent !important; box-shadow: none !important; }
+/* 压缩 / 设置 放进「上下文」那一行的右端, 不再单占顶上一行 */
+.nx-cu__head .nx-cu__acts { position: static !important; margin: 0 !important; justify-content: flex-end; }
+@media (max-width: 420px) {
+  .nx-cu__cols { grid-template-columns: minmax(0, 1fr); }
+  .nx-cu__col.is-right { padding-left: 0; border-left: 0; margin-top: 10px; }
+}
+@media (max-width: 420px) {
+  .nx-pm__ctx2 { grid-template-columns: minmax(0, 1fr); }
+  .nx-pm__ctx-r { border-left: 0; padding-left: 0; }
+}
+.nx-pm__stat i { width: 8px; height: 8px; margin: 0 4px; border-radius: 2px; flex: none; }
+.nx-pm__stat > span { flex: 1; }
+.nx-pm__stat b { font-weight: 500; color: var(--neox-fg-primary); font-variant-numeric: tabular-nums; }

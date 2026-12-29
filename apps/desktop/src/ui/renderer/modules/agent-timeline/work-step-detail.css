@@ -1,0 +1,171 @@
+/* Work 步骤点开的详情 (WorkStepPanel.tsx) —— 11-17
+ * 字号跟桌面菜单 13px, 次要 12px; 颜色只走 --neox-* token; 动效只动 transform / opacity (弹性) */
+
+/* 能点开的行: 悬停整行浅底, 箭头靠右 */
+.nx-wp__step.is-clickable > .nx-wp__row { cursor: pointer; border-radius: 6px; margin: 0 -6px; padding: 0 6px; width: calc(100% + 12px); }
+.nx-wp__step.is-clickable > .nx-wp__row:hover { background: var(--neox-bg-hover, rgba(60, 45, 25, 0.05)); }
+.nx-wp__row:focus-visible, .nx-wsd button:focus-visible, .nx-wp__earlier button:focus-visible {
+  outline: 2px solid var(--clay-blue, #2f6bff);
+  outline-offset: 1px;
+  border-radius: 6px;
+}
+.nx-wp__step > .nx-wp__row > .nx-wsd-caret { margin-left: auto; }
+.nx-wp__step > .nx-wp__row > .nx-wp__n + .nx-wsd-caret { margin-left: 6px; }
+
+.nx-wsd-caret {
+  flex: none;
+  width: 12px;
+  height: 12px;
+  color: var(--neox-fg-hint);
+  transition: transform 260ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.nx-wsd-caret.is-open { transform: rotate(90deg); }
+
+/* 弹出: 从上方一点点、略小 → 到位, 带一点回弹; 收起 160ms 淡出 */
+.nx-wsd-pop {
+  transform-origin: 0 0;
+  animation: nx-wsd-in 300ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+.nx-wsd-pop.is-leaving { animation: nx-wsd-out 160ms ease-in both; pointer-events: none; }
+@keyframes nx-wsd-in { from { opacity: 0; transform: translateY(-6px) scale(0.98); } to { opacity: 1; transform: none; } }
+@keyframes nx-wsd-out { from { opacity: 1; transform: none; } to { opacity: 0; transform: translateY(-4px) scale(0.99); } }
+
+/* 详情块: 跟步骤文字同一左缘 (勾 16px + 间距 9px) */
+.nx-wp__detail { padding: 2px 0 8px 25px; }
+.nx-wp.is-bare .nx-wp__detail { padding: 4px 0 8px; }
+.nx-wp.is-bare .nx-wsd__sub > .nx-wsd-pop { padding-left: 0; }
+.nx-wp.is-bare .nx-wsd { padding: 10px 12px; border-radius: 10px; }
+/* 法律步骤图标: 每种动作自己的剪影, 做完是灰、出错橙, 正在做是转圈 —— 16px 一格, 跟文字垂直居中 */
+.nx-wp-glyph { position: relative; flex: none; display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px; color: var(--neox-fg-muted, #8a8174); }
+.nx-wp-glyph > img { display: block; width: 18px; height: 18px; }
+.nx-wp-glyph.is-warn::after { content: ''; position: absolute; right: -2px; bottom: -2px; width: 7px; height: 7px; border-radius: 50%; background: #e08a2a; box-shadow: 0 0 0 1.5px var(--neox-bg, #faf8f4); }
+.nx-wp-glyph.is-now { color: var(--clay-blue, #2f6bff); }
+.nx-wp-glyph.is-warn { color: #c96f14; }
+.nx-wp-glyph .nx-tglyph { display: block; }
+.nx-wp.is-bare .nx-wsd__chg { gap: 3px; padding-bottom: 8px; font-size: 13px; line-height: 1.6; }
+.nx-wp.is-bare .nx-wsd__chg del, .nx-wp.is-bare .nx-wsd__chg ins { display: block; padding: 3px 8px; border-radius: 6px; }
+.nx-wp.is-bare .nx-wsd__chg del { background: rgba(208, 68, 58, 0.07); color: #a5463f; text-decoration-color: rgba(165, 70, 63, 0.55); }
+.nx-wp.is-bare .nx-wsd__chg ins { background: rgba(35, 147, 92, 0.08); color: var(--neox-fg-primary); }
+.nx-wsd {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: var(--neox-bg-subtle, rgba(60, 45, 25, 0.035));
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--neox-fg-secondary);
+  font-weight: 400;
+}
+.nx-wsd__ask { display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; margin: 0; }
+.nx-wsd__ask dt { color: var(--neox-fg-hint); font-size: 12px; line-height: 20px; white-space: nowrap; }
+.nx-wsd__ask dd { margin: 0; min-width: 0; color: var(--neox-fg-primary); overflow-wrap: anywhere; }
+
+.nx-wsd__files { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; }
+.nx-wsd__file { display: inline-flex; align-items: center; gap: 6px; min-width: 0; }
+/* 文件 = 可点的链接样式 (单击在右侧打开, 右键更多), 不用等宽字体 */
+.nx-wsd .atl-pathchip.nx-wsd__chip {
+  font-family: inherit;
+  font-size: 13px;
+  color: var(--clay-blue, #2f6bff);
+  background: none;
+  padding: 0;
+  cursor: pointer;
+}
+.nx-wsd .atl-pathchip.nx-wsd__chip:hover { text-decoration: underline; }
+.nx-wsd__file em { font-style: normal; font-size: 12px; color: var(--neox-fg-hint); }
+
+.nx-wsd__counts { display: flex; flex-wrap: wrap; gap: 6px; }
+.nx-wsd__count {
+  padding: 0 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  line-height: 20px;
+  background: var(--neox-bg-card, #fbfaf7);
+  border: 1px solid var(--neox-line, rgba(60, 45, 25, 0.1));
+  color: var(--neox-fg-secondary);
+  font-variant-numeric: tabular-nums;
+}
+.nx-wsd__count.is-ok { color: #23935c; }
+.nx-wsd__count.is-warn { color: #c96f14; }
+.nx-wsd__count.is-bad { color: #d0443a; }
+
+.nx-wsd__note { color: var(--neox-fg-secondary, #6c655b); overflow-wrap: anywhere; white-space: pre-line; }
+.nx-wsd__note.is-warn { color: #c96f14; }
+
+.nx-wsd__items, .nx-wsd__subs { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+.nx-wsd__it-h, .nx-wsd__sub-h {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  width: 100%;
+  min-height: 24px;
+  padding: 2px 6px;
+  margin: 0 -6px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+}
+button.nx-wsd__it-h, .nx-wsd__sub-h { cursor: pointer; width: calc(100% + 12px); }
+button.nx-wsd__it-h:hover, .nx-wsd__sub-h:hover { background: var(--neox-bg-hover, rgba(60, 45, 25, 0.05)); }
+.nx-wsd__it-h .nx-wsd-caret, .nx-wsd__sub-h .nx-wsd-caret { margin-left: auto; align-self: center; }
+.nx-wsd__it-t { flex: 1 1 auto; min-width: 0;color: var(--neox-fg-primary); overflow-wrap: anywhere; }
+.nx-wsd__it-t a { color: var(--clay-blue, #2f6bff); text-decoration: none; }
+.nx-wsd__it-t a:hover { text-decoration: underline; }
+/* 出处 / 法院日期 / 域名: 标题下一行小字 */
+.nx-wsd__it-s { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; line-height: 18px; color: var(--neox-fg-hint); }
+.nx-wsd__mark { flex: none; font-style: normal; font-size: 12px; }
+.nx-wsd__mark.is-ok { color: #23935c; }
+.nx-wsd__it-b, .nx-wsd__it-snip {
+  padding: 2px 0 6px;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--neox-fg-secondary);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.nx-wsd__it-snip { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; text-overflow: ellipsis; white-space: normal; padding: 0; margin: 2px 0 8px; max-height: calc(1.6em * 2); }
+.nx-wsd__chg { display: flex; flex-direction: column; gap: 1px; padding: 0 0 4px; font-size: 12px; }
+.nx-wsd__chg del { color: var(--neox-fg-hint); text-decoration: line-through; }
+.nx-wsd__chg ins { color: var(--neox-fg-primary); text-decoration: none; }
+.nx-wsd__more { font-size: 12px; color: var(--neox-fg-hint); padding-left: 0; }
+
+/* 站点图标: 20px, 不加底色和框 (站点 logo 原样); 跟标题第一行对齐 */
+.nx-wsd-fav { flex: none; width: 20px; height: 20px; align-self: flex-start; margin-top: 1px; object-fit: contain; border-radius: 4px; }
+/* 网页结果: 图标一列, 标题 / 域名 / 摘要在右边一列对齐 */
+.nx-wsd__it:has(> .nx-wsd__it-h > .nx-wsd-fav) { display: grid; grid-template-columns: 20px 1fr; column-gap: 8px; }
+.nx-wsd__it:has(> .nx-wsd__it-h > .nx-wsd-fav) > .nx-wsd__it-h { display: contents; }
+.nx-wsd__it:has(> .nx-wsd__it-h > .nx-wsd-fav) > .nx-wsd__it-snip { grid-column: 2; }
+.nx-wsd__it:has(> .nx-wsd__it-h > .nx-wsd-fav) .nx-wsd__it-t { min-width: 0; }
+/* 网页标题最多两行, 超出省略号 —— 不让长标题顶出右边 */
+.nx-wsd__it-t > a { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; }
+.nx-wsd__sub-h > .nx-wsd-fav { align-self: center; margin-top: 0; }
+.nx-wsd__it.is-card { padding: 2px 0; }
+.nx-wsd__it.is-card .ncard--link { width: min(100%, 440px); max-width: 440px; margin: 0; }
+.nx-wsd__it.is-card .ninset__thumb { height: 150px; max-height: 150px; overflow: hidden; }
+.nx-wsd__it.is-card .ninset__thumb img { width: 100%; height: 100%; object-fit: cover; }
+.nx-wsd__sub-n { flex: none; min-width: 14px; font-size: 12px; color: var(--neox-fg-hint); font-variant-numeric: tabular-nums; }
+.nx-wsd__sub-t { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--neox-fg-primary); }
+.nx-wsd__sub-f { flex: none; font-size: 12px; color: #c96f14; }
+.nx-wsd__sub > .nx-wsd-pop { padding: 2px 0 6px 22px; }
+.nx-wsd__sub .nx-wsd { background: var(--neox-bg-card, #fbfaf7); }
+
+.nx-wsd__text {
+  font-size: 12px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: var(--neox-fg-secondary);
+  max-height: 420px;
+  overflow: auto;
+}
+.nx-wsd__all { display: block; margin-top: 4px; padding: 0; border: 0; background: none; font-size: 12px; color: var(--clay-blue, #2f6bff); cursor: pointer; }
+
+@media (prefers-reduced-motion: reduce) {
+  .nx-wsd-pop, .nx-wsd-pop.is-leaving { animation: none; }
+  .nx-wsd-caret { transition: none; }
+}

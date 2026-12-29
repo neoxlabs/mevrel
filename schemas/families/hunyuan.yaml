@@ -1,0 +1,29 @@
+# 腾讯混元家族能力声明
+#
+# 2026-11-18 新增 (Hy4 2026-11-04 正式版)。
+# 混元 API 的思考开关是 enable_thinking 布尔字段; 视觉与 Computer Use 从 Hy4 开始支持。
+
+id: hunyuan
+display_name: 腾讯混元
+
+aliases:
+  - hunyuan
+  - tencent
+
+capabilities:
+  thinking:
+    native: true
+  reasoning_effort:
+    supported: false
+  vision: true
+  parallel_tool_use: true
+  prompt_cache: false
+  structured_output: true
+  tool_use_shape: openai-function
+
+markdown_constraint: light
+supplement_key: generic_parallel
+
+fast_patterns:
+  - /hy2-instruct/i
+  - /turbo/i

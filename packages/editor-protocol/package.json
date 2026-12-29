@@ -1,0 +1,25 @@
+{
+  "name": "@mevrel/editor-protocol",
+  "version": "0.1.0",
+  "description": "Protocol between the Mevrel engine (mevrel serve --stdio) and editor extensions",
+  "type": "module",
+  "private": true,
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc --project tsconfig.build.json"
+  },
+  "license": "AGPL-3.0-only",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/neoxlabs/mevrel.git",
+    "directory": "packages/editor-protocol"
+  },
+  "homepage": "https://github.com/neoxlabs/mevrel"
+}

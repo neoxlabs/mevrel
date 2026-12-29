@@ -1,0 +1,29 @@
+/* 录音胶囊: 并在顶栏中间状态岛的右边, 同高同形 (26px 泥板胶囊); 点了回录音台 */
+.nx-recpill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 26px;
+  padding: 0 11px 0 9px;
+  border: 0;
+  border-radius: 13px;
+  background: var(--neox-bg-card);
+  box-shadow: 0 0 0 1px rgba(224, 70, 58, 0.28), var(--neox-shadow-1);
+  color: #c23c31;
+  font: inherit;
+  font-size: 12px;
+  white-space: nowrap;
+  cursor: pointer;
+  -webkit-app-region: no-drag;
+  transition: transform 200ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  animation: nx-recpill-in 280ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+.nx-recpill:hover { transform: translateY(-1px); }
+.nx-recpill:active { transform: scale(0.97); }
+.nx-recpill.is-paused { color: #9a6a12; box-shadow: 0 0 0 1px rgba(224, 168, 58, 0.4), var(--neox-shadow-1); }
+@keyframes nx-recpill-in { from { opacity: 0; transform: scale(0.85); } to { opacity: 1; transform: none; } }
+.nx-recpill__dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; animation: nx-recpill-pulse 1.4s ease-in-out infinite; }
+.nx-recpill.is-paused .nx-recpill__dot { animation: none; border-radius: 1px; width: 7px; height: 7px; background: none; box-shadow: inset 2px 0 0 currentColor, inset -2px 0 0 currentColor; }
+@keyframes nx-recpill-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+.nx-recpill__time { font-variant-numeric: tabular-nums; font-weight: 600; }
+.nx-recpill__marks { font-size: 11px; color: #b4652a; }

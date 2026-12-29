@@ -1,0 +1,86 @@
+/* Agent 控制台: 顶上一条工具栏 + 下面终端; 字号照桌面菜单 13px, 只动 transform / opacity */
+.nx-con { height: 100%; display: flex; flex-direction: column; min-height: 0; font-size: 13px; color: var(--text-primary, #2f2b26); }
+.nx-con-bar { flex: none; display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 10px 0 12px; border-bottom: 1px solid rgba(60, 50, 40, 0.07); }
+:root[data-theme="dark"] .nx-con-bar { border-bottom-color: rgba(255, 255, 255, 0.07); }
+.nx-con-logo { width: 18px; height: 18px; border-radius: 4px; flex: none; }
+.nx-con-name { font-weight: 600; font-size: 13px; white-space: nowrap; }
+.nx-con-sp { flex: 1; }
+.nx-con-chip { display: inline-flex; align-items: center; gap: 6px; height: 26px; max-width: 220px; padding: 0 8px 0 4px; border: 0; border-radius: 8px; background: rgba(127, 127, 127, 0.08); color: inherit; font: inherit; font-size: 12px; cursor: pointer; transition: background 0.15s; }
+.nx-con-chip:hover:not(:disabled), .nx-con-chip.is-open { background: rgba(127, 127, 127, 0.14); }
+.nx-con-chip:disabled { cursor: default; }
+.nx-con-chip > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.nx-con-chip > em { font-style: normal; font-size: 10.5px; font-weight: 600; padding: 1px 5px; border-radius: 4px; background: rgba(214, 160, 60, 0.16); color: #9a6b1f; white-space: nowrap; flex: none; }
+.nx-con-chip > em.is-key { background: rgba(75, 123, 236, 0.12); color: #3b5fa8; }
+:root[data-theme="dark"] .nx-con-chip > em { color: #e3b866; }
+.nx-con-chip.is-dir { padding-left: 7px; color: var(--text-secondary, #5c564e); }
+.nx-con-chip.is-model { padding-left: 9px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; max-width: 200px; }
+.nx-con-chip > em.is-eff { font-family: inherit; background: rgba(127, 127, 127, 0.14); color: var(--text-secondary, #5c564e); }
+.nx-con-chip svg { flex: none; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+.nx-con-av { width: 18px; height: 18px; border-radius: 6px; display: grid; place-items: center; flex: none; font-style: normal; font-size: 10px; font-weight: 600; color: #fff; background: linear-gradient(135deg, #c98a5a, #a35f3a); }
+.nx-con-acc { position: relative; min-width: 0; }
+.nx-con-menu { position: absolute; z-index: 40; top: calc(100% + 6px); left: 0; min-width: 260px; padding: 4px; border-radius: 12px; background: var(--neox-bg-elevated, #fff); box-shadow: 0 0 0 0.5px rgba(60, 50, 40, 0.16), 0 14px 32px -12px rgba(40, 30, 20, 0.35); transform-origin: top left; animation: nx-con-pop 0.18s cubic-bezier(0.2, 0.9, 0.3, 1.2); }
+:root[data-theme="dark"] .nx-con-menu { background: #26241f; box-shadow: 0 0 0 0.5px rgba(255, 255, 255, 0.12), 0 14px 32px -12px rgba(0, 0, 0, 0.7); }
+@keyframes nx-con-pop { from { opacity: 0; transform: scale(0.96) translateY(-4px); } }
+.nx-con-menu button { display: flex; align-items: center; gap: 8px; width: 100%; padding: 6px 8px; border: 0; border-radius: 8px; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.nx-con-menu button:hover { background: rgba(127, 127, 127, 0.08); }
+.nx-con-menu button > span { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.nx-con-menu b { font-weight: 500; font-size: 12.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.nx-con-menu small { font-size: 11px; color: var(--text-tertiary, #8a847b); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.nx-con-menu em { font-style: normal; font-size: 10.5px; font-weight: 600; padding: 1px 5px; border-radius: 4px; background: rgba(214, 160, 60, 0.16); color: #9a6b1f; }
+.nx-con-menu svg { flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.nx-con-acts { display: inline-flex; gap: 2px; padding: 2px; border-radius: 9px; background: rgba(127, 127, 127, 0.08); }
+.nx-con-acts button { display: inline-flex; align-items: center; gap: 5px; height: 24px; padding: 0 9px; border: 0; border-radius: 7px; background: none; color: var(--text-secondary, #5c564e); font: inherit; font-size: 12px; cursor: pointer; transition: background 0.15s, color 0.15s; }
+.nx-con-acts button:hover { color: var(--text-primary, #2f2b26); }
+.nx-con-acts button.is-on { background: var(--neox-bg-elevated, #fff); color: var(--text-primary, #2f2b26); box-shadow: 0 1px 2px rgba(40, 30, 20, 0.12); }
+:root[data-theme="dark"] .nx-con-acts button.is-on { background: rgba(255, 255, 255, 0.12); color: #fff; }
+.nx-con-acts svg { fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.nx-con-acts button:first-child svg { fill: currentColor; stroke: none; }
+.nx-con-acts button.nx-con-more { padding: 0 4px; margin-left: -3px; }
+.nx-con-acts button.nx-con-more svg { fill: none; stroke: currentColor; stroke-width: 1.5; }
+.nx-hub-ctx .nx-hub-ctx-lb { max-width: 190px; }
+/* M-09 退出后: 保活 / 暂停 (保活时点亮) */
+.nx-con-keep { display: inline-flex; align-items: center; gap: 5px; height: 26px; margin-left: 6px; padding: 0 9px; border: 0; border-radius: 8px; background: rgba(127, 127, 127, 0.08); color: var(--text-secondary, #5c564e); font: inherit; font-size: 12px; cursor: pointer; transition: background 0.15s, color 0.15s; }
+.nx-con-keep:hover, .nx-con-keep.is-open { background: rgba(127, 127, 127, 0.14); color: var(--text-primary, #2f2b26); }
+.nx-con-keep svg { fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.nx-con-keep.is-on { color: #2f7d4a; background: rgba(63, 155, 90, 0.12); }
+:root[data-theme="dark"] .nx-con-keep.is-on { color: #7fd39a; background: rgba(63, 155, 90, 0.18); }
+/* L-03 网络防护挡下: 盾牌 + 两行说明 + 再试 */
+.nx-con-blocked { margin: 10px 12px 0; padding: 12px 14px; border-radius: 12px; display: flex; align-items: center; gap: 12px; background: rgba(214, 140, 40, .09); box-shadow: inset 0 0 0 .5px rgba(180, 105, 28, .22); }
+.nx-con-blocked > i { flex: none; width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; color: #b4691c; background: rgba(214, 140, 40, .14); }
+.nx-con-blocked > i svg { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.nx-con-blocked > div { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.nx-con-blocked > div > b { font-size: 13px; font-weight: 600; }
+.nx-con-blocked > div > span { font-size: 12px; line-height: 1.55; color: var(--text-secondary, #5c564e); }
+.nx-con-blocked > button { flex: none; height: 30px; padding: 0 14px; border: 0; border-radius: 9px; font: inherit; font-size: 12.5px; font-weight: 500; cursor: pointer; color: var(--neox-bg-elevated, #fff); background: var(--text-primary, #2f2b26); }
+[data-theme='dark'] .nx-con-blocked { background: rgba(231, 181, 85, .08); box-shadow: inset 0 0 0 .5px rgba(231, 181, 85, .2); }
+[data-theme='dark'] .nx-con-blocked > i { color: #e7b555; background: rgba(231, 181, 85, .12); }
+[data-theme='dark'] .nx-con-blocked > div > span { color: #b8b2a8; }
+[data-theme='dark'] .nx-con-blocked > button { color: #1c1b19; background: #ece8e1; }
+.nx-con-err { margin: 8px 12px 0; padding: 7px 10px; border-radius: 8px; background: rgba(217, 83, 79, 0.08); color: #b03a36; font-size: 12.5px; }
+.nx-con-term { flex: 1; min-height: 0; position: relative; }
+.nx-con-term > * { height: 100%; }
+.nx-con-resume { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; text-align: center; animation: nx-con-pop 0.22s ease; }
+.nx-con-resume img { width: 34px; height: 34px; border-radius: 8px; margin-bottom: 6px; }
+.nx-con-resume b { font-size: 14px; font-weight: 600; }
+.nx-con-resume small { font-size: 12px; color: var(--text-tertiary, #8a847b); }
+.nx-con-resume div { display: flex; gap: 8px; margin-top: 12px; }
+.nx-con-resume button { display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 13px; border: 0; border-radius: 9px; background: rgba(127, 127, 127, 0.1); color: inherit; font: inherit; font-size: 12.5px; cursor: pointer; }
+.nx-con-resume button.is-pri { background: var(--text-primary, #2f2b26); color: var(--neox-bg-elevated, #fff); }
+.nx-con-resume svg { fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.nx-con-resume button:last-child svg { fill: currentColor; stroke: none; }
+:root[data-theme="dark"] .nx-con-resume button.is-pri { background: #ece8e1; color: #1c1b19; }
+.nx-con-loading { height: 100%; display: grid; place-items: center; color: var(--text-tertiary, #8a847b); }
+/* C-01 窄了按顺序收: 先收动作按钮的字 → 目录只留图标 → 账号只留头像 (+档位), 永远一行, 不换行不挤 */
+.nx-con { container-type: inline-size; }
+.nx-con-bar { min-width: 0; white-space: nowrap; }
+.nx-con-bar > * { flex-shrink: 0; }
+/* 挤的时候先挤模型胶囊, 账号至少留头像 + 6 个字 (11-26: 加了模型胶囊后账号被挤成「l…」) */
+.nx-con-acc { flex-shrink: 1; min-width: 150px; }
+@container (max-width: 720px) { .nx-con-name { display: none; } }
+.nx-con-chip.is-model { flex-shrink: 2; min-width: 112px; }
+.nx-con-chip.is-model > span { min-width: 0; }
+.nx-con-acc .nx-con-chip { max-width: 100%; }
+@container (max-width: 640px) { .nx-con-acts button > span { display: none; } .nx-con-acts button { padding: 0 7px; } }
+@container (max-width: 520px) { .nx-con-chip.is-dir > span { display: none; } .nx-con-chip.is-dir { padding: 0 6px; } .nx-con-chip.is-model { max-width: 110px; } }
+@container (max-width: 430px) { .nx-con-chip.is-model { display: none; } }
+@container (max-width: 430px) { .nx-con-acc .nx-con-chip > span { display: none; } .nx-con-name { display: none; } }

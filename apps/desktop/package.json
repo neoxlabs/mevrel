@@ -1,0 +1,22 @@
+{
+  "name": "mevrel-desktop",
+  "version": "4.8.1",
+  "description": "Mevrel Desktop · Electron app (closed-source, bundled into dmg/nsis/portable)",
+  "type": "module",
+  "private": true,
+  "license": "AGPL-3.0-only",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "dependencies": {
+    "@mevrel/cloud": "0.1.0",
+    "@mevrel/core": "2.6.0",
+    "@mevrel/kernel": "2.6.0",
+    "@mevrel/native": "0.1.0",
+    "@mevrel/pilot-data-sdk": "0.1.0",
+    "@mevrel/platform": "2.6.0",
+    "mammoth": "^1.12.0",
+    "pdfjs-dist": "5.4.624",
+    "xlsx": "^0.18.5"
+  }
+}

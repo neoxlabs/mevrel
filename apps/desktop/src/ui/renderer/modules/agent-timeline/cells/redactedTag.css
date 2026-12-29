@@ -1,0 +1,31 @@
+/* 用户气泡底栏「已隐藏 N 处 · 原样发送」(D-08)。只用 --neox-* 主题变量, 黑玻璃 / 浅陶各自给值; 动效只动 opacity。 */
+.atl-redacted {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-right: 4px;
+}
+.atl-redacted__tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  line-height: 18px;
+  padding: 0 7px;
+  border-radius: 999px;
+  color: var(--neox-warn-ink, var(--neox-fg-secondary));
+  background: color-mix(in srgb, var(--neox-warning, var(--neox-fg-primary)) 12%, transparent);
+  cursor: default;
+}
+.atl-redacted__undo {
+  font-size: 12px;
+  line-height: 18px;
+  padding: 0 4px;
+  border: 0;
+  background: none;
+  color: var(--neox-fg-muted);
+  cursor: pointer;
+  opacity: 0.8;
+  transition: opacity var(--neox-dur-fast, 120ms) var(--neox-ease-out, ease-out);
+}
+.atl-redacted__undo:hover { opacity: 1; color: var(--neox-fg-primary); text-decoration: underline; }

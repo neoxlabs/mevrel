@@ -1,0 +1,399 @@
+
+/* 容器查询: 页根自己做容器, 卡片网格按它的宽度切一列 / 两列 */
+.settings-page .sk3 {
+  container-type: inline-size;
+}
+
+/* An empty library needs one next step, not a toolbar and a second hero. */
+.settings-page .sk3 .sk3-empty {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  justify-content: start;
+  gap: 4px 12px;
+  padding: 16px 0;
+  text-align: start;
+}
+.settings-page .sk3 .sk3-empty .nx-empty__icon {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  width: 24px;
+  height: 24px;
+  border-radius: 0;
+  background: transparent;
+}
+.settings-page .sk3 .sk3-empty .nx-empty__icon svg { width: 17px; height: 17px; }
+.settings-page .sk3 .sk3-empty :is(.nx-empty__title, .nx-empty__desc, .nx-empty__actions) {
+  grid-column: 2;
+  min-width: 0;
+}
+.settings-page .sk3 .sk3-empty .nx-empty__title { font-size: 15px; }
+.settings-page .sk3 .sk3-empty .nx-empty__desc { max-width: none; }
+.settings-page .sk3 .sk3-empty .nx-empty__actions { flex-wrap: wrap; margin-top: 7px; }
+.settings-page .sk3 .sk3-message {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  padding: 12px 0;
+  color: var(--neox-fg-secondary);
+  font-size: var(--nx-fs-row-desc);
+}
+.settings-page .sk3 .sk3-message > svg { width: 16px; height: 16px; }
+.settings-page .sk3 .sk3-toolbar {
+  display: grid;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.settings-page .sk3 .sk3-management {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.settings-page .sk3 .sk3-filters {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.settings-page .sk3 .sk3-available { color: var(--neox-fg-secondary); }
+.settings-page .sk3 .sk3-category { width: 122px; flex: none; }
+.settings-page .sk3 .sk3-toolbar__left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex: 0 0 auto;
+  flex-wrap: nowrap;
+}
+.settings-page .sk3 .sk3-toolbar__search {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 220px;
+  min-width: 0;
+  flex: 1 1 150px;
+  height: 30px;
+  margin-left: auto;
+  padding: 0 10px;
+  box-sizing: border-box;
+  border-radius: 999px;
+  border: 1px solid var(--neox-line-subtle);
+  background: var(--neox-bg-card);
+  color: var(--neox-fg-muted);
+}
+.settings-page .sk3 .sk3-toolbar__search svg {
+  width: 13px;
+  height: 13px;
+  flex-shrink: 0;
+}
+.settings-page .sk3 .sk3-toolbar__search input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  font: inherit;
+  font-size: 12.5px;
+  color: var(--neox-fg-primary);
+}
+.settings-page .sk3 .sk3-toolbar__search input::placeholder {
+  color: var(--neox-fg-muted);
+}
+.settings-page .sk3 .sk3-toolbar__search-clear {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--neox-fg-muted);
+  cursor: pointer;
+}
+.settings-page .sk3 .sk3-toolbar__refresh {
+  flex-shrink: 0;
+}
+
+/* ---------- 卡片网格 ---------- */
+.settings-page .sk3 .sk3-group + .sk3-group {
+  margin-top: 18px;
+}
+.settings-page .sk3 .sk3-group__title {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin: 0 0 8px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--neox-fg-muted);
+}
+.settings-page .sk3 .sk3-group__count {
+  font-variant-numeric: tabular-nums;
+}
+
+.settings-page .sk3 .sk3-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+@container (max-width: 560px) {
+  .settings-page .sk3 .sk3-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .settings-page .sk3 .sk3-filters { flex-wrap: wrap; }
+  .settings-page .sk3 .sk3-toolbar__left { width: 100%; }
+  .settings-page .sk3 .sk3-toolbar__search { margin-left: 0; max-width: none; }
+}
+@container (max-width: 440px) {
+  .settings-page .sk3 .sk3-empty .nx-empty__actions { grid-column: 1 / -1; }
+  .settings-page .sk3 .sk3-toolbar__left .nx-segmented {
+    flex-wrap: wrap;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+}
+
+@container (max-width: 300px) {
+  .settings-page .sk3 .sk3-empty { grid-template-columns: minmax(0, 1fr); }
+  .settings-page .sk3 .sk3-empty .nx-empty__icon,
+  .settings-page .sk3 .sk3-empty .nx-btn > svg { display: none; }
+  .settings-page .sk3 .sk3-empty :is(.nx-empty__title, .nx-empty__desc, .nx-empty__actions) { grid-column: 1; }
+}
+
+/* 单张卡 —— 约 92px 高, 暖白底 + 发丝线 + 14 圆角 */
+.settings-page .sk3 .sk3-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 92px;
+  box-sizing: border-box;
+  border-radius: 14px;
+  border: 1px solid var(--neox-line-subtle);
+  background: var(--neox-bg-card);
+  box-shadow: none;
+  min-width: 0;
+  transition: border-color 140ms ease;
+}
+.settings-page .sk3 .sk3-card:hover {
+  border-color: color-mix(in srgb, var(--neox-fg-primary) 20%, transparent);
+}
+.settings-page .sk3 .sk3-card__view {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+  min-width: 0;
+  width: 100%;
+  padding: 12px 14px 10px;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  text-align: start;
+  font: inherit;
+  cursor: pointer;
+}
+.settings-page .sk3 .sk3-card__view:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--clay-blue, #2F6BFF) 55%, transparent);
+  outline-offset: 2px;
+}
+.settings-page .sk3 .sk3-card__top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  padding-right: 6px;
+}
+.settings-page .sk3 .sk3-card__cmd {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--neox-fg-primary);
+}
+/* 有中文显示名时: 名字当标题, 命令降成灰色小字 (10-21: 自己存的「周报生成」只露 /weekly-report) */
+.settings-page .sk3 .sk3-card__name {
+  flex-shrink: 0;
+  max-width: 60%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--neox-fg-primary);
+}
+.settings-page .sk3 .sk3-card__name + .sk3-card__cmd {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--neox-fg-tertiary, var(--neox-fg-secondary));
+}
+/* 来源标签: 小灰片, 不上色 */
+.settings-page .sk3 .sk3-chip {
+  flex-shrink: 0;
+  padding: 1px 7px;
+  border-radius: 999px;
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--neox-fg-muted);
+  background: color-mix(in srgb, var(--neox-fg-primary) 6%, transparent);
+  white-space: nowrap;
+}
+
+.settings-page .sk3 .sk3-card__desc {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--neox-fg-muted);
+  min-width: 0;
+}
+
+.settings-page .sk3 .sk3-card__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: auto;
+  min-width: 0;
+  font-size: 11.5px;
+  line-height: 1.4;
+  color: var(--neox-fg-muted);
+}
+.settings-page .sk3 .sk3-card__meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.settings-page .sk3 .sk3-card__tag {
+  padding: 0 5px;
+  border-radius: 4px;
+  border: 1px solid var(--neox-line-subtle);
+  color: var(--neox-fg-muted);
+}
+.settings-page .sk3 .sk3-card__usage {
+  flex-shrink: 0;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 悬停 / 键盘聚焦时才露出的操作: 右上角一排小图标 */
+.settings-page .sk3 .sk3-card__acts {
+  position: absolute;
+  z-index: 1;
+  top: 8px;
+  right: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border-radius: 8px;
+  background: var(--neox-bg-card);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 120ms ease;
+}
+.settings-page .sk3 .sk3-card:hover .sk3-card__acts,
+.settings-page .sk3 .sk3-card:focus-within .sk3-card__acts {
+  opacity: 1;
+  pointer-events: auto;
+}
+.settings-page .sk3 .sk3-card .skill-action-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--neox-fg-muted);
+  cursor: pointer;
+}
+.settings-page .sk3 .sk3-card .skill-action-btn:hover {
+  background: color-mix(in srgb, var(--neox-fg-primary) 7%, transparent);
+  color: var(--neox-fg-primary);
+}
+.settings-page .sk3 .sk3-card .skill-action-btn svg {
+  width: 13px;
+  height: 13px;
+}
+
+/* ---------- 底部: 调用记录 ---------- */
+.settings-page .sk3 .sk3-footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin-top: 14px;
+}
+.settings-page .sk3 .sk3-link {
+  min-height: 32px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 12.5px;
+  color: var(--clay-blue, #2F6BFF);
+  cursor: pointer;
+}
+.settings-page .sk3 .sk3-link:hover {
+  text-decoration: underline;
+}
+
+/* ---------- 分页 ---------- */
+.settings-page .sk3 .sk3-pager {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 10px;
+  font-size: 12px;
+  color: var(--neox-fg-muted);
+}
+.settings-page .sk3 .sk3-pager__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 1px solid var(--neox-line-subtle);
+  border-radius: 999px;
+  background: var(--neox-bg-card);
+  color: var(--neox-fg-primary);
+  cursor: pointer;
+}
+.settings-page .sk3 .sk3-pager__btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+/* On touch, actions get their own visible row below the detail button. */
+@media (hover: none), (pointer: coarse) {
+  .settings-page .sk3 .sk3-card__acts {
+    position: relative;
+    inset: auto;
+    align-self: stretch;
+    margin: 0 8px 6px;
+    flex-wrap: wrap;
+    background: transparent;
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .settings-page .sk3 .sk3-card .skill-action-btn,
+  .settings-page .sk3 .sk3-pager__btn { min-width: 44px; min-height: 44px; }
+  .settings-page .sk3 :is(.nx-btn, .nx-segmented__btn, .custom-select-trigger, .sk3-link, .sk3-toolbar__search) { min-height: 44px; }
+  .settings-page .sk3 .sk3-toolbar__search-clear { min-width: 36px; min-height: 36px; }
+}

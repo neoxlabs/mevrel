@@ -1,0 +1,33 @@
+/* I-05 交接行 / 换人行 / 额度提醒行: 成员卡上下一行, 不是卡片; 浅陶 / 黑玻璃同一套; 动效只动 transform / opacity */
+
+.nx-ho {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  height: 24px;
+  margin: 4px 0 0;
+  padding: 0 14px;
+  font-size: 12px;
+  color: var(--neox-fg-hint, var(--neox-fg-muted));
+  animation: nx-ho-in 0.24s cubic-bezier(0.2, 0.9, 0.3, 1.12) backwards;
+}
+@keyframes nx-ho-in { from { opacity: 0; transform: translateY(-3px); } }
+
+.nx-ho-logo { width: 14px; height: 14px; flex: none; object-fit: contain; }
+.nx-ho-logo.is-blank { display: inline-block; border-radius: 4px; background: var(--neox-bg-subtle, rgba(127, 127, 127, 0.15)); }
+.nx-ho-who { flex: none; max-width: 160px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--neox-fg-secondary, var(--neox-fg-muted)); }
+.nx-ho-arrow { flex: none; opacity: 0.7; }
+.nx-ho-why { flex: none; }
+.nx-ho-why::before { content: '·'; margin-right: 6px; }
+.nx-ho.is-quota .nx-ho-why { color: #d08a2a; }
+.nx-ho.is-swap .nx-ho-why { color: var(--neox-fg-secondary, var(--neox-fg-muted)); }
+
+/* 黑玻璃: 黑色单色 logo 反白 (交接行 + 成员卡头) */
+[data-theme='dark'] .nx-ho img[data-hub-logo='pi'], [data-theme='dark'] .nx-ho img[data-hub-logo='opencode'], [data-theme='dark'] .nx-ho img[data-hub-logo='kimi_code'],
+[data-theme='dark'] .atl-acard__logo img[data-hub-logo='pi'], [data-theme='dark'] .atl-acard__logo img[data-hub-logo='opencode'], [data-theme='dark'] .atl-acard__logo img[data-hub-logo='kimi_code'] { filter: invert(1); }
+
+@media (prefers-reduced-motion: reduce) {
+  .nx-ho { animation: none; }
+}
+:root[data-motion='off'] .nx-ho { animation: none; }

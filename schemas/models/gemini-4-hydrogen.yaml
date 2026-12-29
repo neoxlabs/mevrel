@@ -1,0 +1,46 @@
+# Gemini 4 Hydrogen
+#
+# 官方规格 (2026-11-12 GA, 2026-11-18 核对):
+#   · Gemini 4 家族的「执行层」: 接替 Gemini 3.8 Flash 的档位, 干日常写码 / 调试 / 跑测试 /
+#     多步 Agent 串联。名字不再叫 Flash, 但竞争位置没变。
+#   · 上下文 1M token (输入输出共享), 单次输出上限 1048576。
+#   · 思考四档 low / medium / high / xhigh, **默认 high**。
+#   · 定价 输入 $1.50 / 输出 $7.50 每百万 token, 整个 1M 窗口统一计价, **没有长文本加价**。
+#   · 开放范围: Gemini API / AI Studio 全档位开放; 免费用户在 Gemini App 里通过自动模型选择
+#     用到它 (不能手动选)。
+id: gemini-4-hydrogen
+display_name: Gemini 4 Hydrogen
+family: gemini
+released: 2026-11-12
+availability: ga
+
+context_window: 1000000
+max_output_tokens: 1048576
+
+upstream_slugs:
+  prov_openrouter: google/gemini-4-hydrogen
+
+capabilities:
+  vision: true
+  tool_use: true
+  reasoning_blocks: true
+  thinking:
+    supported: true
+    field: thinking_config
+    default_level: high
+  prompt_cache:
+    supported: true
+    type: gemini-context-cache
+  search_grounding_supported: true
+
+effort_map:
+  low:    { thinking_config: { thinking_level: low } }
+  medium: { thinking_config: { thinking_level: medium } }
+  high:   { thinking_config: { thinking_level: high } }
+  xhigh:  { thinking_config: { thinking_level: xhigh } }
+
+pricing:
+  input_per_mtok: 1.50
+  cached_input_per_mtok: 0.15
+  output_per_mtok: 7.50
+  currency: USD

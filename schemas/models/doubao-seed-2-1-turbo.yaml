@@ -1,0 +1,39 @@
+# 豆包 Doubao-Seed-2.1-Turbo
+#
+# 官方规格 (2026-09, 2026-12-28 核对):
+#   · 豆包 2.1 高速性价比档，256K 上下文 (262,144) / 64K 输出，支持多模态与思考调节。
+#   · 定价: 输入 $0.44 / 缓存 $0.09 / 输出 $2.21 每百万 token。
+id: doubao-seed-2-1-turbo
+display_name: Doubao Seed 2.1 Turbo
+family: doubao
+released: 2026-09
+availability: ga
+
+context_window: 262144
+max_output_tokens: 65536
+
+upstream_slugs:
+  prov_openrouter: bytedance-seed/seed-2.1-turbo
+
+capabilities:
+  vision: true
+  tool_use: true
+  reasoning_blocks: true
+  thinking:
+    supported: true
+    field: thinking
+    default_level: auto
+  prompt_cache:
+    supported: true
+    type: openai-prompt-cache
+
+effort_map:
+  off:  { thinking: { type: disabled } }
+  auto: { thinking: { type: auto } }
+  on:   { thinking: { type: enabled } }
+
+pricing:
+  input_per_mtok: 0.44
+  cached_input_per_mtok: 0.09
+  output_per_mtok: 2.21
+  currency: USD

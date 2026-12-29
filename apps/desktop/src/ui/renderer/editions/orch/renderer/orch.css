@@ -1,0 +1,348 @@
+/* Orch 渲染层的少量样式 —— 其余全用 Code 现成组件 */
+.orch-lead { display: inline-flex; flex: none; align-items: center; margin-right: 8px; vertical-align: -3px; }
+.orch-lead img { width: var(--s); height: var(--s); border-radius: 5px; object-fit: contain; position: relative; }
+/* 叠放: 后一个往前压 40%, 每个带一圈卡片底色描边隔开 (头像叠放的标准做法) */
+.orch-lead.is-stack img { border-radius: 50%; background: var(--neox-bg-card, #fff); box-shadow: 0 0 0 1.5px var(--neox-bg-card, #fff); }
+.orch-lead.is-stack img + img { margin-left: calc(var(--s) * -0.4); }
+.neox-wb-row__title { display: flex; align-items: center; min-width: 0; }
+.orch-newmenu .orch-logo { width: 16px; height: 16px; border-radius: 4px; display: block; object-fit: contain; }
+.orch-newmenu .neox-context-menu-item.disabled .orch-logo { opacity: .45; filter: grayscale(1); }
+
+/* 头像: Orch 会话里是这家 Agent 的 logo, 不是 Neox 漩涡 (data-orch-agent 由 ComposerModelSlot 打在卡上)。
+ * 双写属性选择器抬优先级, 压过 clay-studio 的深色主题那条, 不用 !important */
+.neox-shell [data-orch-agent][data-orch-agent] .atl-feed .atl-turnfold::before {
+  background: var(--orch-agent-logo) center / 24px 24px no-repeat;
+}
+.neox-shell [data-orch-agent][data-orch-agent] .atl-feed .atl-live-avatar > * { visibility: hidden; }
+.neox-shell [data-orch-agent][data-orch-agent] .atl-feed .atl-live-avatar::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--orch-agent-logo) center / 24px 24px no-repeat;
+  animation: orch-breathe 1.6s ease-in-out infinite;
+}
+/* 空会话中间的大标 */
+.neox-shell [data-orch-agent][data-orch-agent] .atl-empty-stage__logo { background: var(--orch-agent-logo) center / 60% 60% no-repeat; }
+.neox-shell [data-orch-agent][data-orch-agent] .atl-empty-stage__logo > * { visibility: hidden; }
+@keyframes orch-breathe { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .55; transform: scale(.92); } }
+
+/* 主区叠层: 右上「时间线 / 终端」+ 终端视图 (SessionLayer.tsx) */
+.orch-layer { position: absolute; inset: 0; pointer-events: none; z-index: 6; }
+.orch-viewseg {
+  pointer-events: auto;
+  position: absolute;
+  top: 11px;
+  right: 64px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 2px;
+  border-radius: 9px;
+  background: color-mix(in srgb, currentColor 6%, transparent);
+  font-size: 12px;
+  color: var(--neox-fg-primary, #141824);
+}
+.orch-viewseg button {
+  position: relative;
+  z-index: 1;
+  min-width: 52px;
+  height: 24px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  opacity: .6;
+  cursor: pointer;
+  transition: opacity 160ms ease;
+}
+.orch-viewseg button.is-on { opacity: 1; font-weight: 500; }
+.orch-viewseg__thumb {
+  position: absolute;
+  top: 2px;
+  bottom: 2px;
+  left: 2px;
+  width: calc(50% - 2px);
+  border-radius: 7px;
+  background: var(--neox-bg-card, #fff);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .08), 0 0 0 .5px rgba(0, 0, 0, .06);
+  transition: transform 260ms cubic-bezier(0.3, 1.3, 0.5, 1);
+}
+.orch-viewseg__thumb.is-terminal { transform: translateX(100%); }
+/* 黑玻璃: 滑块用亮一阶的半透明, 不用卡片白 */
+html:root[data-theme-skin="obsidian"] .orch-viewseg { color: rgba(255, 255, 255, .92); background: rgba(255, 255, 255, .06); }
+html:root[data-theme-skin="obsidian"] .orch-viewseg__thumb { background: rgba(255, 255, 255, .13); box-shadow: inset 0 .5px 0 rgba(255, 255, 255, .1); }
+/* 黑玻璃: 进程视图的输入框跟主卡同一个底 (主题里那条只认 .agent-timeline 下的, 右卡的 --neox-bg-card 又是透明) */
+html:root[data-theme-skin="obsidian"] .neox-shell .orch-proc__composer .atl-composer__box.atl-composer__box {
+  --neox-bg-card: #262626;
+  --neox-shell-flat-composer-box-bg: #262626;
+  --nx-mini-h: 48px;
+  --nx-mini-radius: 24px;
+  --nx-mini-box-pad: 6px 7px;
+}
+.orch-term {
+  pointer-events: auto;
+  position: absolute;
+  inset: 52px 28px 24px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(6px);
+  transition: opacity 180ms ease, transform 220ms cubic-bezier(0.2, 0.9, 0.3, 1.1), visibility 0s linear 220ms;
+}
+.orch-term.is-on { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+/* 主卡左上: 这个任务里的 Agent (叠放头像 + 当前那家 + 数量) */
+.orch-topleft {
+  pointer-events: auto; position: absolute; z-index: 2; top: 9px; left: 14px; display: flex; align-items: center; gap: 8px;
+  /* 时间线滚上来时从这组按钮底下过: 一层磨砂玻璃, 字不透上来 */
+  padding: 2px; border-radius: 12px;
+  background: color-mix(in srgb, var(--neox-bg-card, #fff) 70%, transparent);
+  backdrop-filter: blur(14px) saturate(1.3);
+  -webkit-backdrop-filter: blur(14px) saturate(1.3);
+}
+.orch-procs {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 28px;
+  padding: 0 9px 0 6px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--neox-fg-primary, #141824);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background-color 140ms ease;
+}
+.orch-procs:hover, .orch-procs.is-open { background: color-mix(in srgb, currentColor 6%, transparent); }
+.orch-procs .orch-lead { margin-right: 0; }
+.orch-procs__name { font-weight: 500; }
+.orch-procs__count {
+  min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px;
+  display: inline-grid; place-items: center;
+  font-size: 11px; font-weight: 600; font-variant-numeric: tabular-nums;
+  background: color-mix(in srgb, currentColor 8%, transparent);
+}
+.orch-procs__caret { opacity: .45; }
+/* 别的进程在跑: 数字变蓝 + 一圈脉冲 (只动 transform / opacity) */
+.orch-procs__count.is-busy { position: relative; color: #fff; background: #3b82f6; }
+.orch-procs__count.is-busy::after { content: ''; position: absolute; inset: -3px; border-radius: 12px; border: 1.5px solid #3b82f6; animation: orch-ring 1.6s ease-out infinite; }
+@keyframes orch-ring { from { opacity: .7; transform: scale(.85); } to { opacity: 0; transform: scale(1.35); } }
+.orch-rp__tab .orch-proc__dot { margin-left: -2px; }
+.orch-procmenu__logo { width: 16px; height: 16px; flex: none; object-fit: contain; border-radius: 4px; }
+.orch-procmenu__tag { flex: none; padding: 1px 6px; border-radius: 5px; font-size: 11px; opacity: .55; background: color-mix(in srgb, currentColor 7%, transparent); }
+/* 往下开: 清掉输入框菜单那条 bottom: calc(100% + 8px), 不然上下一夹只剩 14px 高 */
+.atl-model__menu.orch-procmenu { bottom: auto; right: auto; transform-origin: top left; }
+/* 终端视图: 时间线 (同层第一个兄弟) 藏起来, 不卸载 */
+[data-orch-view="terminal"] > .atl-shell { visibility: hidden; }
+
+/* 右卡: 同一任务里的其他 Agent + 改动 (RightPanel.tsx) */
+.orch-rp { position: relative; display: flex; flex-direction: column; height: 100%; min-height: 0; color: var(--neox-fg-primary, #141824); }
+.orch-rp__tabs { flex: none; display: flex; align-items: center; gap: 2px; height: 52px; padding: 0 14px 0 18px; }
+.orch-rp__tab {
+  display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 10px; border: 0; border-radius: 8px;
+  background: transparent; color: inherit; font: inherit; font-size: 13px; opacity: .6; cursor: pointer;
+  transition: opacity 140ms ease, background-color 140ms ease;
+}
+.orch-rp__tab img { width: 14px; height: 14px; object-fit: contain; border-radius: 3px; }
+.orch-rp__tab:hover { opacity: .9; background: color-mix(in srgb, currentColor 5%, transparent); }
+.orch-rp__tab.is-on { opacity: 1; font-weight: 500; background: color-mix(in srgb, currentColor 7%, transparent); }
+.orch-rp__close { display: inline-grid; place-items: center; width: 16px; height: 16px; margin-right: -4px; border-radius: 4px; opacity: 0; transition: opacity 120ms ease; }
+.orch-rp__tab:hover .orch-rp__close { opacity: .55; }
+.orch-rp__close:hover { opacity: 1; background: color-mix(in srgb, currentColor 10%, transparent); }
+.orch-rp__add { display: inline-grid; place-items: center; width: 28px; height: 28px; border: 0; border-radius: 8px; background: transparent; color: inherit; opacity: .5; cursor: pointer; }
+.orch-rp__add:hover { opacity: .9; background: color-mix(in srgb, currentColor 5%, transparent); }
+.orch-rp__body { position: relative; flex: 1; min-height: 0; }
+/* 页签按宽度自适应: 放不下时只剩 logo (名字在悬停提示里) */
+.orch-rp__tabs { container-type: inline-size; overflow: hidden; }
+.orch-rp__tab { min-width: 0; flex: 0 1 auto; }
+.orch-rp__tab-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@container (max-width: 300px) {
+  .orch-rp__tab-name { display: none; }
+  .orch-rp__tab { padding: 0 8px; }
+}
+/* 右卡空态: 每家一块 logo (大图 + 一行小字), 依次弹进来; 悬停浮起、logo 轻轻一跳; 只装了一家时就一块居中 */
+.orch-rp__invite { position: absolute; inset: 0; display: flex; flex-wrap: wrap; align-content: center; justify-content: center; gap: 14px; padding: 24px; }
+.orch-rp__invite-btn {
+  display: flex; flex-direction: column; align-items: center; gap: 10px; width: 112px; padding: 18px 10px 14px; border: 0; border-radius: 16px;
+  background: transparent; color: inherit; font: inherit; font-size: 12px; cursor: pointer;
+  animation: orch-invite-in 420ms cubic-bezier(0.3, 1.35, 0.5, 1) both;
+  transition: transform 220ms cubic-bezier(0.3, 1.4, 0.5, 1), background 160ms ease;
+}
+.orch-rp__invite-btn:nth-child(2) { animation-delay: 60ms; }
+.orch-rp__invite-btn:nth-child(3) { animation-delay: 120ms; }
+.orch-rp__invite-btn:nth-child(4) { animation-delay: 180ms; }
+.orch-rp__invite-btn img { width: 44px; height: 44px; object-fit: contain; border-radius: 12px; box-shadow: 0 3px 12px rgba(0, 0, 0, .1); transition: transform 260ms cubic-bezier(0.3, 1.6, 0.5, 1); }
+.orch-rp__invite-btn span { opacity: .6; transition: opacity 160ms ease; }
+.orch-rp__invite-btn svg { opacity: .45; }
+.orch-rp__invite-btn:hover { transform: translateY(-3px); background: color-mix(in srgb, currentColor 4%, transparent); }
+.orch-rp__invite-btn:hover img { transform: scale(1.08) rotate(-3deg); }
+.orch-rp__invite-btn:hover span { opacity: 1; }
+.orch-rp__invite-btn:active { transform: translateY(-1px) scale(.97); }
+@keyframes orch-invite-in { from { opacity: 0; transform: translateY(10px) scale(.94); } to { opacity: 1; transform: none; } }
+
+/* 一个进程的视图 (ProcessView): 顶上「谁 · 运行点 | 时间线 / 终端」, 下面时间线 (气泡 / Markdown 同主卡) + 输入框, 或终端 */
+.orch-proc { position: absolute; inset: 0; display: flex; flex-direction: column; opacity: 0; visibility: hidden; transition: opacity 160ms ease, visibility 0s linear 160ms; }
+.orch-proc.is-on { opacity: 1; visibility: visible; transition-delay: 0s; }
+.orch-proc__bar { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 8px; height: 40px; padding: 0 16px 0 22px; }
+.orch-proc__who { display: inline-flex; align-items: center; gap: 7px; min-width: 0; font-size: 13px; font-weight: 500; }
+.orch-proc__who img { width: 16px; height: 16px; object-fit: contain; border-radius: 4px; }
+.orch-proc__who span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.orch-proc__dot { flex: none; width: 6px; height: 6px; border-radius: 50%; background: #3b82f6; animation: orch-pulse 1.4s ease-in-out infinite; }
+/* 出错 = 红点 (出现时弹一下), 已停 = 灰点; 都不呼吸 */
+.orch-proc__dot.is-error { background: #ef4444; animation: orch-dot-pop 360ms cubic-bezier(0.3, 1.6, 0.5, 1); }
+.orch-proc__dot.is-exited { background: color-mix(in srgb, currentColor 35%, transparent); animation: orch-dot-pop 360ms cubic-bezier(0.3, 1.6, 0.5, 1); }
+@keyframes orch-dot-pop { 0% { transform: scale(.3); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+@keyframes orch-pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .35; transform: scale(.8); } }
+.orch-viewseg.orch-viewseg--inline { position: relative; top: auto; right: auto; }
+.orch-proc__stage { position: relative; flex: 1; min-height: 0; }
+.orch-proc__term, .orch-proc__tl { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity 160ms ease, visibility 0s linear 160ms; }
+.orch-proc__term.is-on, .orch-proc__tl.is-on { opacity: 1; visibility: visible; transition-delay: 0s; }
+.orch-proc__term { inset: 4px 18px 18px 22px; }
+.orch-proc__tl { display: flex; flex-direction: column; }
+.orch-proc__feed { flex: 1; min-height: 0; overflow-y: auto; padding: 8px 22px 16px; display: flex; flex-direction: column; gap: 14px; scrollbar-width: thin; scrollbar-color: transparent transparent; }
+.orch-proc__feed:hover { scrollbar-color: color-mix(in srgb, currentColor 18%, transparent) transparent; }
+/* 字号行高跟主卡时间线一致 (14 / 24); 时间线里那套是挂在 .atl-feed 下的, 这里不在 feed 里要自己给 */
+.orch-proc__feed .atl-msg__text { font-size: 14px; line-height: 24px; }
+.orch-proc__msg.is-user { align-self: flex-end; max-width: 86%; }
+/* 气泡自己的 max-width:min(92%,…) 是相对外层的, 外层又是按内容收缩的 —— 两边互相算, 短句也被挤成两行 (「只回复 / hi」);
+ * 宽度上限交给外层的 86%, 气泡本身按内容 */
+.orch-proc__msg.is-user .atl-msg__text--user { max-width: none; }
+.orch-proc__msg.is-assistant { max-width: 100%; }
+.orch-proc__msg.is-pending { opacity: .55; }
+/* 最后一段回复下面的「交给…」: 平时淡, 悬停实 */
+.orch-proc__acts { display: flex; gap: 6px; margin-top: 6px; }
+.orch-proc__act {
+  display: inline-flex; align-items: center; gap: 5px; height: 24px; padding: 0 9px; border: 0; border-radius: 7px;
+  background: transparent; color: inherit; font: inherit; font-size: 12px; opacity: .5; cursor: pointer;
+  transition: opacity 140ms ease, background-color 140ms ease;
+}
+.orch-proc__act:hover { opacity: 1; background: color-mix(in srgb, currentColor 6%, transparent); }
+.orch-proc__tool { display: flex; align-items: center; gap: 8px; min-width: 0; font-size: 13px; opacity: .62; }
+.orch-proc__tool svg { flex: none; }
+.orch-proc__tool span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: var(--neox-font-mono, "SF Mono", Menlo, monospace); font-size: 12.5px; }
+/* 工具行可点 (读 / 改的文件): 去掉按钮底, 悬停才亮 */
+button.orch-proc__tool { width: 100%; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; transition: opacity 140ms ease, transform 160ms cubic-bezier(0.3, 1.4, 0.5, 1); }
+button.orch-proc__tool:hover { opacity: .95; }
+.orch-proc__tool.is-link:hover span { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: color-mix(in srgb, currentColor 35%, transparent); }
+/* 折叠组: 「执行了 N 步 · 最后一步 ›」; 展开时下面的行弹着长出来 */
+.orch-proc__tools { display: flex; flex-direction: column; gap: 8px; }
+.orch-proc__tools-head .orch-proc__tools-n { flex: none; font-family: inherit; font-size: 13px; }
+.orch-proc__tools-head .orch-proc__tools-last { flex: 1; min-width: 0; opacity: .7; animation: orch-value-in 240ms cubic-bezier(0.3, 1.3, 0.5, 1); }
+.orch-proc__tools-chev { flex: none; opacity: .5; transition: transform 200ms cubic-bezier(0.3, 1.4, 0.5, 1); }
+.orch-proc__tools.is-open .orch-proc__tools-chev { transform: rotate(90deg); }
+.orch-proc__tools.is-live .orch-proc__tools-head svg:first-child { animation: orch-breathe 1.6s ease-in-out infinite; }
+.orch-proc__tools-body { display: flex; flex-direction: column; gap: 8px; padding-left: 21px; transform-origin: top left; animation: orch-tools-in 240ms cubic-bezier(0.3, 1.25, 0.5, 1); }
+@keyframes orch-tools-in { from { opacity: 0; transform: translateY(-4px) scaleY(.96); } to { opacity: 1; transform: none; } }
+/* 终端里的 CLI 在问权限: 贴在时间线底部, 弹上来 */
+.orch-cliask { position: sticky; bottom: 0; z-index: 2; margin-top: 4px; animation: orch-value-in 280ms cubic-bezier(0.3, 1.3, 0.5, 1); }
+/* 出错: 一行红点 + 人话 */
+.orch-proc__err { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: #c2410c; animation: orch-value-in 260ms cubic-bezier(0.3, 1.3, 0.5, 1); }
+.orch-proc__running { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; opacity: .55; }
+.orch-proc__running img { width: 16px; height: 16px; object-fit: contain; animation: orch-breathe 1.6s ease-in-out infinite; }
+.orch-proc__empty { margin: auto; display: flex; flex-direction: column; align-items: center; gap: 10px; font-size: 13px; opacity: .55; }
+.orch-proc__empty img { width: 40px; height: 40px; object-fit: contain; }
+/* 进程输入框 = 主卡同一个 atl-composer (样式全继承), 这里只管外边距和自动长高 (主卡是 JS 算高, 这里用 field-sizing) */
+.orch-proc__composer { flex: none; margin: 0 16px 16px; }
+.orch-proc__composer .atl-composer__input { field-sizing: content; max-height: 200px; }
+
+/* 主卡切到拉进来的进程: 整张卡是它的 ProcessView; 左上进程切换已经写了名字, 这里的「谁」藏起来, 时间线 / 终端对齐到右上 */
+.orch-childcard { pointer-events: none; position: absolute; inset: 0; }
+.orch-childcard.is-on { pointer-events: auto; }
+/* 进程名和「时间线 / 终端」都在左上那一组里, 这里的顶栏只占位 */
+.orch-childcard .orch-proc__bar { height: 50px; visibility: hidden; }
+.orch-childcard .orch-proc__feed { padding: 8px max(28px, calc((100% - 760px) / 2)) 16px; }
+.orch-childcard .orch-proc__composer { width: min(760px, calc(100% - 56px)); margin: 0 auto 20px; }
+
+.orch-rp__spacer { flex: 1; }
+.orch-rp__gear { opacity: .4; }
+/* 右卡: 页签已经写了是谁, 进程视图里就只留右边的时间线 / 终端, 跟页签同一行高度贴齐 */
+.orch-rp .orch-proc__bar { height: 36px; justify-content: flex-end; }
+.orch-rp .orch-proc__who { display: none; }
+
+/* 设置页 */
+.orch-settings__logo { width: 20px; height: 20px; object-fit: contain; border-radius: 5px; }
+.orch-settings__ver { font-size: 12px; font-variant-numeric: tabular-nums; opacity: .55; }
+.orch-settings__ver.is-missing { opacity: .4; }
+
+/* 输入框模型胶囊 (Codex / Claude 自己的模型) */
+.orch-model-chip__logo { width: 14px; height: 14px; display: block; object-fit: contain; border-radius: 3px; }
+.orch-model-chip__effort { margin-left: 5px; opacity: .55; font-weight: 500; white-space: nowrap; }
+.orch-model-chip__bolt { flex: none; margin-right: 2px; color: #e8a33a; }
+
+/* 菜单通用样式 (.orch-mm*) 已抽到 modules/agent-timeline/model-menu.css (12-01, Code 的模型菜单共用) */
+/* 再拉一家: 起手话输入 + 现成建议 + 选家 (↵ 提示当前那一家) */
+.orch-addmenu__kick { padding: 2px 2px 4px; }
+.orch-addmenu__kick input {
+  width: 100%; height: 32px; padding: 0 10px; border: 0; border-radius: 8px; outline: none;
+  background: color-mix(in srgb, currentColor 5%, transparent); color: inherit; font: inherit; font-size: 13px;
+  transition: box-shadow 160ms ease;
+}
+.orch-addmenu__kick input:focus { box-shadow: 0 0 0 1.5px color-mix(in srgb, #3b82f6 55%, transparent); }
+.orch-addmenu__suggest {
+  display: block; max-width: 100%; margin: 2px 4px 2px; padding: 3px 9px; border: 0; border-radius: 999px;
+  background: color-mix(in srgb, #3b82f6 9%, transparent); color: #2f6fe0; font: inherit; font-size: 12px;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap; cursor: pointer;
+  animation: orch-mm-in 200ms cubic-bezier(0.3, 1.3, 0.5, 1);
+  transition: transform 140ms cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+.orch-addmenu__suggest:hover { transform: translateY(-1px); }
+.orch-addmenu__enter { margin-left: auto; font: inherit; font-size: 12px; opacity: .45; animation: orch-value-in 200ms ease-out; }
+
+/* 思考强度滑杆 / 快速行 (.orch-effort*, .orch-mm__row--fast) 12-01 搬到 modules/agent-timeline/model-menu.css (Code 共用) */
+@keyframes orch-value-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+/* 侧栏「刚做完」卡片右边: 主会话那家的 logo 居中, 参与的其他家小一号叠在右下 (白圈隔开); 悬停时小的那几个弹开一点 */
+/* 选择器带上 .neox-wb-card: 要压过 clay-studio 里 Code 卡片「图片铺满」那条 (同权重时它在后面) */
+.neox-shell .neox-sidebar .neox-wb-card .neox-wb-art.orch-art { display: grid; place-items: center; overflow: visible; }
+.neox-shell .neox-sidebar .neox-wb-card .neox-wb-art.orch-art img.orch-art__lead { width: 36px; height: 36px; object-fit: contain; border-radius: 10px; box-shadow: 0 2px 8px rgba(0, 0, 0, .1); }
+.neox-shell .neox-sidebar .neox-wb-card .neox-wb-art.orch-art.has-crew img.orch-art__lead { translate: -4px -3px; }
+.orch-art__crew { position: absolute; right: 0; bottom: 2px; display: flex; }
+.neox-shell .neox-sidebar .neox-wb-card .neox-wb-art.orch-art .orch-art__crew img {
+  width: 18px; height: 18px; object-fit: contain; border-radius: 50%;
+  background: var(--neox-bg-card, #fff); box-shadow: 0 0 0 2px var(--neox-bg-card, #fff), 0 1px 4px rgba(0, 0, 0, .14);
+  margin-left: -6px;
+  transition: transform 220ms cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+.neox-wb-card:hover .orch-art__crew img { transform: translateX(calc(var(--k, 0) * 3px)) translateY(-2px); }
+html:root[data-theme-skin="obsidian"][data-theme] .neox-shell .neox-sidebar .neox-wb-card .neox-wb-art.orch-art img.orch-art__lead { width: 22px; height: 22px; box-shadow: none; translate: none; }
+html:root[data-theme-skin="obsidian"][data-theme] .neox-shell .neox-sidebar .neox-wb-card .neox-wb-art.orch-art .orch-art__crew { display: none; }
+
+/* 会话右键菜单里的 Agent logo (跟菜单图标同大) */
+.orch-menu-logo { width: 15px; height: 15px; object-fit: contain; border-radius: 4px; }
+
+/* 安装 / 登录: 一张卡片里一个终端, 从中间弹出来 */
+.orch-setup__scrim { position: fixed; inset: 0; z-index: 5000; display: grid; place-items: center; background: rgba(20, 24, 36, .18); animation: orch-fade 180ms ease-out; }
+@keyframes orch-fade { from { opacity: 0; } to { opacity: 1; } }
+.orch-setup {
+  width: min(680px, calc(100vw - 48px)); height: min(440px, calc(100vh - 80px)); display: flex; flex-direction: column;
+  border-radius: 18px; background: var(--neox-bg-card, #fff); color: var(--neox-fg-primary, #141824);
+  box-shadow: 0 0 0 .5px rgba(0, 0, 0, .08), 0 24px 60px -20px rgba(0, 0, 0, .35);
+  animation: orch-setup-in 300ms cubic-bezier(0.3, 1.3, 0.5, 1);
+}
+@keyframes orch-setup-in { from { opacity: 0; transform: translateY(10px) scale(.97); } to { opacity: 1; transform: none; } }
+.orch-setup__head { display: flex; align-items: center; gap: 10px; height: 52px; padding: 0 14px 0 18px; border-bottom: .5px solid color-mix(in srgb, currentColor 10%, transparent); }
+.orch-setup__head img { width: 22px; height: 22px; object-fit: contain; border-radius: 6px; }
+.orch-setup__title { font-size: 14px; font-weight: 600; }
+.orch-setup__state { font-size: 12px; padding: 2px 8px; border-radius: 999px; background: color-mix(in srgb, currentColor 6%, transparent); opacity: .8; animation: orch-value-in 240ms ease-out; }
+.orch-setup__state.is-ok { background: color-mix(in srgb, #22a06b 14%, transparent); color: #1b7f55; opacity: 1; }
+.orch-setup__state.is-failed { background: color-mix(in srgb, #ef4444 12%, transparent); color: #c2410c; opacity: 1; }
+.orch-setup__spacer { flex: 1; }
+.orch-setup__btn { height: 28px; padding: 0 12px; border: 0; border-radius: 8px; background: #3b82f6; color: #fff; font: inherit; font-size: 13px; cursor: pointer; transition: transform 160ms cubic-bezier(0.3, 1.4, 0.5, 1); }
+.orch-setup__btn:hover { transform: translateY(-1px); }
+.orch-setup__close { display: grid; place-items: center; width: 28px; height: 28px; border: 0; border-radius: 8px; background: transparent; color: inherit; opacity: .5; cursor: pointer; }
+.orch-setup__close:hover { opacity: 1; background: color-mix(in srgb, currentColor 7%, transparent); }
+.orch-setup__term { flex: 1; min-height: 0; padding: 10px 14px 14px; }
+html:root[data-theme-skin="obsidian"] .orch-setup { background: #1f1f1f; color: rgba(255, 255, 255, .92); }
+
+/* 新建任务菜单: 没装 / 没登录的行尾给一个动作 */
+.orch-newmenu .orch-newmenu__act { margin-left: auto; padding: 2px 8px; border-radius: 999px; font-size: 12px; background: color-mix(in srgb, #3b82f6 10%, transparent); color: #2f6fe0; }
+
+/* 12-13: 主卡左上这组 (codex-1 · 时间线 / 终端) 跟 Code 浮着的面包屑 (项目 / 会话名) 叠在同一处, 面包屑的字从磨砂底下透出来。
+ * 先试过把面包屑挪到右边 —— 拉进第二家后这组按钮变宽 (叠放头像 + 数量), 右卡一开主卡又窄, 还是会叠。
+ * Orch 会话里不要这行面包屑: 任务名在侧栏 (带这家的 logo), 这组按钮就是这张卡的标题 */
+:root .neox-shell:not(.is-fullpage):not(.is-pilot) .neox-shell__page:has(> .orch-layer) .agent-timeline > .atl-topline { display: none; }
+/* 贴边布局页面下移 8px, 这组按钮中线落在 33, 比面包屑 / 右上开关 / 红绿灯 (26) 低 7px —— 顶到同一条中线 */
+:root .neox-shell[data-workspace-layout="edge"]:not(.is-fullpage) .orch-layer > .orch-topleft { top: calc(10px - var(--nx-workspace-caption-inset, 0px)); }
+/* 右卡页签行 (codex-2 ＋) 同理: 高 52 从 y=8 起, 中线 34 —— 顶到窗口顶, 中线 26 */
+:root .neox-shell[data-workspace-layout="edge"]:not(.is-fullpage) .orch-rp > .orch-rp__tabs { margin-top: calc(-1 * var(--nx-workspace-caption-inset, 0px)); }

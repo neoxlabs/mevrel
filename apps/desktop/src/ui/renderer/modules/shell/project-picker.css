@@ -1,0 +1,267 @@
+/* ProjectPicker — 统一全局菜单面 (--nx-menu-*) 的项目选择弹层。
+ * 极简细线文件夹 + 融合式顶栏搜索 + 清晰两行层次 + 快捷键右对齐。 */
+.nx-projpick {
+  --pp-face: var(--nx-menu-bg, rgba(255, 255, 255, 0.94));
+  --pp-edge: var(--nx-menu-border, rgba(30, 45, 70, 0.1));
+  --pp-ink: var(--nx-menu-fg, var(--neox-fg-primary, #1d2026));
+  --pp-muted: var(--nx-menu-muted, rgba(29, 32, 38, 0.52));
+  --pp-hover: var(--nx-menu-item-hover, rgba(30, 45, 70, 0.055));
+  --pp-current: color-mix(in srgb, var(--clay-blue, #2f6bff) 8%, transparent);
+  --pp-blue: var(--clay-blue, #2f6bff);
+  --pp-divider: var(--nx-menu-divider, rgba(30, 45, 70, 0.08));
+
+  position: fixed;
+  z-index: 10050;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  max-height: min(68vh, 460px);
+  border-radius: 14px;
+  border: 0.5px solid var(--pp-edge);
+  background: var(--pp-face);
+  color: var(--pp-ink);
+  box-shadow:
+    0 18px 46px -10px rgba(15, 23, 42, 0.18),
+    0 2px 8px rgba(15, 23, 42, 0.06);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+          backdrop-filter: blur(22px) saturate(160%);
+  overflow: hidden;
+  transform-origin: top left;
+  animation: nx-projpick-in 140ms cubic-bezier(0.2, 0.9, 0.3, 1);
+  -webkit-app-region: no-drag;
+}
+.nx-projpick.is-up { transform-origin: bottom left; }
+@keyframes nx-projpick-in {
+  from { opacity: 0; transform: translateY(-4px) scale(0.985); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) { .nx-projpick { animation: none; } }
+
+/* 白玻璃主题下采用清透冷白微玻璃面，消除旧暖黄底色割裂 */
+:root[data-theme-skin="frost"] .nx-projpick {
+  --pp-face: rgba(252, 253, 255, 0.92);
+  --pp-edge: rgba(30, 45, 70, 0.11);
+  --pp-hover: rgba(30, 45, 70, 0.055);
+  --pp-divider: rgba(30, 45, 70, 0.08);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 18px 46px -12px rgba(24, 38, 66, 0.2),
+    0 2px 8px rgba(24, 38, 66, 0.06);
+}
+
+:root[data-theme="dark"] .nx-projpick {
+  --pp-face: var(--nx-menu-bg, rgba(34, 35, 39, 0.94));
+  --pp-edge: rgba(255, 255, 255, 0.1);
+  --pp-ink: var(--nx-menu-fg, #ececec);
+  --pp-muted: rgba(236, 236, 236, 0.48);
+  --pp-hover: rgba(255, 255, 255, 0.07);
+  --pp-current: rgba(96, 165, 250, 0.12);
+  --pp-blue: #60a5fa;
+  --pp-divider: rgba(255, 255, 255, 0.08);
+  box-shadow: 0 20px 52px rgba(0, 0, 0, 0.52), 0 0 0 0.5px rgba(255, 255, 255, 0.06);
+}
+
+/* 顶部融合搜索头：无框中框，发丝底线自然收口 */
+.nx-projpick__search {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 12px;
+  border-bottom: 0.5px solid var(--pp-divider);
+  color: var(--pp-muted);
+  cursor: text;
+}
+.nx-projpick__search > svg { width: 14px; height: 14px; flex: none; opacity: 0.8; }
+.nx-projpick__search input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: 0;
+  outline: none;
+  background: transparent;
+  font: inherit;
+  font-size: 13px;
+  color: var(--pp-ink);
+}
+.nx-projpick__search input::placeholder { color: var(--pp-muted); }
+
+.nx-projpick__clear {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--pp-muted);
+  cursor: pointer;
+}
+.nx-projpick__clear:hover {
+  background: var(--pp-hover);
+  color: var(--pp-ink);
+}
+.nx-projpick__esc {
+  flex: none;
+  padding: 1px 5px;
+  border-radius: 5px;
+  background: color-mix(in srgb, var(--pp-ink) 5%, transparent);
+  color: var(--pp-muted);
+  font: inherit;
+  font-size: 10.5px;
+  line-height: 1.5;
+  letter-spacing: 0.01em;
+}
+
+/* 列表滚动区 */
+.nx-projpick__list {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.nx-projpick__empty {
+  padding: 20px 10px;
+  text-align: center;
+  font-size: 12.5px;
+  color: var(--pp-muted);
+}
+
+/* 项目行：精致两行结构（主名 + 静音父路径），左侧细线图标，右侧当前蓝勾 */
+.nx-projpick__row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 44px;
+  padding: 6px 10px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 110ms ease;
+}
+.nx-projpick__row.is-active { background: var(--pp-hover); }
+.nx-projpick__row.is-current {
+  --nx-selected-bg: var(--pp-current);
+  background: var(--pp-current);
+}
+.nx-projpick__row.is-current.is-active {
+  --nx-selected-bg: color-mix(in srgb, var(--pp-blue) 12%, transparent);
+  background: color-mix(in srgb, var(--pp-blue) 12%, transparent);
+}
+.nx-projpick__row--open,
+.nx-projpick__row--temp {
+  min-height: 34px;
+  padding: 0 10px;
+}
+
+/* 细线文件夹图标：与侧栏完全一致，不再用糖果色卡通块 */
+.nx-projpick__ico {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  color: var(--pp-muted);
+  transition: color 110ms ease;
+}
+.nx-projpick__ico svg { width: 16px; height: 16px; }
+.nx-projpick__row.is-active .nx-projpick__ico { color: var(--pp-ink); }
+.nx-projpick__ico.is-current,
+.nx-projpick__row.is-current .nx-projpick__ico { color: var(--pp-blue); }
+
+.nx-projpick__text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+.nx-projpick__name {
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--pp-ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.nx-projpick__row.is-temp .nx-projpick__name { font-weight: 400; color: var(--pp-muted); }
+.nx-projpick__path {
+  font-size: 11px;
+  line-height: 1.3;
+  color: var(--pp-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 底部操作行 / 折叠行主文案：始终吃满中段，确保右侧 ⌘O 和 › 严格右对齐 */
+.nx-projpick__label {
+  flex: 1;
+  min-width: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 450;
+  color: var(--pp-ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.nx-projpick__row--temp .nx-projpick__label { color: var(--pp-muted); }
+.nx-projpick__label em {
+  font-style: normal;
+  font-size: 11px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--pp-ink) 6%, transparent);
+  color: var(--pp-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.nx-projpick__chev { flex: none; display: inline-flex; color: var(--pp-muted); }
+.nx-projpick__chev svg { width: 14px; height: 14px; transition: transform 140ms ease; }
+.nx-projpick__kbd {
+  flex: none;
+  margin-left: auto;
+  font: inherit;
+  font-size: 11.5px;
+  color: var(--pp-muted);
+  letter-spacing: 0.02em;
+}
+.nx-projpick__check {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  color: var(--pp-blue);
+}
+.nx-projpick__check svg { width: 14px; height: 14px; stroke-width: 2.3; }
+
+.nx-projpick__sep {
+  height: 0.5px;
+  margin: 4px 6px;
+  background: var(--pp-divider);
+}
+
+/* 底部固定动作栏：打开其他文件夹，不随列表滚动消失 */
+.nx-projpick__foot {
+  flex: none;
+  padding: 5px 6px 6px;
+  border-top: 0.5px solid var(--pp-divider);
+}

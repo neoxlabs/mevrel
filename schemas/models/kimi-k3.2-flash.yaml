@@ -1,0 +1,47 @@
+# Kimi K3.2 Flash
+#
+# 官方规格 (2026-12 发布, 2026-12-28 核对):
+#   · Moonshot 首个 K3 Flash 档: 1M 上下文 (1,048,576), 原生文本/图像/视频多模态。
+#   · 思考始终开启不可关闭 (无 off 档); reasoning_effort 支持 low / medium / high / max。
+#   · 官方默认 max (简单题易过度思考), 这里默认取 high 兼顾速度与精度。
+#   · 官方定价: 输入 $0.30 / 缓存读 $0.006 / 输出 $1.20 每百万 token。
+id: kimi-k3.2-flash
+display_name: Kimi K3.2 Flash
+family: kimi
+released: 2026-12
+availability: ga
+
+context_window: 1048576
+max_output_tokens: 131072
+
+upstream_slugs:
+  prov_openrouter: moonshotai/kimi-k3.2-flash
+
+capabilities:
+  vision: true
+  tool_use: true
+  reasoning_blocks: true
+  thinking:
+    supported: true
+    field: reasoning_effort
+    default_level: high
+  reasoning_effort:
+    supported: true
+    field: reasoning_effort
+    values: [low, medium, high, max]
+    default: high
+  prompt_cache:
+    supported: true
+    type: openai-prompt-cache
+
+effort_map:
+  low:    { reasoning_effort: low }
+  medium: { reasoning_effort: medium }
+  high:   { reasoning_effort: high }
+  max:    { reasoning_effort: max }
+
+pricing:
+  input_per_mtok: 0.30
+  cached_input_per_mtok: 0.006
+  output_per_mtok: 1.20
+  currency: USD

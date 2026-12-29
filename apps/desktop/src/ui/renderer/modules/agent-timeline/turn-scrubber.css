@@ -1,0 +1,197 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+ * TurnScrubber — Swiss-grade graduated left-gutter timeline ruler
+ *
+ * Turns the empty left margin of wide single-column chats into a calm, tactile
+ * navigation instrument:
+ *   - Major ticks (user prompts): 12px × 2px crisp hairline dashes
+ *   - Minor ticks (tool / reply milestones on <8-turn chats): 7px × 1.5px dashes
+ *   - Active section in viewport: smoothly elongates to 20px × 2.5px high-contrast bar
+ *   - Hover/focus: expands tick and reveals a frosted preview pill with step/error info
+ *   - Narrow/split panes (< 920px): hides automatically via container query
+ * ═══════════════════════════════════════════════════════════════════════════ */
+
+.atl-turn-scrubber {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 4;
+  display: none;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 8px 4px;
+  max-height: min(62vh, 440px);
+  pointer-events: auto;
+  user-select: none;
+}
+
+@container tl-feed (min-width: 920px) {
+  .atl-turn-scrubber {
+    display: flex;
+  }
+}
+
+.atl-turn-scrubber__tick {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 30px;
+  height: 11px;
+  padding: 0 4px;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  outline: none;
+}
+
+.atl-turn-scrubber__bar {
+  display: block;
+  width: 11px;
+  height: 2px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--neox-fg-primary) 28%, transparent);
+  transition:
+    width 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    height 180ms ease,
+    background-color 180ms ease,
+    opacity 180ms ease;
+}
+
+/* Minor milestone ticks (tool groups / assistant responses) sit slightly shorter & lighter */
+.atl-turn-scrubber__tick.is-milestone .atl-turn-scrubber__bar {
+  width: 7px;
+  height: 1.5px;
+  background: color-mix(in srgb, var(--neox-fg-primary) 18%, transparent);
+}
+
+.atl-turn-scrubber:hover .atl-turn-scrubber__bar {
+  background: color-mix(in srgb, var(--neox-fg-primary) 36%, transparent);
+}
+.atl-turn-scrubber:hover .atl-turn-scrubber__tick.is-milestone .atl-turn-scrubber__bar {
+  background: color-mix(in srgb, var(--neox-fg-primary) 26%, transparent);
+}
+
+.atl-turn-scrubber__tick:hover .atl-turn-scrubber__bar,
+.atl-turn-scrubber__tick:focus-visible .atl-turn-scrubber__bar {
+  width: 16px;
+  height: 2px;
+  background: color-mix(in srgb, var(--neox-fg-primary) 72%, transparent);
+}
+
+.atl-turn-scrubber__tick.is-active .atl-turn-scrubber__bar {
+  width: 20px;
+  height: 2.5px;
+  background: color-mix(in srgb, var(--neox-fg-primary) 90%, transparent);
+}
+
+/* Frosted preview popover anchored beside the hovered/focused tick */
+.atl-turn-scrubber__tip {
+  position: absolute;
+  left: 34px;
+  top: 50%;
+  transform: translateY(-50%) translateX(-4px);
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  max-width: 280px;
+  padding: 6px 10px;
+  border-radius: 9px;
+  border: 1px solid color-mix(in srgb, var(--neox-fg-primary) 11%, transparent);
+  background: color-mix(in srgb, var(--neox-bg-card, #ffffff) 90%, transparent);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 6px 20px -6px rgba(0, 0, 0, 0.16), 0 1px 2px rgba(0, 0, 0, 0.06);
+  color: var(--neox-fg-primary);
+  font-size: 12px;
+  line-height: 1.35;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 140ms ease, transform 160ms cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 6;
+}
+
+:root[data-theme-skin='frost'] .atl-turn-scrubber__tip {
+  background: rgba(255, 255, 255, 0.86);
+  border-color: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.96),
+    0 0 0 0.5px rgba(30, 45, 70, 0.08),
+    0 8px 24px -6px rgba(30, 45, 70, 0.16);
+}
+
+:root[data-theme='dark'] .atl-turn-scrubber__tip {
+  background: rgba(30, 30, 34, 0.92);
+  border-color: rgba(255, 255, 255, 0.12);
+  box-shadow: 0 10px 26px -6px rgba(0, 0, 0, 0.62);
+}
+
+.atl-turn-scrubber__dot {
+  flex: none;
+  width: 4.5px;
+  height: 4.5px;
+  border-radius: 50%;
+  margin-left: 4px;
+}
+.atl-turn-scrubber__dot.is-err {
+  background: #dc4c3e;
+  opacity: 0.82;
+}
+.atl-turn-scrubber__dot.is-edit {
+  background: #2e8555;
+  opacity: 0.72;
+}
+
+.atl-turn-scrubber__tick:hover .atl-turn-scrubber__tip,
+.atl-turn-scrubber__tick:focus-visible .atl-turn-scrubber__tip {
+  opacity: 1;
+  transform: translateY(-50%) translateX(0);
+}
+
+.atl-turn-scrubber__num {
+  flex: none;
+  font-size: 11px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--neox-fg-muted);
+}
+.atl-turn-scrubber__num.is-sub {
+  font-weight: 500;
+  opacity: 0.72;
+}
+
+.atl-turn-scrubber__text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--neox-fg-primary);
+}
+
+.atl-turn-scrubber__meta {
+  flex: none;
+  font-size: 10.5px;
+  font-variant-numeric: tabular-nums;
+  color: var(--neox-fg-muted);
+}
+.atl-turn-scrubber__meta.is-err {
+  color: #dc4c3e;
+}
+:root[data-theme='dark'] .atl-turn-scrubber__meta.is-err {
+  color: #f87171;
+}
+
+.atl-turn-scrubber__time {
+  flex: none;
+  font-size: 10.5px;
+  font-variant-numeric: tabular-nums;
+  color: var(--neox-fg-hint);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .atl-turn-scrubber__bar,
+  .atl-turn-scrubber__tip {
+    transition: none;
+  }
+}

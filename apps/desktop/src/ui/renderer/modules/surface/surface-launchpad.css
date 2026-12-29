@@ -1,0 +1,139 @@
+.sfc-landing.is-lp { justify-content: flex-start; align-items: stretch; width: 100%; max-width: 760px; margin: 0 auto; padding: 18px 22px 28px; }
+
+.sfc-lp { width: 100%; display: flex; flex-direction: column; text-align: left; container: sfc-lp / inline-size; }
+
+/* ── 区 ── */
+.sfc-lp__zone { display: flex; flex-direction: column; gap: 10px; }
+.sfc-lp__zone + .sfc-lp__zone { margin-top: 22px; padding-top: 18px; border-top: .5px solid color-mix(in srgb, var(--neox-fg-primary) 9%, transparent); }
+.sfc-lp__zone-head { display: flex; align-items: center; gap: 8px; min-height: 32px; margin: 0 2px; font-size: 14px; line-height: 20px; font-weight: 600; letter-spacing: 0; color: var(--neox-fg-primary); }
+.sfc-lp__zone-link { margin-left: auto; display: inline-flex; align-items: center; gap: 2px; height: 28px; padding: 0 6px 0 10px; border: 0; border-radius: 8px; background: none; color: var(--neox-fg-secondary); font: inherit; font-size: 12.5px; font-weight: 500; cursor: pointer; }
+.sfc-lp__zone-link:hover { color: var(--neox-fg-primary); background: color-mix(in srgb, var(--neox-fg-primary) 6%, transparent); }
+
+/* ── 搜索: 在第一区标题行的右侧, 平时一个放大镜, 打字展开 ── */
+.sfc-lp__search { margin-left: auto; display: flex; align-items: center; justify-content: flex-end; gap: 4px; min-width: 0; font-weight: 400; }
+.sfc-lp__search.is-on { flex: 0 1 240px; }
+.sfc-lp__search input {
+  flex: 1; min-width: 0; height: 30px; padding: 0 12px; border: 0; border-radius: 9px; outline: none;
+  background: color-mix(in srgb, var(--neox-fg-primary) 5%, transparent);
+  box-shadow: inset 0 0 0 .5px color-mix(in srgb, var(--neox-fg-primary) 10%, transparent);
+  color: var(--neox-fg-primary); font: inherit; font-size: 13px;
+  animation: sfc-lp-search .2s cubic-bezier(.2, .9, .3, 1.1);
+}
+.sfc-lp__search input::placeholder { color: var(--neox-fg-hint); }
+@keyframes sfc-lp-search { from { opacity: 0; transform: scaleX(.94); transform-origin: right; } }
+.sfc-lp__search-btn { width: 30px; height: 30px; flex: none; display: grid; place-items: center; border: 0; border-radius: 8px; background: none; color: var(--neox-fg-hint); cursor: pointer; transition: background .15s, color .15s; }
+.sfc-lp__search-btn:hover, .sfc-lp__search.is-on .sfc-lp__search-btn { color: var(--neox-fg-primary); background: color-mix(in srgb, var(--neox-fg-primary) 6%, transparent); }
+
+/* ── 分类行: 左列分类名 + 右边卡片网格 ── */
+.sfc-lp__cols { display: flex; flex-direction: column; gap: 10px; }
+.sfc-lp__group { display: grid; grid-template-columns: 52px minmax(0, 1fr); align-items: start; gap: 8px; min-width: 0; }
+.sfc-lp__cat { margin: 0; padding-top: 17px; font-size: 12px; line-height: 18px; font-weight: 500; letter-spacing: 0; color: var(--neox-fg-hint); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sfc-lp__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+@container sfc-lp (max-width: 400px) { .sfc-lp__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .sfc-lp__group { grid-template-columns: minmax(0, 1fr); gap: 4px; } .sfc-lp__cat { padding: 0 0 0 4px; } }
+@container sfc-lp (min-width: 680px) { .sfc-lp__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+/* ── 卡片: 横向, 图标 + 名字; 淡磨砂片 + 发丝边; 悬停提亮浮起 ── */
+.sfc-lp__card {
+  --lp-card: rgba(255, 255, 255, .42); --lp-card-hov: rgba(255, 255, 255, .78);
+  --lp-ring: inset 0 0 0 .5px rgba(30, 40, 60, .08), inset 0 1px 0 rgba(255, 255, 255, .7);
+  position: relative; display: flex; align-items: center; gap: 10px;
+  height: 52px; padding: 0 12px 0 9px; min-width: 0;
+  border: 0; border-radius: 13px; background: var(--lp-card); box-shadow: var(--lp-ring);
+  color: var(--neox-fg-primary); font: inherit; text-align: left; cursor: pointer;
+  transition: background-color .18s ease, box-shadow .22s ease, transform .22s cubic-bezier(.2, .9, .3, 1.2);
+  animation: sfc-lp-in .26s cubic-bezier(.2, .9, .3, 1.1) backwards;
+}
+@keyframes sfc-lp-in { from { opacity: 0; transform: translateY(3px); } }
+.sfc-lp__card:hover { background: var(--lp-card-hov); transform: translateY(-1px); box-shadow: var(--lp-ring), 0 8px 18px -12px rgba(30, 40, 60, .3); }
+.sfc-lp__card:active { transform: scale(.98); }
+.sfc-lp__card:focus-visible { outline: 2px solid var(--clay-blue, #2f6bff); outline-offset: 1px; }
+:root[data-theme='dark'] .sfc-lp__card {
+  --lp-card: rgba(255, 255, 255, .045); --lp-card-hov: rgba(255, 255, 255, .085);
+  --lp-ring: inset 0 0 0 .5px rgba(255, 255, 255, .08), inset 0 .5px 0 rgba(255, 255, 255, .06);
+}
+:root[data-theme='dark'] .sfc-lp__card:hover { box-shadow: var(--lp-ring), 0 10px 22px -12px rgba(0, 0, 0, .6); }
+
+.sfc-lp__art { width: 34px; height: 34px; flex: none; object-fit: contain; user-select: none; transition: transform .26s cubic-bezier(.2, .9, .3, 1.3); }
+.sfc-lp__card:hover .sfc-lp__art { transform: scale(1.08); }
+.sfc-lp__icon { width: 34px; height: 34px; flex: none; display: grid; place-items: center; color: var(--lp-hue); }
+.sfc-lp__icon svg { width: 20px; height: 20px; stroke-width: 1.5; }
+:root[data-theme='dark'] .sfc-lp__icon { color: color-mix(in srgb, var(--lp-hue) 60%, white); }
+/* 自绘扁平图标 (launchpadIcons.tsx, 12-04 取代玻璃插画): 平时中性, 悬停上模块色、轻微放大 */
+.sfc-lp__glyph { width: 34px; height: 34px; flex: none; display: grid; place-items: center; color: var(--neox-fg-secondary);
+  transition: color .18s ease, transform .26s cubic-bezier(.2, .9, .3, 1.3); }
+.sfc-lp__glyph svg { width: 22px; height: 22px; display: block; }
+.sfc-lp__card:hover .sfc-lp__glyph { color: var(--lp-hue); transform: scale(1.06); }
+:root[data-theme='dark'] .sfc-lp__card:hover .sfc-lp__glyph { color: color-mix(in srgb, var(--lp-hue) 55%, white); }
+/* 窄栏里两行放得下就不截 (「Agent Hub」「Image Tools」「全部插件 · 29」以前都被截成 …) */
+.sfc-lp__name { flex: 1; min-width: 0; font-size: 13px; line-height: 16px; font-weight: 500; overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow-wrap: normal; word-break: normal; }
+@container sfc-lp (max-width: 560px) { .sfc-lp__card { gap: 7px; padding: 0 8px 0 6px; } }
+/* Keep the card grid as-is. “Hub” stays only if the complete name fits the
+ * actual font/label width; a wrapped second word is outside the single line.
+ * The accessible name and tooltip still contain the full name. */
+.sfc-lp__name--hub { display: block; block-size: 1lh; -webkit-line-clamp: unset; white-space: normal; overflow-wrap: normal; word-break: normal; }
+.sfc-lp__go { display: none; }
+
+/* ── 插件卡 ── */
+.sfc-lp__plogo { width: 32px; height: 32px; flex: none; display: grid; place-items: center; border-radius: 9px; overflow: hidden; color: var(--neox-fg-secondary); background: transparent; }
+.sfc-lp__plogo.is-app { background: none; }
+.sfc-lp__plogo img { width: 100%; height: 100%; object-fit: contain; }
+.sfc-lp__plogo svg { width: 18px; height: 18px; }
+/* 「获取」平时藏着 (窄卡里会把名字挤成「a…」), 悬停才从右边浮出来，并给名字右侧渐隐避免硬切 (UI-007) */
+.sfc-lp__card.is-market:hover .sfc-lp__name {
+  mask-image: linear-gradient(to right, #000 66%, transparent 94%);
+  -webkit-mask-image: linear-gradient(to right, #000 66%, transparent 94%);
+}
+.sfc-lp__get { position: absolute; right: 9px; top: 50%; transform: translateY(-50%); opacity: 0; pointer-events: none; transition: opacity .15s ease, background-color .15s ease; }
+.sfc-lp__card:hover .sfc-lp__get { opacity: 1; }
+.sfc-lp__get { flex: none; height: 22px; padding: 0 9px; display: inline-grid; place-items: center; border-radius: 11px; font-size: 11.5px; font-weight: 600; color: var(--neox-fg-primary); background: color-mix(in srgb, var(--neox-fg-primary) 7%, transparent); transition: background-color .15s ease; }
+.sfc-lp__card:hover .sfc-lp__get { background: color-mix(in srgb, var(--neox-fg-primary) 12%, transparent); }
+.sfc-lp__card.is-more { background: transparent; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--neox-fg-primary) 9%, transparent); }
+.sfc-lp__card.is-more:hover { background: color-mix(in srgb, var(--neox-fg-primary) 4%, transparent); }
+.sfc-lp__more-ic { width: 32px; height: 32px; display: grid; place-items: center; color: var(--neox-fg-secondary); background: transparent; }
+.sfc-lp__card.is-more .sfc-lp__name { color: var(--neox-fg-secondary); font-weight: 400; }
+
+/* 插件市场开在 Surface 里 (11-29 晚): 大标题 + 统计卡在窄栏里占掉半屏, 收掉; 导入按钮挪进筛选行右侧 */
+.sfc-plugins-host { height: 100%; min-height: 0; overflow: auto; }
+.sfc-plugins-host .neox-plugins { padding: 14px 16px 24px; max-width: none; }
+.sfc-plugins-host .neox-plugins { position: relative; }
+.sfc-plugins-host .neox-plugins__top { position: absolute; z-index: 2; top: 50px; right: 16px; margin: 0; padding: 0; }
+.sfc-plugins-host .tp-head { min-height: 0; margin: 0; padding: 0; }
+.sfc-plugins-host .tp-head__actions button { height: 32px; }
+.sfc-plugins-host .neox-plugins__body, .sfc-plugins-host .neox-plugins__catalog { margin-top: 0; padding-top: 0; }
+.sfc-plugins-host .neox-plugins__catalog-bar { margin-top: 0; padding-right: 120px; }
+.sfc-plugins-host .tp-head__icon, .sfc-plugins-host .tp-head__text, .sfc-plugins-host .tp-stats { display: none; }
+.sfc-plugins-host .tp-head__actions { margin-left: auto; }
+
+.sfc-lp__none { padding: 40px 0; text-align: center; font-size: 13px; color: var(--neox-fg-hint); }
+
+/* ── 右上 ⊞ 菜单 (11-29): 两列, 一格 = 小色片图标 + 名字, 一行高 34; 分组标题横跨两列 ── */
+.sfc-chrome__switch-menu.is-grid {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px; width: 300px; min-width: 0; max-width: none; padding: 6px; border-radius: 14px; border: 0;
+  background: rgba(255, 255, 255, .78);
+  -webkit-backdrop-filter: blur(24px) saturate(150%); backdrop-filter: blur(24px) saturate(150%);
+  box-shadow: inset 0 0 0 .5px rgba(30, 40, 60, .12), inset 0 1px 0 rgba(255, 255, 255, .8), 0 16px 40px -14px rgba(20, 30, 60, .3);
+}
+:root[data-theme='dark'] .sfc-chrome__switch-menu.is-grid {
+  background: rgba(36, 37, 42, .78);
+  box-shadow: inset 0 0 0 .5px rgba(255, 255, 255, .1), inset 0 1px 0 rgba(255, 255, 255, .06), 0 16px 40px -14px rgba(0, 0, 0, .6);
+}
+:root[data-skin-glass="on"] .sfc-chrome__switch-menu.is-grid {
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+  background: #26262a;
+}
+.sfc-chrome__switch-menu.is-grid .sfc-chrome__switch-menu-section { grid-column: 1 / -1; padding: 8px 8px 2px; font-size: 11.5px; font-weight: 500; text-transform: none; letter-spacing: 0; color: var(--neox-fg-hint); }
+.sfc-chrome__switch-menu.is-grid .sfc-chrome__switch-menu-item { height: 34px; min-height: 34px; padding: 0 8px; gap: 9px; border-radius: 8px; font-size: 13px; }
+.sfc-chrome__switch-menu.is-grid .sfc-chrome__switch-menu-item:hover { background: color-mix(in srgb, var(--neox-fg-primary) 6%, transparent); }
+/* 12-04: 去掉彩色方片底, 跟主页同一套自绘扁平图标; 平时中性, 悬停上模块色 */
+.sfc-swm__icon {
+  position: relative; width: 22px; height: 22px; flex: none; display: grid; place-items: center;
+  color: var(--neox-fg-secondary); transition: color .15s ease;
+}
+.sfc-swm__icon svg { width: 18px; height: 18px; }
+.sfc-chrome__switch-menu-item:hover .sfc-swm__icon:not(.is-plugin) { color: var(--lp-hue, #64748b); }
+:root[data-theme='dark'] .sfc-chrome__switch-menu-item:hover .sfc-swm__icon:not(.is-plugin) { color: color-mix(in srgb, var(--lp-hue, #94a3b8) 55%, white); }
+.sfc-swm__icon .sfc-chrome__switch-menu-dot { position: absolute; top: -2px; right: -2px; }
+.sfc-swm__label { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+@media (prefers-reduced-motion: reduce) { .sfc-lp__card, .sfc-lp__search input { animation: none; } .sfc-lp__icon, .sfc-lp__glyph, .sfc-lp__art, .sfc-lp__card { transition: none; } }
+:root[data-motion='off'] :is(.sfc-lp__card, .sfc-lp__search input) { animation: none; }

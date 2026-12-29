@@ -1,0 +1,44 @@
+# Gemini 4 Helium (gemini-helium)
+#
+# 官方规格 (2026-12-18 GA, 2026-12-28 核对):
+#   · 接替 Gemini 4 Hydrogen 的高速主力档，新增 minimal 极轻思考档。
+#   · 统一上下文 1,048,576 token (1M); 单次同步输出默认 65,536 (后台长解码最高共享 1M)。
+#   · thinking_level 五档: minimal / low / medium / high (默认) / xhigh。
+#   · 定价: 输入 $1.50 / 缓存读 $0.075 / 输出 $7.50 每百万 token。
+id: gemini-helium
+display_name: Gemini 4 Helium
+family: gemini
+released: 2026-12-18
+availability: ga
+
+context_window: 1048576
+max_output_tokens: 1048576
+
+upstream_slugs:
+  prov_openrouter: google/gemini-helium
+
+capabilities:
+  vision: true
+  tool_use: true
+  reasoning_blocks: true
+  thinking:
+    supported: true
+    field: thinking_config
+    default_level: high
+  prompt_cache:
+    supported: true
+    type: gemini-context-cache
+  search_grounding_supported: true
+
+effort_map:
+  minimal: { thinking_config: { thinking_level: minimal } }
+  low:     { thinking_config: { thinking_level: low } }
+  medium:  { thinking_config: { thinking_level: medium } }
+  high:    { thinking_config: { thinking_level: high } }
+  xhigh:   { thinking_config: { thinking_level: xhigh } }
+
+pricing:
+  input_per_mtok: 1.50
+  cached_input_per_mtok: 0.075
+  output_per_mtok: 7.50
+  currency: USD

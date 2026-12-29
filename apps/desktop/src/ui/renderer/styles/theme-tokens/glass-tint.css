@@ -1,0 +1,167 @@
+
+/* ── 黑玻璃 ── */
+/* 12-01 跟白玻璃同一套做法: 整窗一条有颜色的竖向渐变 (上冷下暖), 板子薄、透得出来 */
+/* 12-06: 每个色标按 --nx-wash-a 混透明 —— 「卡片透明」磨砂 / 通透时把整窗渐变压淡, 让系统模糊透出来 (实色档 100% 不变) */
+html:root[data-theme-skin="obsidian"] { --nx-wash-a: 100%; }
+html:root[data-theme-skin="obsidian"][data-glass-tint="gold"] {
+  --nx-glass-wash: linear-gradient(180deg, color-mix(in srgb, #262a36 var(--nx-wash-a), transparent) 0%, color-mix(in srgb, #211f20 var(--nx-wash-a), transparent) 40%, color-mix(in srgb, #2a2219 var(--nx-wash-a), transparent) 75%, color-mix(in srgb, #3d2a18 var(--nx-wash-a), transparent) 100%);
+}
+html:root[data-theme-skin="obsidian"][data-glass-tint="ocean"] {
+  --nx-glass-wash: linear-gradient(180deg, color-mix(in srgb, #1e3150 var(--nx-wash-a), transparent) 0%, color-mix(in srgb, #1b2534 var(--nx-wash-a), transparent) 32%, color-mix(in srgb, #1a1d22 var(--nx-wash-a), transparent) 58%, color-mix(in srgb, #2a2420 var(--nx-wash-a), transparent) 84%, color-mix(in srgb, #3b2b1f var(--nx-wash-a), transparent) 100%);
+}
+html:root[data-theme-skin="obsidian"][data-glass-tint="violet"] {
+  --nx-glass-wash: linear-gradient(180deg, color-mix(in srgb, #2d2754 var(--nx-wash-a), transparent) 0%, color-mix(in srgb, #241f34 var(--nx-wash-a), transparent) 38%, color-mix(in srgb, #221c26 var(--nx-wash-a), transparent) 70%, color-mix(in srgb, #3a2132 var(--nx-wash-a), transparent) 100%);
+}
+html:root[data-theme-skin="obsidian"][data-glass-tint="aurora"] {
+  --nx-glass-wash: linear-gradient(180deg, color-mix(in srgb, #173a31 var(--nx-wash-a), transparent) 0%, color-mix(in srgb, #1a2927 var(--nx-wash-a), transparent) 38%, color-mix(in srgb, #1b2027 var(--nx-wash-a), transparent) 70%, color-mix(in srgb, #1d2d45 var(--nx-wash-a), transparent) 100%);
+}
+html:root[data-theme-skin="obsidian"]:not([data-glass-tint="none"])[data-card-glass="frost"] { --nx-card-board: rgba(14, 14, 16, .42); }
+html:root[data-theme-skin="obsidian"]:not([data-glass-tint="none"])[data-card-glass="clear"] { --nx-card-board: rgba(14, 14, 16, .26); }
+html:root[data-theme-skin="obsidian"][data-skin-glass="on"]:not([data-glass-tint="none"])[data-card-glass="clear"] { --nx-wash-a: 70%; }
+html:root[data-theme-skin="obsidian"]:not([data-glass-tint="none"]) {
+  /* 暗底上压黑看着像实心板 —— 玻璃在暗处是微微提亮一层, 底色原样透出来 */
+  --nx-glass-board: rgba(255, 255, 255, .035);
+}
+html:root[data-theme-skin="obsidian"]:not([data-glass-tint="none"]) :is(.neox-shell__tab-stack, .neox-shell__right-stack) {
+  background-color: var(--nx-glass-board);
+  background-image: none;
+  box-shadow: inset 0 0 0 .5px rgba(255, 255, 255, .10), inset 0 1px 0 rgba(255, 255, 255, .06), 0 1px 2px rgba(0, 0, 0, .20), 0 16px 40px -16px rgba(0, 0, 0, .40);
+}
+
+/* Full-page Settings uses the same tint without a second frame or a shadow around the page. */
+html:root[data-theme-skin="obsidian"]:not([data-glass-tint="none"]) .neox-shell .settings-page.is-embedded.has-nav .settings-main.settings-main {
+  --nx-settings-pane-surface: var(--nx-glass-board);
+}
+/* 设置里的分组卡也是实心灰 (#242424) —— 黑玻璃下换成提亮一档的半透明, 跟板子同一种玻璃 */
+html:root[data-theme-skin="obsidian"]:not([data-glass-tint="none"]) .neox-shell .settings-page {
+  --neox-bg-card: rgba(255, 255, 255, .04);
+}
+/* 分组卡的实底 #242424 是 obsidian.css 按一长串类钉在卡片自己身上的, 这里同一串类再盖一次 */
+html:root[data-theme-skin="obsidian"][data-theme]:not([data-glass-tint="none"]) .neox-shell .settings-page :is(
+  .nx-card.neox-material--regular, .nx-card.neox-material--thin, .settings-section, .mp-pane, .mp-section,
+  .memory-browser-compact, .keymap-group, .keymap-footer-hint, .cloud-agent-tab__stat, .cloud-agent-tab__empty,
+  .cloud-agent-tab__item, .theme-surface-group, .account-overview__hero, .account-overview__stat,
+  .account-overview__panel, .apiv2__card, .ppg-card, .ppg-hero, .apf-picked, .apf-card, .sub-soft,
+  .sub-duo__card, .subv2__compare-col, .usg-soft
+) {
+  --nx-card-border: rgba(255, 255, 255, .07);
+  --nx-soft-card-bg: rgba(255, 255, 255, .05);
+}
+/* Preserve the white glass material on the flat Settings content pane. */
+html:root[data-theme-skin="frost"] .neox-shell .settings-page.is-embedded.has-nav .settings-main.settings-main {
+  --nx-settings-pane-surface: var(--nx-glass-board);
+}
+
+/* ── 白玻璃 ── */
+html:root[data-theme-skin="frost"] {
+  --nx-glass-wash: linear-gradient(180deg, #eef0f4 0%, #e9ecf1 100%);
+  --nx-glass-board: rgba(255, 255, 255, .42);
+}
+html:root[data-theme-skin="frost"][data-glass-tint="gold"] {
+  --nx-glass-wash:
+    radial-gradient(110% 60% at 20% 100%, rgba(240, 196, 150, .55), transparent 65%),
+    linear-gradient(180deg, #efe9df 0%, #f4efe8 45%, #f3e3d0 100%);
+}
+html:root[data-theme-skin="frost"][data-glass-tint="ocean"] {
+  --nx-glass-wash: linear-gradient(180deg, #bcd4ee 0%, #d9e4f1 32%, #eceef0 58%, #f5e4d4 84%, #f8d9bf 100%);
+}
+html:root[data-theme-skin="frost"][data-glass-tint="violet"] {
+  --nx-glass-wash: linear-gradient(180deg, #d6d1f0 0%, #e7e4f4 38%, #f1eaf1 70%, #f4dfe8 100%);
+}
+html:root[data-theme-skin="frost"][data-glass-tint="aurora"] {
+  --nx-glass-wash: linear-gradient(180deg, #cde9e1 0%, #e2efec 38%, #eaeff4 70%, #d9e5f4 100%);
+}
+/* 窗口底 = 外壳那一层 (外壳 / 它的 ::before / 中间和右边两栏原来都各自涂了画布色, 一起清掉才透得出来)。
+ * 这里只能用 !important: 老的 data-glass-off 规则 (窗口毛玻璃下线时留的) 用 !important 把外壳钉成画布色 / none */
+html:root[data-theme-pack]:is([data-theme-skin="frost"], [data-theme-skin="obsidian"]:not([data-glass-tint="none"])) .neox-shell.neox-shell { background: var(--nx-glass-wash) !important; }
+html:root:root:root[data-theme-pack]:is([data-theme-skin="frost"], [data-theme-skin="obsidian"]:not([data-glass-tint="none"])) .neox-shell.neox-shell::before,
+html:root:root:root[data-theme-pack]:is([data-theme-skin="frost"], [data-theme-skin="obsidian"]:not([data-glass-tint="none"])) .neox-shell .neox-shell__main.neox-shell__main,
+html:root:root:root[data-theme-pack]:is([data-theme-skin="frost"], [data-theme-skin="obsidian"]:not([data-glass-tint="none"])) .neox-shell .neox-shell__right.neox-shell__right,
+html:root:root:root[data-theme-pack]:is([data-theme-skin="frost"], [data-theme-skin="obsidian"]:not([data-glass-tint="none"])) .neox-shell .neox-sidebar.neox-shell__sidebar,
+html:root:root:root[data-theme-pack]:is([data-theme-skin="frost"], [data-theme-skin="obsidian"]:not([data-glass-tint="none"])) .neox-shell .neox-topbar.neox-shell__topbar,
+/* 设置这类整页 (is-fullpage) 底下还垫着外壳的玻璃卡片, 夜陶底子刷成实心 #151515 —— 也清掉, 只留上面那层板 */
+html:root:root:root[data-theme-pack]:is([data-theme-skin="frost"], [data-theme-skin="obsidian"]:not([data-glass-tint="none"])) .neox-shell .neox-shell__glass-card.neox-shell__glass-card,
+html:root:root:root[data-theme-pack]:is([data-theme-skin="frost"], [data-theme-skin="obsidian"]:not([data-glass-tint="none"]))[data-theme] .neox-shell.neox-shell .neox-shell__right.neox-shell__right--surface-slot { background: transparent !important; }
+/* 12-01 设置这类整页下板子被别的规则刷成实心 #e9ecf1 (权重比这里高), 窗口底的颜色透不出来 —— 加 .neox-shell 一级抬权重 */
+html:root[data-theme-skin="frost"] .neox-shell :is(.neox-shell__tab-stack, .neox-shell__right-stack) {
+  background-color: var(--nx-glass-board);
+  box-shadow: inset 0 0 0 .5px rgba(255, 255, 255, .9), 0 1px 2px rgba(30, 45, 70, .05), 0 12px 32px -12px rgba(30, 45, 70, .14);
+}
+/* 浅陶的泥片 / 终端底是暖色: 白玻璃换成半透明白 + 冷灰描边 (侧栏卡片透出底下的渐变) */
+html:root:root[data-theme-skin="frost"] .neox-shell {
+  --clay-face: rgba(255, 255, 255, .62);
+  --clay-face-hover: rgba(255, 255, 255, .86);
+  --clay-edge: rgba(30, 45, 70, .10);
+  --clay-shadow: 0 1px 1px rgba(30, 45, 70, .04), 0 3px 8px rgba(30, 45, 70, .06);
+  --clay-shadow-hover: 0 1px 1px rgba(30, 45, 70, .05), 0 6px 14px rgba(30, 45, 70, .09);
+  --clay-term-bg: #f3f5f8;
+}
+/* 浅陶写死的暖色 (用户气泡 #EEE8DF) 换成冷灰 */
+html:root[data-theme-skin="frost"] .neox-shell .atl-msg__text.atl-msg__text--user { background: rgba(30, 45, 70, .06); }
+html:root[data-theme-skin="frost"][data-glass-tint="none"] :is(.neox-shell__tab-stack, .neox-shell__right-stack) { background-color: #fbfcfd; }
+
+html:root[data-theme-skin="obsidian"]:not([data-glass-tint="none"]) .neox-shell .agent-timeline .atl-composer .atl-composer__box.atl-composer__box {
+  --neox-bg-card: rgba(255, 255, 255, .06);
+  --neox-shell-flat-composer-box-bg: rgba(255, 255, 255, .06);
+  /* PERF P0-7: 10px 模糊在 2x Retina 上把 GPU 高斯核采样量压低 ~4.8 倍，渐变底上视觉一致且滚动满帧 */
+  --nx-composer-blur: blur(10px) saturate(145%);
+}
+html:root[data-theme-skin="obsidian"][data-theme]:not([data-glass-tint="none"]) .neox-shell .atl-composer.atl-composer--minimal {
+  --nx-composer-border: .5px solid rgba(255, 255, 255, .09);
+  --nx-composer-shadow: inset 0 .5px 0 rgba(255, 255, 255, .10), 0 1px 2px rgba(0, 0, 0, .25), 0 16px 36px -16px rgba(0, 0, 0, .6);
+}
+/* 白玻璃: 浅色输入框的底 / 边 / 影 / 模糊在 type-system.css 里读这几个变量 */
+html:root[data-theme-skin="frost"] .neox-shell .agent-timeline .atl-composer.atl-composer--minimal {
+  --nx-composer-light-bg: rgba(255, 255, 255, .55);
+  --nx-composer-light-border: .5px solid rgba(255, 255, 255, .95);
+  --nx-composer-light-border-focus: #fff;
+  --nx-composer-light-shadow: 0 0 0 .5px rgba(30, 45, 70, .08), 0 1px 2px rgba(30, 45, 70, .05), 0 14px 32px -14px rgba(30, 45, 70, .18);
+  --nx-composer-light-shadow-focus: 0 0 0 .5px rgba(30, 45, 70, .12), 0 2px 6px rgba(30, 45, 70, .06), 0 16px 36px -14px rgba(30, 45, 70, .22);
+  /* PERF P0-7: 10px 模糊在 2x Retina 上流畅满帧 */
+  --nx-composer-blur: blur(10px) saturate(150%);
+}
+html:root[data-theme-skin="frost"] .neox-shell .atl-composer:not(.atl-composer--minimal):not(.atl-composer--flat) {
+  --nx-composer-std-bg: rgba(255, 255, 255, .58);
+  --nx-composer-std-bg-focus: rgba(255, 255, 255, .74);
+  --nx-composer-std-edge: rgba(255, 255, 255, .95);
+  --nx-composer-std-edge-focus: #fff;
+  --nx-composer-std-shadow: 0 0 0 .5px rgba(30, 45, 70, .08), 0 1px 2px rgba(30, 45, 70, .05), 0 14px 32px -14px rgba(30, 45, 70, .18);
+  --nx-composer-std-shadow-focus: 0 0 0 .5px rgba(30, 45, 70, .12), 0 2px 6px rgba(30, 45, 70, .06), 0 16px 36px -14px rgba(30, 45, 70, .22);
+  --nx-composer-std-blur: blur(10px) saturate(150%);
+}
+html:root:root[data-theme-skin="obsidian"][data-theme="dark"][data-glass-tint="gold"] { --nx-menu-bg: #2c2723; }
+html:root:root[data-theme-skin="obsidian"][data-theme="dark"][data-glass-tint="ocean"] { --nx-menu-bg: #222833; }
+html:root:root[data-theme-skin="obsidian"][data-theme="dark"][data-glass-tint="violet"] { --nx-menu-bg: #29253a; }
+html:root:root[data-theme-skin="obsidian"][data-theme="dark"][data-glass-tint="aurora"] { --nx-menu-bg: #1f2a29; }
+html:root[data-theme-skin="obsidian"][data-glass-tint="gold"] .atl-composer .atl-composer__boxwrap { --obs-ring-1: #f3c98b; --obs-ring-2: #ffe7c2; --obs-ring-3: #d9925a; }
+html:root[data-theme-skin="obsidian"][data-glass-tint="ocean"] .atl-composer .atl-composer__boxwrap { --obs-ring-1: #6fb6ff; --obs-ring-2: #b9e3ff; --obs-ring-3: #4fd1c5; }
+html:root[data-theme-skin="obsidian"][data-glass-tint="violet"] .atl-composer .atl-composer__boxwrap { --obs-ring-1: #a98bff; --obs-ring-2: #e2d4ff; --obs-ring-3: #ff8fb1; }
+html:root[data-theme-skin="obsidian"][data-glass-tint="aurora"] .atl-composer .atl-composer__boxwrap { --obs-ring-1: #3fd0b0; --obs-ring-2: #c6f5e8; --obs-ring-3: #6fa8ff; }
+/* 首页示例卡: 白玻璃下原来实心 #fbfcfd, 换成跟输入框同一种半透明白 (黑玻璃下本来就是半透明) */
+html:root[data-theme-skin="frost"] .neox-shell .work-starters__card.work-starters__card {
+  background: rgba(255, 255, 255, .5);
+  box-shadow: inset 0 0 0 .5px rgba(255, 255, 255, .9), 0 0 0 .5px rgba(30, 45, 70, .08), 0 1px 2px rgba(30, 45, 70, .04);
+}
+html:root[data-theme-skin="frost"] .neox-shell .work-starters__card.work-starters__card:hover {
+  background: rgba(255, 255, 255, .78);
+}
+html:root[data-theme-skin="frost"] .neox-shell .atl-shelf-btn.atl-shelf-btn {
+  background: rgba(255, 255, 255, .64);
+  -webkit-backdrop-filter: blur(10px) saturate(150%);
+  backdrop-filter: blur(10px) saturate(150%);
+  box-shadow: inset 0 0 0 .5px rgba(255, 255, 255, .95), 0 0 0 .5px rgba(30, 45, 70, .08), 0 1px 2px rgba(30, 45, 70, .04), 0 10px 24px -12px rgba(30, 45, 70, .18);
+}
+html:root[data-theme-skin="frost"] .neox-shell .atl-shelf-btn.atl-shelf-btn:hover {
+  background: rgba(255, 255, 255, .74);
+  box-shadow: inset 0 0 0 .5px #fff, 0 0 0 .5px rgba(30, 45, 70, .12), 0 2px 6px rgba(30, 45, 70, .06), 0 12px 28px -12px rgba(30, 45, 70, .22);
+}
+html:root[data-theme-skin="frost"] .neox-shell .neox-rail__avatar.neox-rail__avatar {
+  background: rgba(255, 255, 255, .55);
+  box-shadow: inset 0 0 0 .5px rgba(255, 255, 255, .95), 0 0 0 .5px rgba(30, 45, 70, .1), 0 1px 2px rgba(30, 45, 70, .06);
+}
+html:root[data-theme-skin="frost"] .neox-shell .neox-rail__avatar.neox-rail__avatar:hover {
+  background: rgba(255, 255, 255, .8);
+  box-shadow: inset 0 0 0 .5px #fff, 0 0 0 .5px rgba(30, 45, 70, .16), 0 1px 3px rgba(30, 45, 70, .1);
+}
+html:root[data-theme-skin="frost"] .neox-shell .neox-rail__avatar .neox-rail__avatar-fallback { background: transparent; color: var(--neox-fg-secondary); }
+html:root[data-theme-skin="frost"] .neox-shell .neox-rail__avatar .neox-rail__avatar-dot { box-shadow: 0 0 0 1.5px rgba(255, 255, 255, .95); }

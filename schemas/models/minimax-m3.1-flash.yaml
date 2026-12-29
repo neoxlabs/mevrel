@@ -1,0 +1,47 @@
+# MiniMax-M3.1-Flash (2026-12-11 补)
+#
+# 官方 OpenAI SDK 文档 platform.minimax.io/docs/api-reference/text-openai-api:
+#   · 1M 上下文, 「可调思考深度」: reasoning_effort = low / medium / high / xhigh / max (缺省 max)。
+#   · 思考关不掉: thinking:{type:disabled} 或 reasoning_effort:none → HTTP 400 (code 2013), 所以没有 off 档;
+#     side-agent 的「关思考」由 resolveEffortPayload 就近落到 low。
+#   · reasoning_split 必须 true (false → 400), 思考走 reasoning_content, 多轮工具调用要原样回传。
+#   · temperature 恒 1 / top_p 恒 0.95。
+# 价格 (官方标准档): $0.15 入 / $0.60 出 / $0.015 缓存 每百万。
+# 默认档取 high 不取官方 max —— 同 GLM-5.4 的取舍, max 太费。
+id: minimax-m3.1-flash
+display_name: MiniMax M3.1 Flash
+family: minimax
+released: 2026-11
+availability: ga
+
+context_window: 1000000
+max_output_tokens: 131072
+
+upstream_slugs:
+  prov_openrouter: minimax/minimax-m3.1-flash
+
+capabilities:
+  vision: true
+  tool_use: true
+  reasoning_blocks: true
+  thinking:
+    supported: true
+    default_level: high
+  reasoning_effort:
+    supported: true
+    default: high
+  prompt_cache:
+    supported: false
+
+effort_map:
+  low:    { reasoning_effort: low,    reasoning_split: true }
+  medium: { reasoning_effort: medium, reasoning_split: true }
+  high:   { reasoning_effort: high,   reasoning_split: true }
+  xhigh:  { reasoning_effort: xhigh,  reasoning_split: true }
+  max:    { reasoning_effort: max,    reasoning_split: true }
+
+pricing:
+  input_per_mtok: 0.15
+  cached_input_per_mtok: 0.015
+  output_per_mtok: 0.60
+  currency: USD

@@ -1,0 +1,49 @@
+# Kimi K3.1 Pro
+#
+# 官方规格 (2026-10-24 发布 / 11-05 开源权重, 2026-11-18 核对):
+#   · 上下文 1,048,576 token; max_completion_tokens 默认 131072。
+#   · 原生多模态: 文本 + 图片 (MoonViT-V2 视觉编码器)。
+#   · **思考永远开启, 关不掉** (官方 FAQ: "You can't — K3.1 Pro always thinks")。
+#     reasoning_effort 三档 low / high / max, 默认 max; 想快就把档位调低, 没有"零思考"。
+#     从 K2.x 迁过来的 thinking 开关配置必须删掉。
+#   · 定价 输入 $2 / 输出 $10 每百万 token (比 K3 降三分之一)。
+id: kimi-k3.1-pro
+display_name: Kimi K3.1 Pro
+family: kimi
+released: 2026-10-24
+availability: ga
+
+context_window: 1048576
+max_output_tokens: 131072
+
+upstream_slugs:
+  prov_openrouter: moonshotai/kimi-k3.1-pro
+
+capabilities:
+  vision: true
+  tool_use: true
+  reasoning_blocks: true
+  thinking:
+    supported: true
+    field: reasoning_effort
+    default_level: max
+  reasoning_effort:
+    supported: true
+    field: reasoning_effort
+    values: [low, high, max]
+    default: max
+  prompt_cache:
+    supported: true
+    type: openai-prompt-cache
+
+# 关不掉思考, 所以没有 off 档 —— 三档只改思考深度。
+effort_map:
+  low:  { reasoning_effort: low }
+  high: { reasoning_effort: high }
+  max:  { reasoning_effort: max }
+
+pricing:
+  input_per_mtok: 2.00
+  cached_input_per_mtok: 0.20
+  output_per_mtok: 10.00
+  currency: USD

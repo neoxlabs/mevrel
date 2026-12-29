@@ -1,0 +1,39 @@
+# 豆包 Doubao-Seed-2.1-Pro
+#
+# 官方规格 (2026-06-28 首发 / 2026-09-15 升级版, 2026-12-28 核对):
+#   · 思考开关: thinking:{type:'enabled'|'disabled'|'auto'}。
+#   · 定价 (火山方舟 ¥6 入 / ¥1.2 缓存 / ¥30 出 ≈ $0.86 / $0.17 / $4.29 每百万 token)。
+id: doubao-seed-2-1-pro
+display_name: Doubao Seed 2.1 Pro
+family: doubao
+released: 2026-09-15
+availability: ga
+
+context_window: 1000000
+max_output_tokens: 256000
+
+upstream_slugs:
+  prov_openrouter: bytedance-seed/seed-2.1-pro
+
+capabilities:
+  vision: true
+  tool_use: true
+  reasoning_blocks: true
+  thinking:
+    supported: true
+    field: thinking
+    default_level: auto
+  prompt_cache:
+    supported: true
+    type: openai-prompt-cache
+
+effort_map:
+  off:  { thinking: { type: disabled } }
+  auto: { thinking: { type: auto } }
+  on:   { thinking: { type: enabled } }
+
+pricing:
+  input_per_mtok: 0.86
+  cached_input_per_mtok: 0.17
+  output_per_mtok: 4.29
+  currency: USD

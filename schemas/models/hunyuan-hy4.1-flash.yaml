@@ -1,0 +1,39 @@
+# 腾讯混元 Hy4.1 Flash
+#
+# 官方规格 (2026-12-24 发布, 2026-12-28 核对):
+#   · 多模态 MoE (220B 总参 / 12B 激活, 含 Engram n-gram 记忆模块)，原生 1M 上下文 / 64K 输出。
+#   · 针对长周期工具调用、前缀缓存与截图理解优化。
+#   · 官方定价: ¥0.5 入 / ¥2.0 出 每百万 token (折 $0.07 / $0.28, 缓存读 $0.003)。
+id: hunyuan-hy4.1-flash
+display_name: 混元 Hy4.1 Flash
+family: hunyuan
+released: 2026-12-24
+availability: ga
+
+context_window: 1048576
+max_output_tokens: 65536
+
+upstream_slugs:
+  prov_openrouter: tencent/hy4.1-flash
+
+capabilities:
+  vision: true
+  tool_use: true
+  reasoning_blocks: true
+  thinking:
+    supported: true
+    field: enable_thinking
+    default_level: on
+  prompt_cache:
+    supported: true
+    type: openai-prompt-cache
+
+effort_map:
+  off: { enable_thinking: false }
+  on:  { enable_thinking: true }
+
+pricing:
+  input_per_mtok: 0.07
+  cached_input_per_mtok: 0.003
+  output_per_mtok: 0.28
+  currency: USD

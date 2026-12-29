@@ -1,0 +1,47 @@
+# GPT-6.2 Astra
+#
+# 官方规格 (2026-11-17 发布, 2026-11-18 核对):
+#   · 定价: 输入 $8 / 缓存输入 $0.40 / 输出 $40 每百万 token
+#     (比 GPT-6 Astra 降 20%, 缓存降 60%)。
+#   · 上下文 / 输出上限官方未单独公布; 沿用 GPT-6.x 系列实测值 1.05M / 128K。
+#   · reasoning_effort 五档 low/medium/high/xhigh/max, 默认 high (沿用 6.x 行为)。
+id: gpt-6.2-astra
+display_name: GPT-6.2 Astra
+family: openai
+released: 2026-11-17
+availability: ga
+
+context_window: 1050000
+max_output_tokens: 128000
+
+upstream_slugs:
+  prov_openrouter: openai/gpt-6.2-astra
+  prov_openai_direct: gpt-6.2-astra
+
+capabilities:
+  vision: true
+  tool_use: true
+  reasoning_blocks: true
+  reasoning_effort:
+    supported: true
+    field: reasoning_effort
+    values: [low, medium, high, xhigh, max]
+    default: high
+  prompt_cache:
+    supported: true
+    type: openai-prompt-cache
+    key_field: prompt_cache_key
+  uses_max_completion_tokens: true
+
+effort_map:
+  low:    { reasoning_effort: low }
+  medium: { reasoning_effort: medium }
+  high:   { reasoning_effort: high }
+  xhigh:  { reasoning_effort: xhigh }
+  max:    { reasoning_effort: max }
+
+pricing:
+  input_per_mtok: 8.00
+  cached_input_per_mtok: 0.40
+  output_per_mtok: 40.00
+  currency: USD

@@ -1,0 +1,34 @@
+{
+  "name": "@mevrel/cli",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Mevrel CLI — AI agent in your terminal",
+  "license": "AGPL-3.0-only",
+  "bin": {
+    "mevrel": "bin/neox.js",
+    "neox": "bin/neox.js"
+  },
+  "files": [
+    "bin/",
+    "lib/",
+    "postinstall.js",
+    "README.md"
+  ],
+  "scripts": {
+    "postinstall": "node postinstall.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "author": "Mevrel",
+  "homepage": "https://mevrel.com",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/neoxlabs/mevrel"
+  },
+  "keywords": [
+    "cli",
+    "ai",
+    "agent"
+  ]
+}

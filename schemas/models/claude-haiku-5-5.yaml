@@ -1,0 +1,53 @@
+# Claude Haiku 5.5
+#
+# 官方规格 (2026-10-07 发布, 2026-11-18 核对):
+#   · 上下文 1M token, 最大输出 128000 token (上一代 Haiku 4.5 是 200K / 64K)。
+#   · Haiku 产品线首次支持 Adaptive Thinking, effort 五档 low/medium/high/xhigh/max, 默认 medium。
+#     思考默认开启; 不写 thinking 参数时响应也可能带 thinking block (官方设计如此)。
+#   · 定价 (短上下文 ≤100K): 输入 $0.10 / 输出 $0.50 每百万 token, 缓存命中 $0.01;
+#     超过 100K 后按长上下文档涨价。
+id: claude-haiku-5-5
+display_name: Claude Haiku 5.5
+family: claude
+released: 2026-10-07
+availability: ga
+
+context_window: 1000000
+max_output_tokens: 128000
+
+upstream_slugs:
+  prov_openrouter: anthropic/claude-haiku-5.5
+  prov_anthropic_direct: claude-haiku-5-5
+
+capabilities:
+  vision: true
+  tool_use: true
+  reasoning_blocks: true
+  thinking:
+    supported: true
+    field: thinking
+    default_level: medium
+  reasoning_effort:
+    supported: false
+  prompt_cache:
+    supported: true
+    type: ephemeral
+    max_breakpoints: 4
+    breakpoint_targets:
+      - tools_last
+      - system_first
+      - last_user_or_tool
+
+# 自适应思考, 五档改深浅; 官方未提供关闭开关, 不给 off 档。
+effort_map:
+  low:    { thinking: { type: adaptive }, output_config: { effort: low },    reasoning_effort: low }
+  medium: { thinking: { type: adaptive }, output_config: { effort: medium }, reasoning_effort: medium }
+  high:   { thinking: { type: adaptive }, output_config: { effort: high },   reasoning_effort: high }
+  xhigh:  { thinking: { type: adaptive }, output_config: { effort: xhigh },  reasoning_effort: xhigh }
+  max:    { thinking: { type: adaptive }, output_config: { effort: max },    reasoning_effort: max }
+
+pricing:
+  input_per_mtok: 0.10
+  cached_input_per_mtok: 0.01
+  output_per_mtok: 0.50
+  currency: USD

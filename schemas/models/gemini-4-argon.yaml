@@ -1,0 +1,46 @@
+# Gemini 4 Argon
+#
+# 官方规格 (2026-10-01 首发 / 10-13 开放付费 API, 2026-11-18 核对):
+#   · 上下文 1M token (输入 / 思考 / 输出共用这一个窗口), 单次输出上限 1048576。
+#   · 原生多模态输入: 文本 / 图像 / 视频 / 音频; 输出只有文本。知识截止 2026-03。
+#   · **破坏性改动**: 旧的 thinking_budget 被 thinking_level 取代 —— 传 thinking_budget 会报参数错误。
+#     thinking_level 四档 minimal / low / medium / high, 默认 medium。
+#   · 定价 (引入期至 2026-11-30): 输入 $2 / 输出 $10 / 缓存 $0.10 每百万 token;
+#     2026-12-01 起翻倍为 $4 / $20 / $0.20。这里登记引入期价, 到期后需同步改。
+id: gemini-4-argon
+display_name: Gemini 4 Argon
+family: gemini
+released: 2026-10-01
+availability: ga
+
+context_window: 1000000
+max_output_tokens: 1048576
+
+upstream_slugs:
+  prov_openrouter: google/gemini-4-argon
+
+capabilities:
+  vision: true
+  tool_use: true
+  reasoning_blocks: true
+  # Gemini 4 起思考深度用 thinking_level (枚举), 不再是 thinking_budget (token 数)。
+  thinking:
+    supported: true
+    field: thinking_config
+    default_level: medium
+  prompt_cache:
+    supported: true
+    type: gemini-context-cache
+  search_grounding_supported: true
+
+effort_map:
+  minimal: { thinking_config: { thinking_level: minimal } }
+  low:     { thinking_config: { thinking_level: low } }
+  medium:  { thinking_config: { thinking_level: medium } }
+  high:    { thinking_config: { thinking_level: high } }
+
+pricing:
+  input_per_mtok: 2.00
+  cached_input_per_mtok: 0.10
+  output_per_mtok: 10.00
+  currency: USD

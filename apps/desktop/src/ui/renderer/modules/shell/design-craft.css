@@ -1,0 +1,1308 @@
+
+/* ── 1. White Glass Tinted (白玻璃 · 晴空 / 香槟 / 丁香 / 薄荷) Liquid Glass Cohesion ──
+ * When frost has an atmospheric wash (ocean/gold/violet/aurora), elevate the
+ * reading board slightly so the sky-to-apricot atmosphere glows softly around
+ * and through the sheet while keeping dense text, cards, and inputs crisp. */
+html:root:root[data-theme-skin='frost']:not([data-glass-tint='none']) {
+  --nx-glass-board: rgba(255, 255, 255, 0.64);
+}
+html:root:root[data-theme-skin='frost']:not([data-glass-tint='none']) .neox-shell :is(.neox-shell__tab-stack, .neox-shell__right-stack) {
+  background-color: var(--nx-glass-board);
+  box-shadow:
+    inset 0 0 0 0.5px rgba(255, 255, 255, 0.94),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    0 1px 2px rgba(30, 45, 70, 0.05),
+    0 14px 36px -14px rgba(30, 45, 70, 0.14);
+}
+/* Float (悬浮) Surface panel MUST carry real backdrop-filter + higher frosted opacity
+ * so underlying timeline text and browser cards never bleed through unblurred. */
+html:root:root .neox-shell[data-panel-layout='float'] .neox-shell__right > .neox-shell__right-stack {
+  background-color: rgba(252, 253, 255, 0.90);
+  backdrop-filter: blur(28px) saturate(165%);
+  -webkit-backdrop-filter: blur(28px) saturate(165%);
+  border-radius: 16px;
+  padding-bottom: 10px;
+  overflow: hidden;
+  box-shadow:
+    inset 0 0 0 0.5px rgba(255, 255, 255, 0.96),
+    0 0 0 0.5px rgba(30, 45, 70, 0.10),
+    0 24px 64px -16px rgba(30, 45, 70, 0.24),
+    0 4px 14px rgba(30, 45, 70, 0.08);
+}
+html:root:root[data-theme='dark'] .neox-shell[data-panel-layout='float'] .neox-shell__right > .neox-shell__right-stack {
+  background-color: rgba(26, 26, 30, 0.90);
+  box-shadow:
+    inset 0 0 0 0.5px rgba(255, 255, 255, 0.12),
+    0 24px 64px -12px rgba(0, 0, 0, 0.62),
+    0 4px 16px rgba(0, 0, 0, 0.36);
+}
+/* Luminous frosted active row in tinted frost sidebar */
+html:root:root[data-theme-skin='frost']:not([data-glass-tint='none']) .neox-shell .neox-sidebar .neox-wb-row.is-active {
+  background: rgba(255, 255, 255, 0.78);
+  box-shadow:
+    inset 0 0 0 0.5px rgba(255, 255, 255, 0.96),
+    0 1px 3px rgba(30, 45, 70, 0.06);
+}
+/* Luminous frosted user bubble on tinted frost (replaces muddy dark-alpha gray over sky blue) */
+html:root:root[data-theme-skin='frost']:not([data-glass-tint='none']) .neox-shell .agent-timeline .atl-msg.is-user .atl-msg__text.atl-msg__text--user {
+  background: rgba(255, 255, 255, 0.72);
+  border: 0.5px solid rgba(255, 255, 255, 0.96);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 1px 3px rgba(30, 45, 70, 0.06),
+    0 8px 20px -14px rgba(30, 45, 70, 0.14);
+}
+/* Luminous frosted BrowserVisualCard on all White Glass skins (no blue-bleed header, no warm-clay brown edge) */
+html:root:root[data-theme-skin='frost'] .neox-shell .agent-timeline .nx-bvc {
+  --bvc-bg: rgba(255, 255, 255, 0.84);
+  --bvc-border: rgba(255, 255, 255, 0.94);
+  --bvc-border-hover: #ffffff;
+  --bvc-highlight: rgba(255, 255, 255, 0.98);
+  --bvc-shadow: 0 0 0 0.5px rgba(30, 45, 70, 0.09), 0 12px 30px -14px rgba(30, 45, 70, 0.16), 0 1px 2px rgba(30, 45, 70, 0.04);
+  --bvc-stage-bg: #f6f8fb;
+  --bvc-stage-ring: rgba(30, 45, 70, 0.08);
+  --bvc-divider: rgba(30, 45, 70, 0.07);
+  --bvc-hover-bg: rgba(30, 45, 70, 0.055);
+}
+/* Elevated luminous frosted composer on tinted frost (stays crisp white over apricot/sky bottom wash) */
+html:root:root[data-theme-skin='frost']:not([data-glass-tint='none']) .neox-shell .agent-timeline .atl-composer.atl-composer--minimal {
+  --nx-composer-light-bg: rgba(255, 255, 255, 0.78);
+  --nx-composer-light-border: 0.5px solid rgba(255, 255, 255, 0.96);
+  --nx-composer-light-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 0 0 0.5px rgba(30, 45, 70, 0.09),
+    0 2px 6px rgba(30, 45, 70, 0.05),
+    0 14px 32px -14px rgba(30, 45, 70, 0.18);
+}
+html:root:root[data-theme-skin='frost']:not([data-glass-tint='none']) .neox-shell .atl-composer:not(.atl-composer--minimal):not(.atl-composer--flat) {
+  --nx-composer-std-bg: rgba(255, 255, 255, 0.78);
+  --nx-composer-std-bg-focus: rgba(255, 255, 255, 0.90);
+}
+
+/* ── 2. Sidebar: Bottom Feather Fade Mask (eliminates harsh mid-line clipping) ── */
+html:root .neox-shell .neox-sidebar .neox-wb {
+  -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 calc(100% - 28px), transparent 100%);
+          mask-image: linear-gradient(to bottom, #000 0, #000 calc(100% - 28px), transparent 100%);
+  padding-bottom: 28px;
+}
+html:root .neox-shell .neox-sidebar .neox-sidebar__list {
+  -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 calc(100% - 24px), transparent 100%);
+          mask-image: linear-gradient(to bottom, #000 0, #000 calc(100% - 24px), transparent 100%);
+  padding-bottom: 24px;
+}
+
+/* ── 3. Color Discipline: Brand Wordmark & Sidebar Folder Icons ──────────────── */
+/* Calm the bright purple "Code" baked into the brand wordmark WebP without
+ * affecting the pure-black (light) or pure-white (dark) "Mevrel" letters. */
+html:root .neox-shell .neox-mode-pick__brand {
+  filter: saturate(0.30) contrast(1.04);
+  transition: filter 180ms ease;
+}
+html:root .neox-shell .neox-mode-pick__btn:hover .neox-mode-pick__brand {
+  filter: saturate(0.62) contrast(1.04);
+}
+
+/* Desaturate resting rainbow workspace folder colors so chrome stays calm;
+ * restore subtle workspace hue on hover or when the project contains the active session. */
+html:root .neox-shell .neox-sidebar .neox-wb-proj__icon {
+  filter: saturate(0.18);
+  opacity: 0.70;
+  transition: filter 160ms ease, opacity 160ms ease;
+}
+html:root .neox-shell .neox-sidebar .neox-wb-proj__head:hover .neox-wb-proj__icon,
+html:root .neox-shell .neox-sidebar .neox-wb-proj:has(.is-active) .neox-wb-proj__icon {
+  filter: saturate(0.70);
+  opacity: 0.94;
+}
+
+/* Comfortable top nav rows: 34px row + 5px gap = 39px pitch (clean breathing room around 20px icons) */
+html:root:root[data-theme] .neox-shell .neox-sidebar .neox-sidebar__quick,
+html:root:root[data-theme] .neox-shell .neox-sidebar .neox-feat {
+  gap: 5px;
+}
+html:root:root[data-theme] .neox-shell .neox-sidebar .neox-sidebar__newchat {
+  height: 34px;
+  min-height: 34px;
+}
+/* Subtle separator dot inside "更多" popover between primary tools and extended tools */
+.neox-feat__sep {
+  height: 1px;
+  margin: 4px 6px;
+  background: color-mix(in srgb, var(--neox-fg-primary) 9%, transparent);
+}
+
+/* Tabular numbers everywhere timestamps, durations, or counts align vertically */
+html:root .neox-shell :is(
+  .neox-wb-row__time,
+  .neox-session-item__time,
+  .atl-msg__footer-time,
+  .atl-msg__footer-stat,
+  .nx-trow__d,
+  .atl-activity__elapsed
+) {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── 4. TopBar Session History (< >) & Interactive Breadcrumb Menu ──────────── */
+.neox-topbar__hist {
+  display: inline-flex;
+  align-items: center;
+  gap: 1px;
+  margin-left: auto;
+  margin-right: 4px;
+  -webkit-app-region: no-drag;
+}
+html:root:root .neox-shell.has-sidebar-brand:not(.is-sidebar-collapsed):not(.is-fullpage) .neox-topbar .neox-topbar__left:has(.neox-topbar__hist) > .neox-topbar__search-btn {
+  margin-left: 0;
+}
+.neox-topbar__hist-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--neox-fg-muted);
+  cursor: pointer;
+  transition: background-color 140ms ease, color 140ms ease, opacity 140ms ease;
+}
+.neox-topbar__hist-btn:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--neox-fg-primary) 7%, transparent);
+  color: var(--neox-fg-primary);
+}
+.neox-topbar__hist-btn:disabled {
+  opacity: 0.30;
+  cursor: default;
+}
+
+/* Interactive session breadcrumb trigger inside .atl-topline */
+.atl-topline__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  max-width: 100%;
+  min-width: 0;
+  height: 26px;
+  padding: 0 8px 0 6px;
+  margin-left: -6px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  pointer-events: auto;
+  -webkit-app-region: no-drag;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+.atl-topline__btn:hover,
+.atl-topline__btn.is-open {
+  background: color-mix(in srgb, var(--neox-fg-primary) 6%, transparent);
+}
+.atl-topline__chev {
+  flex: none;
+  opacity: 0.42;
+  transition: opacity 140ms ease, transform 160ms ease;
+}
+.atl-topline__btn:hover .atl-topline__chev,
+.atl-topline__btn.is-open .atl-topline__chev {
+  opacity: 0.85;
+}
+.atl-topline__btn.is-open .atl-topline__chev {
+  transform: rotate(180deg);
+}
+.atl-topline-menu {
+  min-width: 204px;
+}
+
+/* ── 5. User Bubble: Refined Padding/Radius & High-Contrast Dark Expand Pill ── */
+html:root:root .neox-shell .agent-timeline .atl-msg.is-user .atl-msg__text.atl-msg__text--user {
+  padding: 12px 16px;
+  border-radius: 16px;
+}
+html:root .neox-shell .agent-timeline .atl-msg__showmore {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 6px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 500;
+  line-height: 18px;
+  color: var(--neox-fg-secondary);
+  background: color-mix(in srgb, var(--neox-fg-primary) 7%, transparent);
+  transition: background-color 140ms ease, color 140ms ease;
+}
+html:root .neox-shell .agent-timeline .atl-msg__showmore:hover {
+  color: var(--neox-fg-primary);
+  background: color-mix(in srgb, var(--neox-fg-primary) 13%, transparent);
+}
+/* Dark theme user bubble sits on a deep blue surface — use crisp light ink + frosted pill */
+html:root[data-theme='dark'] .neox-shell .agent-timeline .atl-msg.is-user .atl-msg__showmore {
+  color: rgba(236, 244, 255, 0.92);
+  background: rgba(255, 255, 255, 0.14);
+}
+html:root[data-theme='dark'] .neox-shell .agent-timeline .atl-msg.is-user .atl-msg__showmore:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.24);
+}
+
+/* ── 6. Typography & Inline Code Optical Harmony ────────────────────────────── */
+html:root:root[data-theme] .neox-shell .agent-timeline--code .atl-msg.is-assistant .markdown-content {
+  --nx-para-lh: 25px;
+  --md-block-gap: 11px;
+}
+html:root:root[data-theme] .neox-shell .agent-timeline .markdown-content.atl-msg__md :not(pre) > code {
+  font-size: 0.865em;
+  line-height: 1.35;
+  padding: 1.5px 5.5px;
+  border-radius: 5px;
+  letter-spacing: -0.01em;
+  background: color-mix(in srgb, var(--neox-fg-primary) 5%, transparent);
+  border: 0.5px solid color-mix(in srgb, var(--neox-fg-primary) 10%, transparent);
+  vertical-align: 0.02em;
+}
+/* Luminous frosted white chips on tinted White Glass (never muddy over sky blue or peach) */
+html:root:root[data-theme-skin='frost']:not([data-glass-tint='none']) .neox-shell .agent-timeline .markdown-content.atl-msg__md :not(pre) > code {
+  background: rgba(255, 255, 255, 0.68);
+  border-color: rgba(30, 45, 70, 0.11);
+  box-shadow: inset 0 0.5px 0 rgba(255, 255, 255, 0.92);
+}
+html:root:root[data-theme='dark'] .neox-shell .agent-timeline .markdown-content.atl-msg__md :not(pre) > code {
+  background: rgba(255, 255, 255, 0.075);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+/* ── 7. BrowserVisualCard Proportion Polish ─────────────────────────────────── */
+html:root .neox-shell .agent-timeline .nx-bvc {
+  width: min(100%, 540px);
+}
+
+/* ── 8. Tool Group Vertical Guide Rail & Semantic Inline Error Rail ─────────── */
+html:root .neox-shell .agent-timeline .nx-tgroup__body {
+  position: relative;
+  margin-left: 7px;
+  padding-left: 14px;
+  border-left: 1px solid color-mix(in srgb, var(--neox-fg-primary) 11%, transparent);
+}
+/* Soft semantic left-rail treatment for standalone failed tool rows (.nx-tool.is-failed) */
+html:root .neox-shell .agent-timeline .nx-tool.is-failed:not(.is-expanded) > .nx-trow.is-failed {
+  padding: 4px 10px 4px 9px;
+  margin: 2px 0;
+  border-left: 2px solid color-mix(in srgb, #dc4c3e 56%, transparent);
+  border-radius: 0 7px 7px 0;
+  background: color-mix(in srgb, #dc4c3e 5.5%, transparent);
+}
+html:root[data-theme='dark'] .neox-shell .agent-timeline .nx-tool.is-failed:not(.is-expanded) > .nx-trow.is-failed {
+  border-left-color: rgba(248, 113, 113, 0.58);
+  background: rgba(248, 113, 113, 0.075);
+}
+
+/* ── 9. Relocate "回到底部" Pill Centered Above Composer ────────────────────── */
+/* Keep bottom anchored to --atl-feed-bottom-safe (dynamically tracks floating
+ * composer/dock/approval height) so the pill always floats cleanly ABOVE it. */
+html:root:root .neox-shell .agent-timeline .atl-scroll-bottom {
+  left: 50%;
+  right: auto;
+  bottom: calc(var(--atl-feed-bottom-safe, 24px) + 10px);
+  transform: translateX(-50%) translateY(6px);
+  height: 30px;
+  padding: 0 12px 0 10px;
+  border-radius: 999px;
+  backdrop-filter: blur(16px) saturate(150%);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+  border: 1px solid color-mix(in srgb, var(--neox-fg-primary) 12%, transparent);
+  box-shadow: 0 4px 16px -4px rgba(0, 0, 0, 0.14), 0 1px 2px rgba(0, 0, 0, 0.06);
+}
+html:root:root .neox-shell .agent-timeline .atl-feed-shell.show-scroll-btn .atl-scroll-bottom {
+  transform: translateX(-50%) translateY(0);
+}
+html:root:root .neox-shell .agent-timeline .atl-scroll-bottom:hover {
+  transform: translateX(-50%) translateY(-1px);
+}
+html:root:root .neox-shell .agent-timeline .atl-scroll-bottom:active {
+  transform: translateX(-50%) translateY(0) scale(0.98);
+}
+html:root:root[data-theme-skin='frost'] .neox-shell .agent-timeline .atl-scroll-bottom {
+  background: rgba(255, 255, 255, 0.78);
+  border-color: rgba(255, 255, 255, 0.94);
+  color: var(--neox-fg-primary);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.96),
+    0 0 0 0.5px rgba(30, 45, 70, 0.09),
+    0 6px 20px -6px rgba(30, 45, 70, 0.18);
+}
+html:root:root[data-theme='dark'] .neox-shell .agent-timeline .atl-scroll-bottom {
+  background: rgba(34, 34, 38, 0.84);
+  border-color: rgba(255, 255, 255, 0.12);
+  box-shadow: 0 6px 20px -4px rgba(0, 0, 0, 0.55);
+}
+
+/* ── 10. Dark Mode Composer Elevation & Semantic "都不问" Safety Posture ────── */
+html:root:root[data-theme='dark'] .neox-shell .agent-timeline .atl-composer__box {
+  background: color-mix(in srgb, var(--neox-bg-card, #1c1b19) 52%, #2c2b28 48%);
+  border-color: rgba(255, 255, 255, 0.11);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.055),
+    0 8px 24px -12px rgba(0, 0, 0, 0.52);
+  transition: border-color 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
+}
+html:root:root[data-theme='dark'] .neox-shell .agent-timeline .atl-composer__box:focus-within {
+  border-color: rgba(255, 255, 255, 0.22);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 0 0 3px rgba(255, 255, 255, 0.045),
+    0 10px 28px -12px rgba(0, 0, 0, 0.6);
+}
+
+/* 极简无底框手绘图标语义变量（主墨色线条 + 克制局部点缀色，遵循 AGENTS.md Icon 规范） */
+html:root:root {
+  --nx-ico-ink: #1e222b;
+  --nx-ico-auto: #0d9468;
+  --nx-ico-manual: #2563eb;
+  --nx-ico-danger: #dc2626;
+  --nx-ico-warn: #d97706;
+}
+html:root:root[data-theme='dark'] {
+  --nx-ico-ink: #e8ecf4;
+  --nx-ico-auto: #34d399;
+  --nx-ico-manual: #60a5fa;
+  --nx-ico-danger: #f87171;
+  --nx-ico-warn: #fbbf24;
+}
+
+/* 审批按钮与菜单：全档位显示手绘极简盾牌（零底框，主墨线 + 局部点缀色） */
+html:root:root .neox-shell .agent-timeline .atl-composer .atl-approval__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+html:root:root .neox-shell .agent-timeline .atl-composer .atl-approval__btn .atl-approval__ico {
+  display: inline-flex !important;
+  flex: none;
+}
+html:root:root .neox-shell .agent-timeline .atl-composer .atl-approval__btn.atl-approval--auto {
+  color: var(--neox-fg-secondary);
+}
+html:root:root .neox-shell .agent-timeline .atl-composer .atl-approval__btn.atl-approval--auto:hover,
+html:root:root .neox-shell .agent-timeline .atl-composer .atl-approval__btn.atl-approval--auto.is-open {
+  color: var(--neox-fg-primary);
+  background: color-mix(in srgb, var(--neox-fg-primary) 6%, transparent);
+}
+html:root:root .neox-shell .agent-timeline .atl-composer .atl-approval__btn.atl-approval--manual {
+  color: var(--neox-fg-primary);
+  font-weight: 500;
+}
+html:root:root .neox-shell .agent-timeline .atl-composer .atl-approval__btn.atl-approval--manual:hover,
+html:root:root .neox-shell .agent-timeline .atl-composer .atl-approval__btn.atl-approval--manual.is-open {
+  color: var(--neox-fg-primary);
+  background: color-mix(in srgb, var(--neox-fg-primary) 6%, transparent);
+}
+html:root:root .neox-shell .agent-timeline .atl-composer .atl-approval__btn.atl-approval--dangerous {
+  color: #c83226;
+  --neox-fg-secondary: #c83226;
+  --neox-fg-muted: #c83226;
+  font-weight: 500;
+}
+html:root:root .neox-shell .agent-timeline .atl-composer .atl-approval__btn.atl-approval--dangerous:hover,
+html:root:root .neox-shell .agent-timeline .atl-composer .atl-approval__btn.atl-approval--dangerous.is-open {
+  color: #c83226;
+  background: color-mix(in srgb, #dc2626 7%, transparent);
+}
+html:root:root[data-theme='dark'] .neox-shell .agent-timeline .atl-composer .atl-approval__btn.atl-approval--dangerous,
+html:root:root[data-theme='dark'] .neox-shell .agent-timeline .atl-composer .atl-approval__btn.atl-approval--dangerous:hover,
+html:root:root[data-theme='dark'] .neox-shell .agent-timeline .atl-composer .atl-approval__btn.atl-approval--dangerous.is-open {
+  color: #f87171;
+  --neox-fg-secondary: #f87171;
+  --neox-fg-muted: #f87171;
+}
+html:root:root[data-theme='dark'] .neox-shell .agent-timeline .atl-composer .atl-approval__btn.atl-approval--dangerous:hover,
+html:root:root[data-theme='dark'] .neox-shell .agent-timeline .atl-composer .atl-approval__btn.atl-approval--dangerous.is-open {
+  background: rgba(248, 113, 113, 0.12);
+}
+@container atl-composer (max-width: 560px) {
+  html:root:root .neox-shell .agent-timeline .atl-composer .atl-approval__btn {
+    gap: 0;
+  }
+}
+
+/* 审批弹层：macOS Tahoe Liquid Glass + 零底框极简盾牌 + 标题/说明双行 */
+html:root:root .atl-approval__menu {
+  padding: 6px;
+  gap: 2px;
+  border-radius: 18px;
+  background: rgba(250, 252, 255, 0.84);
+  border: 0.5px solid rgba(30, 45, 70, 0.12);
+  backdrop-filter: blur(34px) saturate(190%);
+  -webkit-backdrop-filter: blur(34px) saturate(190%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 20px 48px -12px rgba(18, 30, 54, 0.22),
+    0 4px 12px -4px rgba(18, 30, 54, 0.08);
+}
+html:root:root[data-theme='dark'] .atl-approval__menu {
+  background: rgba(28, 30, 36, 0.84);
+  border: 0.5px solid rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(34px) saturate(190%);
+  -webkit-backdrop-filter: blur(34px) saturate(190%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.09),
+    0 22px 54px -10px rgba(0, 0, 0, 0.62);
+}
+html:root:root .atl-approval__menu .atl-approval__item {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 11px;
+  min-height: 46px;
+  padding: 7px 11px 7px 10px;
+  border-radius: 12px;
+  background: transparent;
+  transition: background-color 120ms ease;
+}
+html:root:root .atl-approval__menu .atl-approval__item:hover {
+  background: color-mix(in srgb, var(--neox-fg-primary) 5%, transparent);
+}
+html:root:root .atl-approval__menu .atl-approval__item.is-active {
+  --nx-selected-bg: color-mix(in srgb, var(--neox-fg-primary) 6%, transparent);
+  background: var(--nx-selected-bg);
+}
+html:root:root[data-theme='dark'] .atl-approval__menu .atl-approval__item.is-active {
+  --nx-selected-bg: rgba(255, 255, 255, 0.08);
+}
+/* 零背景底框：仅作 20×20 光学对齐位，不铺任何色块 */
+html:root:root .atl-approval__badge {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border-radius: 0;
+}
+html:root:root .atl-approval__item-copy {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+html:root:root .atl-approval__item-label {
+  font-size: 13px;
+  font-weight: 550;
+  line-height: 1.32;
+  color: var(--neox-fg-primary);
+}
+html:root:root[data-theme='dark'] .atl-approval__item-label {
+  color: rgba(244, 246, 250, 0.94);
+}
+html:root:root .atl-approval__item--dangerous .atl-approval__item-label {
+  color: #c83226;
+}
+html:root:root[data-theme='dark'] .atl-approval__item--dangerous .atl-approval__item-label {
+  color: #f87171;
+}
+html:root:root .atl-approval__item-sub {
+  font-size: 11.5px;
+  line-height: 1.35;
+  color: var(--neox-fg-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+html:root:root[data-theme='dark'] .atl-approval__item-sub {
+  color: rgba(206, 214, 228, 0.68);
+}
+html:root:root .atl-approval__item-check {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  color: var(--neox-fg-primary);
+}
+html:root:root[data-theme='dark'] .atl-approval__item-check {
+  color: rgba(244, 246, 250, 0.92);
+}
+html:root:root .atl-approval__item--dangerous .atl-approval__item-check {
+  color: #c83226;
+}
+html:root:root[data-theme='dark'] .atl-approval__item--dangerous .atl-approval__item-check {
+  color: #f87171;
+}
+
+/* ── 11. macOS Tahoe Liquid Glass Notification Center & TaskDetail Popover ── */
+html:root:root .neox-taskdetail-popover {
+  border-radius: 18px;
+  backdrop-filter: var(--nx-menu-blur, blur(16px) saturate(160%));
+  -webkit-backdrop-filter: var(--nx-menu-blur, blur(16px) saturate(160%));
+}
+html:root:root .neox-notif-popover {
+  border-radius: 20px;
+  background: rgba(246, 249, 254, 0.86);
+  border: 0.5px solid rgba(30, 45, 70, 0.12);
+  backdrop-filter: var(--nx-menu-blur, blur(18px) saturate(170%));
+  -webkit-backdrop-filter: var(--nx-menu-blur, blur(18px) saturate(170%));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.94),
+    0 24px 60px -14px rgba(18, 30, 54, 0.24),
+    0 4px 14px -4px rgba(18, 30, 54, 0.08);
+}
+html:root:root[data-theme='dark'] .neox-notif-popover {
+  background: var(--nx-menu-bg, rgba(26, 28, 34, 0.92));
+  border: 0.5px solid rgba(255, 255, 255, 0.12);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.09),
+    0 26px 64px -12px rgba(0, 0, 0, 0.65);
+}
+html:root:root[data-theme-skin='frost'] .neox-taskdetail-popover {
+  background: rgba(255, 255, 255, 0.86);
+  border: 0.5px solid rgba(255, 255, 255, 0.96);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.96),
+    0 0 0 0.5px rgba(30, 45, 70, 0.09),
+    0 16px 40px -12px rgba(30, 45, 70, 0.22);
+}
+html:root:root[data-theme='dark'] .neox-taskdetail-popover {
+  border-radius: 18px;
+}
+/* Ensure footer token-usage trigger meets 24px minimum comfortable hit target */
+html:root .neox-shell .agent-timeline .atl-msg__footer-usage-tokens {
+  min-height: 24px;
+  padding: 0 6px;
+  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+}
+/* Give timeline feed slightly more breathing room at top so split-mode BrowserVisualCard
+ * headers stay clear of the top fade band. */
+html:root:root .neox-shell.has-surface .agent-timeline .atl-feed {
+  padding-top: 52px;
+}
+
+/* ── 12. Composer Popovers & Menus — Unified 14px Concentric Radii, Glass, Bottom Feather ── */
+html:root:root .atl-plusmenu,
+html:root:root .atl-model__menu,
+html:root:root .atl-mention {
+  border-radius: 14px;
+  backdrop-filter: var(--nx-menu-blur, blur(14px) saturate(155%));
+  -webkit-backdrop-filter: var(--nx-menu-blur, blur(14px) saturate(155%));
+}
+html:root:root[data-theme-skin='frost'] .atl-plusmenu,
+html:root:root[data-theme-skin='frost'] .atl-model__menu,
+html:root:root[data-theme-skin='frost'] .atl-mention {
+  background: rgba(255, 255, 255, 0.90);
+  border: 0.5px solid rgba(255, 255, 255, 0.96);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.96),
+    0 0 0 0.5px rgba(30, 45, 70, 0.09),
+    0 16px 40px -12px rgba(30, 45, 70, 0.22);
+}
+html:root:root[data-theme='dark'] .atl-plusmenu,
+html:root:root[data-theme='dark'] .atl-model__menu,
+html:root:root[data-theme='dark'] .atl-mention {
+  background: var(--nx-menu-bg, rgba(28, 29, 34, 0.92));
+  border-color: rgba(255, 255, 255, 0.12);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.07),
+    0 18px 42px -12px rgba(0, 0, 0, 0.62);
+}
+/* Smooth 20px bottom feather on scrollable composer menus so bottom rows never slice in half */
+@keyframes nx-mention-in-top {
+  from { opacity: 0; transform: translate3d(0, 5px, 0) scale(0.992); }
+  to   { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+@keyframes nx-mention-in-bottom {
+  from { opacity: 0; transform: translate3d(0, -5px, 0) scale(0.992); }
+  to   { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+html:root:root .atl-mention {
+  border-radius: 15px;
+  padding: 6px;
+  gap: 2px;
+  scrollbar-width: none;
+  animation: nx-mention-in-top 160ms cubic-bezier(0.22, 1.12, 0.36, 1) both;
+}
+html:root:root .atl-mention[data-placement='bottom'] {
+  animation-name: nx-mention-in-bottom;
+}
+html:root:root .atl-mention::-webkit-scrollbar { display: none; }
+html:root:root .atl-mention:not(.atl-mention--empty) {
+  padding-bottom: 10px;
+}
+html:root:root .atl-model__menu .orch-mm__list {
+  padding-bottom: 12px;
+  mask-image: linear-gradient(to bottom, #000 0, #000 calc(100% - 18px), transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 calc(100% - 18px), transparent 100%);
+}
+html:root:root .atl-mention__section {
+  flex: none;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--neox-fg-hint);
+  padding: 5px 10px 3px;
+  user-select: none;
+}
+html:root:root .atl-mention__section.is-divided {
+  margin-top: 5px;
+  padding-top: 9px;
+  border-top: 0.5px solid var(--neox-line-subtle);
+}
+html:root:root[data-theme='dark'] .atl-mention__section.is-divided {
+  border-top-color: rgba(255, 255, 255, 0.075);
+}
+html:root:root .atl-mention__section + .atl-mention__item {
+  margin-top: 0;
+}
+html:root:root .atl-mention__item {
+  flex: none;
+}
+html:root:root .atl-mention--slash .atl-mention__item--slash {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 10px;
+  min-height: 36px;
+  padding: 6px 10px;
+  border-radius: 9px;
+  transition: background-color 110ms ease, color 110ms ease;
+}
+html:root:root .atl-mention__item:hover,
+html:root:root .atl-mention__item.is-active {
+  background: color-mix(in srgb, var(--neox-fg-primary) 6.5%, transparent);
+}
+html:root:root[data-theme='dark'] .atl-mention__item:hover,
+html:root:root[data-theme='dark'] .atl-mention__item.is-active {
+  background: rgba(255, 255, 255, 0.075);
+}
+html:root:root .atl-mention__lead {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+}
+html:root:root .atl-mention__cmd-ico {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  flex: none;
+  color: var(--neox-fg-muted);
+  transition: color 130ms ease, transform 180ms cubic-bezier(0.22, 1.18, 0.36, 1);
+}
+html:root:root .atl-mention__item:hover .atl-mention__cmd-ico,
+html:root:root .atl-mention__item.is-active .atl-mention__cmd-ico {
+  color: var(--neox-fg-primary);
+  transform: scale(1.06);
+}
+html:root:root .atl-mention--slash .atl-mention__name {
+  font-family: var(--neox-font-sans);
+  font-size: 13.5px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--neox-fg-primary);
+  white-space: nowrap;
+}
+html:root:root .atl-mention__slash-prefix {
+  color: var(--neox-fg-hint);
+  font-weight: 400;
+  margin-right: 1px;
+}
+html:root:root .atl-mention--slash .atl-mention__slash-desc {
+  font-family: var(--neox-font-sans);
+  font-size: 12.5px;
+  font-weight: 400;
+  color: var(--neox-fg-muted);
+  line-height: 1.35;
+}
+html:root:root .atl-mention__item.is-active .atl-mention__slash-desc {
+  color: var(--neox-fg-secondary);
+}
+html:root:root .atl-mention__tail {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  min-width: 16px;
+  flex: none;
+}
+html:root:root .atl-mention__cat-whisper {
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--neox-fg-hint);
+  opacity: 0.72;
+  white-space: nowrap;
+}
+html:root:root .atl-mention__enter {
+  color: var(--neox-fg-muted);
+  opacity: 0.85;
+}
+html:root:root .atl-mention__ico {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 15px;
+  height: 15px;
+  margin-right: 7px;
+  color: var(--neox-fg-secondary);
+  vertical-align: -2px;
+  flex: none;
+}
+
+@keyframes nx-cmd-token-in {
+  from { opacity: 0; transform: translate3d(-5px, 0, 0) scale(0.92); }
+  to   { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+@keyframes nx-cmd-ico-morph {
+  0%   { transform: scale(0.72) rotate(-14deg); opacity: 0.4; }
+  65%  { transform: scale(1.1) rotate(3deg); opacity: 1; }
+  100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+html:root:root .atl-composer__input-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+}
+html:root:root .atl-composer__input-row > .atl-composer__input {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+html:root:root .atl-cmd-token {
+  display: inline-flex;
+  align-items: center;
+  gap: 5.5px;
+  height: 23px;
+  margin-top: 1px;
+  padding: 0 8px 0 7px;
+  border-radius: 7px;
+  font-family: var(--neox-font-sans);
+  font-size: 13.5px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1;
+  color: var(--neox-fg-primary);
+  background: color-mix(in srgb, var(--neox-fg-primary) 5.5%, transparent);
+  box-shadow: inset 0 0 0 0.5px color-mix(in srgb, var(--neox-fg-primary) 12%, transparent);
+  white-space: nowrap;
+  flex: none;
+  user-select: none;
+  animation: nx-cmd-token-in 200ms cubic-bezier(0.22, 1.18, 0.36, 1) both;
+  transition: background-color 140ms ease, box-shadow 140ms ease, padding 150ms ease;
+}
+html:root:root[data-theme='dark'] .atl-cmd-token {
+  background: rgba(255, 255, 255, 0.06);
+  box-shadow: inset 0 0 0 0.5px rgba(255, 255, 255, 0.11);
+}
+html:root:root .atl-cmd-token--target {
+  background: rgba(245, 158, 11, 0.09);
+  box-shadow: inset 0 0 0 0.5px rgba(245, 158, 11, 0.26);
+}
+html:root:root .atl-cmd-token--research {
+  background: rgba(91, 140, 255, 0.10);
+  box-shadow: inset 0 0 0 0.5px rgba(91, 140, 255, 0.26);
+}
+html:root:root .atl-cmd-token--skill {
+  background: rgba(129, 140, 248, 0.09);
+  box-shadow: inset 0 0 0 0.5px rgba(129, 140, 248, 0.24);
+}
+html:root:root .atl-cmd-token__ico {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 15px;
+  height: 15px;
+  color: var(--neox-fg-primary);
+  animation: nx-cmd-ico-morph 260ms cubic-bezier(0.22, 1.24, 0.36, 1) both;
+}
+html:root:root .atl-cmd-token__label {
+  color: var(--neox-fg-primary);
+}
+/* 平时保持纯净「图标 + 词」形态，悬停令牌时再柔和浮出 × 按钮；键盘按 Backspace 随时秒退 */
+html:root:root .atl-cmd-token__x {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 0;
+  height: 14px;
+  padding: 0;
+  margin-left: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--neox-fg-muted);
+  opacity: 0;
+  cursor: pointer;
+  transition: width 150ms cubic-bezier(0.22, 1, 0.36, 1), margin-left 150ms ease, opacity 130ms ease, color 120ms ease, background-color 120ms ease;
+}
+html:root:root .atl-cmd-token:hover {
+  padding-right: 5px;
+}
+html:root:root .atl-cmd-token:hover .atl-cmd-token__x,
+html:root:root .atl-cmd-token__x:focus-visible {
+  width: 14px;
+  margin-left: 1px;
+  opacity: 0.88;
+}
+html:root:root .atl-cmd-token__x:hover {
+  color: var(--neox-fg-primary);
+  background: color-mix(in srgb, var(--neox-fg-primary) 10%, transparent);
+}
+/* 挂上指令令牌时输入框描边给一道克制的语义微光反馈 */
+html:root:root .atl-composer__box.has-cmd-target {
+  border-color: rgba(245, 158, 11, 0.34);
+}
+html:root:root .atl-composer__box.has-cmd-research {
+  border-color: rgba(91, 140, 255, 0.36);
+}
+html:root:root .atl-composer__box.has-cmd-skill {
+  border-color: rgba(129, 140, 248, 0.32);
+}
+html:root:root .atl-dangerous__box {
+  border-radius: 16px;
+}
+
+/* ── 13. Shell, Sidebar, IconRail, Cmd+K Search & Surface Polish ── */
+html:root:root .neox-shell .neox-rail .neox-rail__acct .neox-rail__avatar {
+  width: 28px;
+  height: 28px;
+}
+@media (max-width: 1080px) {
+  html:root:root .neox-shell {
+    --neox-sidebar-min: 220px;
+    --neox-sidebar-width: clamp(220px, 23vw, 240px);
+  }
+  html:root:root .neox-shell .agent-timeline .atl-feed {
+    padding-top: 38px;
+  }
+}
+html:root:root .neox-shell .neox-sidebar .neox-wb-row:focus {
+  outline: none;
+  box-shadow: none;
+}
+html:root:root .neox-shell .neox-sidebar .neox-wb-row:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--neox-primary-500, #3b82f6) 55%, transparent);
+  outline-offset: -2px;
+}
+html:root:root .neox-shell .neox-sidebar .neox-wb-row.is-active .neox-wb-row__title {
+  opacity: 1;
+  visibility: visible;
+}
+html:root:root .neox-shell.is-utility-page .neox-sidebar .neox-wb-row.is-active {
+  background: transparent;
+  box-shadow: none;
+}
+html:root:root .neox-shell.is-utility-page .neox-sidebar .neox-wb-row.is-active .neox-wb-row__title {
+  color: var(--neox-fg-secondary);
+  font-weight: 400;
+}
+html:root:root .neox-sessionsearch {
+  border-radius: 16px;
+}
+html:root:root[data-theme-skin='frost'] .neox-sessionsearch {
+  background: rgba(255, 255, 255, 0.90);
+  backdrop-filter: blur(26px) saturate(165%);
+  -webkit-backdrop-filter: blur(26px) saturate(165%);
+  border-color: rgba(255, 255, 255, 0.96);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.96),
+    0 0 0 0.5px rgba(30, 45, 70, 0.09),
+    0 24px 60px -14px rgba(30, 45, 70, 0.24);
+}
+html:root:root .neox-sessionsearch__list {
+  padding-bottom: 18px;
+  mask-image: linear-gradient(to bottom, #000 0, #000 calc(100% - 24px), transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 calc(100% - 24px), transparent 100%);
+}
+html:root:root .sfc-web__urlbar-wrap {
+  height: 30px;
+  border-radius: 999px;
+  background: rgba(30, 45, 70, 0.045);
+  border: 1px solid rgba(30, 45, 70, 0.10);
+  padding: 0 10px;
+  transition: background-color 150ms ease, border-color 150ms ease, box-shadow 150ms ease;
+}
+html:root:root .sfc-web__urlbar-wrap:focus-within {
+  background: rgba(255, 255, 255, 0.92);
+  border-color: rgba(59, 130, 246, 0.45);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12);
+}
+html:root:root[data-theme='dark'] .sfc-web__urlbar-wrap {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.12);
+}
+html:root:root[data-theme='dark'] .sfc-web__urlbar-wrap:focus-within {
+  background: rgba(255, 255, 255, 0.10);
+  border-color: rgba(125, 175, 255, 0.50);
+  box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.14);
+}
+html:root:root .sfc-web__nav-btn {
+  color: var(--neox-fg-primary);
+  opacity: 0.78;
+  border-radius: 8px;
+}
+html:root:root .sfc-web__nav-btn:hover:not(:disabled) {
+  opacity: 1;
+  background: rgba(30, 45, 70, 0.07);
+}
+html:root:root[data-theme='dark'] .sfc-web__nav-btn:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.10);
+}
+html:root:root .sfc-web__nav-btn:disabled {
+  opacity: 0.34;
+}
+/* Files Surface empty state: place tree cleanly on the left via container grid areas (not order:-1 on explicit grid-area) */
+@container (min-width: 521px) {
+  html:root:root .sfc-files.sfc-files--v3.is-empty {
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas:
+      "tree bar"
+      "tree body";
+  }
+  html:root:root .sfc-files.sfc-files--v3.is-empty .sfc-files__tree {
+    border-left: 0;
+    border-right: 1px solid var(--neox-line, rgba(30, 45, 70, 0.08));
+    width: 260px;
+    min-width: 240px;
+  }
+}
+@container (max-width: 520px) {
+  html:root:root .sfc-files.sfc-files--v3.is-empty .sfc-files__tree {
+    width: auto;
+    min-width: 0;
+    border-right: 0;
+  }
+}
+html:root:root .sfc-chrome__layout-menu {
+  border-radius: 14px;
+  backdrop-filter: var(--nx-menu-blur, blur(14px) saturate(155%));
+  -webkit-backdrop-filter: var(--nx-menu-blur, blur(14px) saturate(155%));
+}
+
+/* ── 14. Utility Pages Design System Unification: Headers, Primary CTAs, Toggles & Radii ── */
+html:root:root .neox-shell .settings-page .nx-page-title.has-icon::before {
+  content: none;
+}
+html:root:root .neox-shell .settings-page .nx-page-title__icon {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  width: 60px;
+  height: 60px;
+  object-fit: contain;
+  flex: none;
+}
+html:root:root .neox-shell .settings-page .nx-page-title:has(> .nx-page-title__back) .nx-page-title__icon {
+  grid-row: 2 / span 2;
+}
+html:root:root[data-theme-skin='obsidian'] .neox-shell .settings-page .nx-page-title__icon {
+  display: none;
+}
+html:root:root .tp-page .tp-btn.is-primary,
+html:root:root .team-dash .team-dash__launch-btn,
+html:root:root .sfc-empty .sfc-empty__act.is-primary {
+  border-radius: 10px;
+  background: #2f6bff;
+  color: #ffffff;
+  border: 0;
+  box-shadow: 0 2px 10px -4px rgba(47, 107, 255, 0.55);
+  transition: filter 140ms ease, transform 120ms ease, opacity 140ms ease;
+}
+html:root:root .tp-page .tp-btn.is-primary:hover:not(:disabled),
+html:root:root .team-dash .team-dash__launch-btn:hover:not(:disabled),
+html:root:root .sfc-empty .sfc-empty__act.is-primary:hover:not(:disabled) {
+  filter: brightness(1.06);
+}
+html:root:root[data-theme='dark'] .tp-page .tp-btn.is-primary,
+html:root:root[data-theme='dark'] .team-dash .team-dash__launch-btn,
+html:root:root[data-theme='dark'] .sfc-empty .sfc-empty__act.is-primary {
+  background: #3b82f6;
+  color: #ffffff;
+  box-shadow: 0 2px 12px -4px rgba(59, 130, 246, 0.50);
+}
+html:root:root .team-dash .team-dash__switch {
+  background: rgba(30, 45, 70, 0.16);
+  border: 1px solid rgba(30, 45, 70, 0.14);
+}
+html:root:root .team-dash .team-dash__switch.is-on {
+  background: #2f6bff;
+  border-color: transparent;
+}
+html:root:root .team-dash .team-dash__switch .team-dash__switch-knob {
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.22);
+}
+html:root:root[data-theme='dark'] .team-dash .team-dash__switch {
+  background: rgba(255, 255, 255, 0.18);
+  border-color: rgba(255, 255, 255, 0.16);
+}
+html:root:root[data-theme='dark'] .team-dash .team-dash__switch.is-on {
+  background: #3b82f6;
+  border-color: transparent;
+}
+html:root:root[data-theme='light'] .neox-shell .settings-page .nx-switch[data-on='true'] {
+  background: #2f6bff;
+}
+html:root:root[data-theme='light'] .neox-shell .settings-page .nx-switch[disabled][data-on='true'] {
+  background: rgba(30, 45, 70, 0.28);
+}
+html:root:root[data-theme='light'] .neox-shell .settings-page .nx-switch[data-on='false'] {
+  background: rgba(30, 45, 70, 0.16);
+}
+html:root:root .neox-shell .agent-timeline .atl-composer.is-compact .atl-composer__input {
+  max-height: 144px;
+}
+html:root:root[data-theme-skin='frost'] .imgchat__gallery-btn {
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  color: var(--neox-fg-primary);
+  border: 0.5px solid rgba(30, 45, 70, 0.12);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92), 0 4px 12px -6px rgba(30, 45, 70, 0.18);
+}
+html:root:root[data-theme-skin='frost'] .imgchat__gallery-btn:hover {
+  background: rgba(255, 255, 255, 0.94);
+}
+html:root:root .kb-card {
+  border-radius: 14px;
+}
+html:root:root .kb-card .kb-card__hover {
+  opacity: 0.72;
+}
+html:root:root .kb-card:hover .kb-card__hover,
+html:root:root .kb-card:focus-within .kb-card__hover {
+  opacity: 1;
+}
+html:root:root[data-theme-skin='frost'] .nx-auto__empty {
+  background: rgba(255, 255, 255, 0.68);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.92),
+    0 0 0 1px rgba(30, 45, 70, 0.06),
+    0 4px 16px -8px rgba(30, 45, 70, 0.08);
+}
+/* Concentric 14px card radii across Skills, MCP, Plugins, Team cards */
+html:root:root .neox-plugins .neox-plugin-card,
+html:root:root .team-dash .team-dash__launcher,
+html:root:root .neox-shell .settings-page .sk3 .sk3-card,
+html:root:root .neox-shell .settings-page .mcp3-rows {
+  border-radius: 14px;
+}
+
+html:root:root .settings-page {
+  border-radius: 16px;
+}
+html:root:root[data-theme='dark'] .neox-shell .settings-page .settings-nav .nav-item:not(.active) {
+  background: transparent;
+  box-shadow: none;
+}
+html:root:root[data-theme='dark'] .neox-shell .settings-page .settings-nav .nav-item:focus:not(:focus-visible):not(.active) {
+  outline: none;
+  background: transparent;
+  box-shadow: none;
+}
+html:root:root[data-theme='dark'] .neox-shell .settings-page .settings-nav .nav-item:hover:not(.active) {
+  background: rgba(255, 255, 255, 0.035);
+}
+html:root:root[data-theme='dark'] .neox-shell .settings-page .settings-nav .nav-item.active {
+  background: rgba(255, 255, 255, 0.11);
+  color: #ffffff;
+  box-shadow: inset 0 0.5px 0 rgba(255, 255, 255, 0.08);
+}
+html:root:root .settings-page .settings-nav {
+  padding-bottom: 24px;
+  mask-image: linear-gradient(to bottom, #000 0, #000 calc(100% - 24px), transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 calc(100% - 24px), transparent 100%);
+}
+html:root:root .settings-page .settings-main {
+  padding-bottom: 36px;
+  mask-image: linear-gradient(to bottom, #000 0, #000 calc(100% - 24px), transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 calc(100% - 24px), transparent 100%);
+}
+html:root:root .settings-page .cv3 .nx-slider {
+  accent-color: var(--clay-blue, #2f6bff);
+  --nx-slider-fill: var(--clay-blue, #2f6bff);
+}
+html:root:root .settings-page .cv3 .nx-slider::-webkit-slider-runnable-track {
+  background: linear-gradient(
+    to right,
+    var(--clay-blue, #2f6bff) 0%,
+    var(--clay-blue, #2f6bff) var(--nx-slider-pct, 50%),
+    var(--neox-line, rgba(30, 45, 70, 0.14)) var(--nx-slider-pct, 50%),
+    var(--neox-line, rgba(30, 45, 70, 0.14)) 100%
+  );
+}
+html:root:root .settings-page .cv3 .nx-slider::-webkit-slider-thumb {
+  border-color: var(--clay-blue, #2f6bff);
+}
+html:root:root .settings-page .cv3 .cvm__round.is-send,
+html:root:root .settings-page .cv3 .cvm__sq.is-send {
+  background: var(--neox-fg-primary);
+  color: var(--obs-on-accent, var(--neox-bg-canvas, #ffffff));
+}
+
+.neox-topbar__skydive-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 26px;
+  padding: 0 10px 0 11px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--neox-fg-primary) 12%, transparent);
+  background: color-mix(in srgb, var(--neox-fg-primary) 5%, transparent);
+  color: var(--neox-fg-secondary);
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  white-space: nowrap;
+  -webkit-app-region: no-drag;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease, box-shadow 150ms ease;
+}
+.neox-topbar__skydive-btn:hover {
+  background: color-mix(in srgb, var(--neox-fg-primary) 9%, transparent);
+  border-color: color-mix(in srgb, var(--neox-fg-primary) 20%, transparent);
+  color: var(--neox-fg-primary);
+}
+.neox-topbar__skydive-btn.is-open {
+  background: color-mix(in srgb, #38bdf8 14%, transparent);
+  border-color: color-mix(in srgb, #38bdf8 40%, transparent);
+  color: var(--neox-fg-primary);
+}
+.neox-topbar__skydive-btn.is-active {
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.24), rgba(129, 140, 248, 0.22));
+  border-color: rgba(56, 189, 248, 0.58);
+  color: var(--neox-fg-primary);
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.22);
+}
+.neox-topbar__skydive-label {
+  line-height: 1;
+}
+
+/* ── 13. ProjectTrustBanner — Apple Frost Glass Floating Pill ─────────────── */
+html:root .neox-shell__main > .nx-trust-anchor {
+  position: absolute;
+  top: 48px;
+  left: 0;
+  right: 0;
+  z-index: 24;
+  flex: none;
+  display: flex;
+  justify-content: center;
+  padding: 0 16px;
+  pointer-events: none;
+  background: transparent;
+  border-radius: 0 !important;
+  overflow: visible !important;
+}
+.nx-trust-pill {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: min(100%, 440px);
+  height: 34px;
+  padding: 0 5px 0 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(22px) saturate(165%);
+  -webkit-backdrop-filter: blur(22px) saturate(165%);
+  border: 1px solid rgba(28, 25, 23, 0.09);
+  box-shadow:
+    0 8px 24px -8px rgba(15, 23, 42, 0.14),
+    0 1px 2px rgba(15, 23, 42, 0.05),
+    inset 0 1px 0 rgba(255, 255, 255, 0.92);
+  color: var(--neox-fg-primary);
+  font-size: 12px;
+}
+html:root:root[data-theme-skin='frost'] .nx-trust-pill {
+  background: rgba(255, 255, 255, 0.9);
+  border: 0.5px solid rgba(255, 255, 255, 0.96);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.98),
+    0 0 0 0.5px rgba(30, 45, 70, 0.09),
+    0 10px 26px -10px rgba(30, 45, 70, 0.2);
+}
+html:root:root[data-theme='dark'] .nx-trust-pill {
+  background: rgba(30, 32, 38, 0.9);
+  border-color: rgba(255, 255, 255, 0.14);
+  color: rgba(255, 255, 255, 0.92);
+  box-shadow:
+    0 10px 28px -8px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+html:root:root[data-theme='dark'] .nx-trust-pill__icon,
+html:root:root[data-theme='dark'] .nx-trust-pill__text {
+  color: rgba(255, 255, 255, 0.8);
+}
+html:root:root[data-theme='dark'] .nx-trust-pill__primary {
+  background: rgba(255, 255, 255, 0.92);
+  color: #18181b;
+}
+html:root:root[data-theme='dark'] .nx-trust-pill__dismiss {
+  color: rgba(255, 255, 255, 0.55);
+}
+html:root:root[data-theme='dark'] .nx-trust-pill__dismiss:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.92);
+}
+.nx-trust-pill__icon {
+  display: inline-flex;
+  align-items: center;
+  color: var(--neox-fg-secondary);
+  flex-shrink: 0;
+}
+.nx-trust-pill__text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--neox-fg-secondary);
+  font-weight: 450;
+  letter-spacing: -0.008em;
+}
+.nx-trust-pill__actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  flex-shrink: 0;
+}
+.nx-trust-pill__primary {
+  height: 24px;
+  padding: 0 10px;
+  border-radius: 999px;
+  border: 0;
+  background: var(--neox-fg-primary);
+  color: var(--neox-bg-card);
+  font-size: 11.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: opacity 140ms ease, transform 140ms ease;
+}
+.nx-trust-pill__primary:hover:not(:disabled) {
+  opacity: 0.86;
+}
+.nx-trust-pill__primary:active:not(:disabled) {
+  transform: scale(0.97);
+}
+.nx-trust-pill__dismiss {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 0;
+  background: transparent;
+  color: var(--neox-fg-hint);
+  cursor: pointer;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+.nx-trust-pill__dismiss:hover {
+  background: color-mix(in srgb, var(--neox-fg-primary) 7%, transparent);
+  color: var(--neox-fg-primary);
+}

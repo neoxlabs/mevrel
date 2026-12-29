@@ -1,0 +1,177 @@
+.nx-auto.tp-page {
+  height: 100%;
+  overflow: auto;
+  padding: 28px max(24px, min(56px, 5%)) 44px;
+  box-sizing: border-box;
+  display: flex;
+  justify-content: center;
+}
+.nx-auto__inner { width: min(1040px, 100%); display: flex; flex-direction: column; }
+
+.nx-auto__bar { display: flex; align-items: center; margin-top: 22px; }
+.nx-auto__seg {
+  display: inline-flex;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 11px;
+  background: color-mix(in srgb, var(--neox-fg-primary) 5%, transparent);
+}
+.nx-auto__seg-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  font: inherit;
+  font-size: 13px;
+  color: var(--neox-fg-secondary);
+  cursor: pointer;
+}
+.nx-auto__seg-item em { font-style: normal; font-size: 12px; color: var(--neox-fg-hint); font-variant-numeric: tabular-nums; }
+.nx-auto__seg-item:hover { color: var(--neox-fg-primary); }
+.nx-auto__seg-item.is-active {
+  background: var(--neox-bg-card);
+  color: var(--neox-fg-primary);
+  font-weight: 500;
+  box-shadow: 0 1px 3px rgba(60, 45, 25, 0.1);
+}
+
+/* 一张卡里一行一条, 行间发丝线 (圆角跟主面板同一个数) */
+.nx-auto__list {
+  margin-top: 14px;
+  border-radius: var(--clay-slab-radius, 10px);
+  background: var(--neox-bg-card);
+  box-shadow: 0 0 0 0.5px color-mix(in srgb, var(--neox-fg-primary) 9%, transparent), 0 1px 2px rgba(60, 45, 25, 0.04);
+  overflow: hidden;
+}
+.nx-auto__row {
+  display: grid;
+  grid-template-columns: 180px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 20px;
+  min-height: 64px;
+  padding: 10px 16px 10px 20px;
+  transition: background var(--neox-dur-fast, 120ms) var(--neox-ease-out);
+}
+.nx-auto__row + .nx-auto__row { border-top: 0.5px solid color-mix(in srgb, var(--neox-fg-primary) 8%, transparent); }
+.nx-auto__row:hover { background: color-mix(in srgb, var(--neox-fg-primary) 2.5%, transparent); }
+
+.nx-auto__when { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.nx-auto__rule { font-size: 14px; font-weight: 600; color: var(--neox-fg-primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
+.nx-auto__rule em {
+  margin-left: 6px;
+  padding: 1px 6px;
+  border-radius: 5px;
+  font-style: normal;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--neox-fg-secondary);
+  background: color-mix(in srgb, var(--neox-fg-primary) 6%, transparent);
+}
+.nx-auto__next { font-size: 12px; color: var(--clay-blue, #2f6bff); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.nx-auto__row.is-paused .nx-auto__next { color: var(--neox-fg-hint); }
+.nx-auto__row.is-paused .nx-auto__rule,
+.nx-auto__row.is-paused .nx-auto__what { color: var(--neox-fg-hint); }
+
+.nx-auto__main { min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.nx-auto__what { font-size: 13.5px; color: var(--neox-fg-primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.nx-auto__meta { display: flex; gap: 10px; font-size: 12px; color: var(--neox-fg-hint); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.nx-auto__meta > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.nx-auto__meta span + span::before { content: '·'; margin-right: 10px; }
+
+.nx-auto__acts { display: flex; align-items: center; gap: 4px; }
+.nx-auto__icon {
+  height: 28px;
+  min-width: 28px;
+  padding: 0 6px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--neox-fg-hint);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity var(--neox-dur-fast, 120ms) var(--neox-ease-out), background var(--neox-dur-fast, 120ms) var(--neox-ease-out);
+}
+.nx-auto__row:hover .nx-auto__icon,
+.nx-auto__icon:focus-visible,
+.nx-auto__icon.is-confirm { opacity: 1; }
+.nx-auto__icon:hover { background: color-mix(in srgb, var(--neox-fg-primary) 6%, transparent); color: var(--neox-fg-primary); }
+.nx-auto__del:hover,
+.nx-auto__del.is-confirm { color: #d4483b; }
+.nx-auto__del.is-confirm { background: color-mix(in srgb, #d4483b 10%, transparent); font-size: 12px; font-weight: 500; }
+.nx-auto__acts .nx-switch { margin-left: 8px; }
+
+/* 空态卡片: 与页头保持 28px 充足留白，不贴脸；主题自适应卡底与柔和描边 */
+.nx-auto__empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 28px;
+  padding: 52px 32px 48px;
+  border-radius: 16px;
+  background: var(--neox-bg-card);
+  box-shadow: 0 0 0 1px var(--neox-line-subtle), 0 2px 10px rgba(30, 45, 70, 0.04);
+  text-align: center;
+}
+.nx-auto__empty-ico {
+  width: 36px;
+  height: 36px;
+  margin-bottom: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  color: var(--neox-fg-primary);
+}
+.nx-auto__empty b {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--neox-fg-primary);
+}
+.nx-auto__empty-sub {
+  margin: 8px 0 0;
+  max-width: 440px;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--neox-fg-muted);
+}
+.nx-auto__examples {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 24px;
+}
+.nx-auto__examples button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 15px;
+  border: 0;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--neox-fg-primary) 4.5%, var(--neox-bg-card));
+  box-shadow: inset 0 0 0 1px var(--neox-line-soft);
+  font: inherit;
+  font-size: 13px;
+  color: var(--neox-fg-secondary);
+  cursor: pointer;
+  transition: background-color 140ms ease, box-shadow 140ms ease, color 140ms ease, transform 120ms ease;
+}
+.nx-auto__examples button svg { color: var(--neox-fg-hint); flex: none; transition: color 140ms ease; }
+.nx-auto__examples button:hover {
+  background: var(--neox-bg-card);
+  box-shadow: inset 0 0 0 1px var(--neox-line), 0 3px 10px rgba(30, 45, 70, 0.06);
+  color: var(--neox-fg-primary);
+  transform: translateY(-1px);
+}
+.nx-auto__examples button:hover svg { color: var(--clay-blue, #2f6bff); }
+@media (prefers-reduced-motion: reduce) { .nx-auto__examples button { transition: none; } }
+
+.nx-auto__feedback { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: 14px; font-size: 13px; color: var(--neox-fg-secondary); }

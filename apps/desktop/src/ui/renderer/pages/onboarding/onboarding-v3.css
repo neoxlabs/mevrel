@@ -1,0 +1,805 @@
+/* 首次引导 & 登录 v3 —— 极简大厂视觉系统（Apple / Linear / Codex 质感）
+ * 全主题联动（默认浅色 / 默认暗色 / 白玻璃 frost / 黑玻璃 obsidian），无卡通套盒、零多余装饰。 */
+
+.obv3 {
+  --ob-bg: #F8F8FA;
+  --ob-ambient: radial-gradient(64% 48% at 50% -6%, rgba(88, 101, 242, 0.055) 0%, transparent 72%);
+  --ob-fg: #111215;
+  --ob-muted: rgba(17, 18, 21, 0.58);
+  --ob-hint: rgba(17, 18, 21, 0.36);
+  --ob-card: #FFFFFF;
+  --ob-card-hover: #FFFFFF;
+  --ob-card-active: #FFFFFF;
+  --ob-border: rgba(17, 18, 21, 0.09);
+  --ob-border-hover: rgba(17, 18, 21, 0.18);
+  --ob-hairline: rgba(17, 18, 21, 0.065);
+  --ob-ring: rgba(17, 18, 21, 0.76);
+  --ob-ring-glow: 0 10px 28px -12px rgba(17, 18, 21, 0.14);
+  --ob-shadow: 0 1px 2px rgba(17, 18, 21, 0.04), 0 8px 24px -16px rgba(17, 18, 21, 0.12);
+  --ob-icon-accent: #5548F6;
+  --ob-primary-bg: #111215;
+  --ob-primary-fg: #FFFFFF;
+  --ob-primary-shadow: 0 1px 2px rgba(0, 0, 0, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  --ob-soft-bg: rgba(17, 18, 21, 0.045);
+  --ob-soft-hover: rgba(17, 18, 21, 0.08);
+  --ob-success: #16A34A;
+  --ob-accent: #111215;
+
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--ob-bg);
+  color: var(--ob-fg);
+  font-size: 14px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.obv3::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: var(--ob-ambient);
+  z-index: 0;
+}
+
+:root[data-theme="dark"] .obv3,
+:root[data-theme="midnight"] .obv3 {
+  --ob-bg: #111214;
+  --ob-ambient: radial-gradient(66% 52% at 50% -10%, rgba(255, 255, 255, 0.045) 0%, transparent 72%);
+  --ob-fg: #F4F4F6;
+  --ob-muted: rgba(244, 244, 246, 0.56);
+  --ob-hint: rgba(244, 244, 246, 0.42);
+  --ob-card: rgba(255, 255, 255, 0.032);
+  --ob-card-hover: rgba(255, 255, 255, 0.052);
+  --ob-card-active: rgba(255, 255, 255, 0.072);
+  --ob-border: rgba(255, 255, 255, 0.085);
+  --ob-border-hover: rgba(255, 255, 255, 0.18);
+  --ob-hairline: rgba(255, 255, 255, 0.075);
+  --ob-ring: rgba(255, 255, 255, 0.62);
+  --ob-ring-glow: 0 14px 36px -18px rgba(0, 0, 0, 0.65);
+  --ob-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.045), 0 12px 30px -18px rgba(0, 0, 0, 0.5);
+  --ob-icon-accent: #8B85FF;
+  --ob-primary-bg: #F4F4F6;
+  --ob-primary-fg: #111214;
+  --ob-primary-shadow: 0 1px 3px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  --ob-soft-bg: rgba(255, 255, 255, 0.06);
+  --ob-soft-hover: rgba(255, 255, 255, 0.11);
+  --ob-success: #4ADE80;
+  --ob-accent: #F4F4F6;
+}
+
+/* ── 白玻璃皮肤（跟主界面 glass-tint 实时同步） ── */
+html:root[data-theme-skin="frost"] .obv3 {
+  --ob-bg: var(--nx-glass-wash, linear-gradient(180deg, #eff2f6 0%, #e9edf3 100%));
+  --ob-ambient: radial-gradient(60% 42% at 50% 0%, rgba(255, 255, 255, 0.45) 0%, transparent 70%);
+  --ob-fg: #141821;
+  --ob-muted: rgba(20, 24, 33, 0.58);
+  --ob-hint: rgba(20, 24, 33, 0.42);
+  --ob-card: rgba(255, 255, 255, 0.56);
+  --ob-card-hover: rgba(255, 255, 255, 0.72);
+  --ob-card-active: rgba(255, 255, 255, 0.86);
+  --ob-border: rgba(20, 30, 52, 0.09);
+  --ob-border-hover: rgba(20, 30, 52, 0.18);
+  --ob-hairline: rgba(20, 30, 52, 0.075);
+  --ob-ring: rgba(20, 24, 33, 0.68);
+  --ob-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 12px 32px -18px rgba(24, 38, 66, 0.18);
+  --ob-ring-glow: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 14px 34px -16px rgba(20, 30, 52, 0.22);
+  --ob-primary-bg: #141821;
+  --ob-primary-fg: #FFFFFF;
+  --ob-soft-bg: rgba(255, 255, 255, 0.52);
+  --ob-soft-hover: rgba(255, 255, 255, 0.78);
+  --ob-accent: #141821;
+}
+
+html:root:is([data-theme-skin="frost"], [data-theme-skin="obsidian"]) .obv3 {
+  background: var(--ob-bg);
+  background-attachment: fixed;
+}
+
+/* ── 顶栏：极简克制，整条可拖拽，左侧自然让开 macOS 红绿灯 ── */
+.obv3-top {
+  position: relative;
+  z-index: 2;
+  flex: none;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  -webkit-app-region: drag;
+}
+
+.obv3-steps {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 12px;
+  letter-spacing: 0.01em;
+  color: var(--ob-hint);
+}
+
+.obv3-steps li {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  white-space: nowrap;
+  transition: color 0.18s ease;
+}
+
+.obv3-steps__bar {
+  display: inline-block;
+  width: 14px;
+  height: 2.5px;
+  border-radius: 999px;
+  background: var(--ob-border-hover);
+  transition: width 0.24s cubic-bezier(0.2, 0.8, 0.2, 1), background-color 0.2s ease;
+}
+
+.obv3-steps li.is-on {
+  color: var(--ob-fg);
+  font-weight: 500;
+}
+
+.obv3-steps li.is-on .obv3-steps__bar {
+  width: 24px;
+  background: var(--ob-fg);
+}
+
+.obv3-steps li.is-done {
+  color: var(--ob-muted);
+}
+
+.obv3-steps li.is-done .obv3-steps__bar {
+  background: var(--ob-muted);
+}
+
+.obv3-lang {
+  position: absolute;
+  right: 20px;
+  top: 0;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 12px;
+  color: var(--ob-hint);
+  -webkit-app-region: no-drag;
+}
+
+/* Windows 自绘标题栏三键（3 × 40px）避让 */
+:root[data-platform="win32"] .obv3-lang { right: calc(3 * 40px + 14px); }
+
+.obv3-lang button {
+  padding: 4px 5px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--ob-hint);
+  font: inherit;
+  cursor: pointer;
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.obv3-lang button:hover {
+  color: var(--ob-fg);
+}
+
+.obv3-lang button.is-on {
+  color: var(--ob-fg);
+  font-weight: 500;
+}
+
+.obv3-lang__sep {
+  opacity: 0.45;
+  user-select: none;
+}
+
+.obv3-lang .obv3-settings {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  margin-left: 8px;
+  padding: 0;
+  border-radius: 7px;
+  color: var(--ob-muted);
+}
+
+.obv3-lang .obv3-settings:hover {
+  color: var(--ob-fg);
+  background: var(--ob-soft-bg);
+}
+
+/* ── 主舞台：垂直居中，收窄版心，给足大厂留白 ── */
+.obv3-page {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  margin: 0 auto;
+  padding: 16px 32px 28px;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  overflow-y: auto;
+  animation: obv3-in 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@keyframes obv3-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+
+.obv3-modes-page {
+  align-items: center;
+  justify-content: center;
+}
+
+.obv3-stage {
+  width: 100%;
+  max-width: 760px;
+  margin: auto 0;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+/* ── 标题排版 ── */
+.obv3-head {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.obv3-head__brand {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 12px;
+}
+
+.obv3-head__mark-img {
+  width: 26px;
+  height: 26px;
+  object-fit: contain;
+}
+
+.obv3 h1 {
+  margin: 0 0 6px;
+  font-size: 25px;
+  line-height: 1.28;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.obv3-head p,
+.obv3-hero p {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--ob-muted);
+  letter-spacing: -0.005em;
+}
+
+/* ── 按钮系统（克制 10px 圆角，告别臃肿大药丸） ── */
+.obv3-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 22px;
+  border: 0;
+  border-radius: 10px;
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 500;
+  letter-spacing: -0.005em;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 0.12s ease, opacity 0.15s ease, background-color 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.obv3-btn:active { transform: scale(0.985); }
+.obv3-btn:focus-visible { outline: 2px solid var(--ob-ring); outline-offset: 2px; }
+
+.obv3-btn--primary {
+  min-width: 172px;
+  background: var(--ob-primary-bg);
+  color: var(--ob-primary-fg);
+  box-shadow: var(--ob-primary-shadow);
+}
+
+.obv3-btn--primary:hover { opacity: 0.9; }
+.obv3-btn--primary:hover .obv3-arrow { transform: translateX(2px); }
+.obv3-arrow { transition: transform 0.16s cubic-bezier(0.2, 0.8, 0.2, 1); }
+
+.obv3-btn--outline {
+  background: transparent;
+  color: var(--ob-fg);
+  border: 1px solid var(--ob-border);
+}
+
+.obv3-btn--outline:hover {
+  background: var(--ob-soft-bg);
+  border-color: var(--ob-border-hover);
+}
+
+.obv3-btn--subtle {
+  height: 30px;
+  padding: 0 13px;
+  border-radius: 8px;
+  font-size: 12.5px;
+  background: var(--ob-soft-bg);
+  color: var(--ob-fg);
+  border: 1px solid var(--ob-border);
+}
+
+.obv3-btn--subtle:hover {
+  background: var(--ob-soft-hover);
+  border-color: var(--ob-border-hover);
+}
+
+.obv3-btn--subtle:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.obv3-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ob-fg);
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-color: var(--ob-border-hover);
+  text-underline-offset: 3px;
+}
+
+.obv3-link:hover {
+  text-decoration-color: var(--ob-fg);
+}
+
+/* ── Step 1 登录 & LoginPage 共享 ── */
+.obv3-login-page {
+  max-width: none;
+  padding-bottom: 20px;
+}
+
+.obv3-hero {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  max-width: 380px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.obv3-hero__brand {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+
+.obv3-hero__mark-img {
+  width: 52px;
+  height: 52px;
+  object-fit: contain;
+}
+
+.obv3-hero h1 {
+  font-size: 28px;
+  letter-spacing: -0.03em;
+  margin-bottom: 6px;
+}
+
+.obv3-login {
+  width: 100%;
+  max-width: 288px;
+  margin-top: 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.obv3-login__btn {
+  width: 100%;
+  height: 42px;
+}
+
+.obv3-login__note {
+  margin-top: 10px;
+  font-size: 12px;
+  color: var(--ob-hint);
+  line-height: 1.5;
+}
+
+.obv3-login__note.is-error { color: #E5484D; }
+
+.obv3-login__wait {
+  height: 42px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  color: var(--ob-muted);
+}
+
+.obv3-login__spin {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 1.5px solid var(--ob-border);
+  border-top-color: var(--ob-fg);
+  animation: obv3-spin 0.75s linear infinite;
+}
+
+@keyframes obv3-spin { to { transform: rotate(360deg); } }
+
+.obv3-divider {
+  width: 100%;
+  max-width: 288px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 18px 0 14px;
+  font-size: 11.5px;
+  color: var(--ob-hint);
+}
+
+.obv3-divider::before,
+.obv3-divider::after {
+  content: "";
+  flex: 1;
+  height: 0.5px;
+  background: var(--ob-hairline);
+}
+
+.obv3-byok-btn {
+  width: 100%;
+  max-width: 288px;
+  height: 40px;
+  font-size: 13px;
+  color: var(--ob-muted);
+}
+
+.obv3-byok-btn:hover {
+  color: var(--ob-fg);
+}
+
+.obv3-terms {
+  flex: none;
+  margin-top: 12px;
+  text-align: center;
+  font-size: 11.5px;
+  color: var(--ob-hint);
+}
+
+.obv3-terms a {
+  color: var(--ob-muted);
+  text-decoration: none;
+}
+
+.obv3-terms a:hover {
+  color: var(--ob-fg);
+}
+
+/* ── Step 2 模式选择卡（单层通透玻璃，无套盒、无 3D 泥塑） ── */
+.obv3-modes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  width: 100%;
+}
+
+.obv3-modes--1 {
+  grid-template-columns: minmax(0, 360px);
+  justify-content: center;
+}
+
+.obv3-modes--2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-width: 540px;
+  margin: 0 auto;
+}
+
+.obv3-modes--4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.obv3-modes[hidden] { display: none; }
+
+.obv3-card {
+  position: relative;
+  border: 1px solid var(--ob-border);
+  border-radius: 14px;
+  background: var(--ob-card);
+  box-shadow: var(--ob-shadow);
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+button.obv3-card {
+  cursor: pointer;
+  transition: background-color 0.16s ease, border-color 0.16s ease, box-shadow 0.18s ease;
+}
+
+button.obv3-card:hover {
+  background: var(--ob-card-hover);
+  border-color: var(--ob-border-hover);
+}
+
+button.obv3-card:focus-visible {
+  outline: 2px solid var(--ob-ring);
+  outline-offset: 2px;
+}
+
+.obv3-card.is-on {
+  background: var(--ob-card-active);
+  border-color: var(--ob-ring);
+  box-shadow: 0 0 0 0.5px var(--ob-ring), var(--ob-ring-glow);
+}
+
+.obv3-mode {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 184px;
+  padding: 20px 20px 16px;
+  animation: obv3-rise 320ms cubic-bezier(0.2, 0.85, 0.25, 1) both;
+  animation-delay: calc(var(--i, 0) * 45ms);
+}
+
+@keyframes obv3-rise {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+
+.obv3-mode__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+/* 图标直接悬浮在卡片表面，无任何衬底盒，主墨色精绘线稿 */
+.obv3-mode__icon {
+  color: var(--ob-fg);
+  opacity: 0.78;
+  transition: opacity 0.16s ease;
+}
+
+.obv3-mode:hover .obv3-mode__icon,
+.obv3-mode.is-on .obv3-mode__icon {
+  opacity: 1;
+}
+
+.obv3-mode .obv3-icon-accent {
+  stroke: currentColor;
+  transition: stroke 0.16s ease;
+}
+
+.obv3-mode.is-on .obv3-icon-accent {
+  stroke: var(--ob-icon-accent);
+}
+
+.obv3-radio {
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 1.25px solid var(--ob-border-hover);
+  color: var(--ob-primary-fg);
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.obv3-radio.is-on {
+  background: var(--ob-primary-bg);
+  border-color: var(--ob-primary-bg);
+}
+
+.obv3-mode__body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.obv3-mode__title {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  margin-bottom: 7px;
+}
+
+.obv3-mode__title b {
+  font-size: 15.5px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  color: var(--ob-fg);
+}
+
+.obv3-mode__tag {
+  font-size: 11.5px;
+  font-weight: 400;
+  color: var(--ob-hint);
+  letter-spacing: 0.01em;
+}
+
+.obv3-mode__desc {
+  margin: 0;
+  font-size: 12.75px;
+  line-height: 1.55;
+  color: var(--ob-muted);
+}
+
+.obv3-mode__desc + .obv3-mode__desc {
+  margin-top: 2px;
+}
+
+.obv3-mode__meta {
+  margin-top: 16px;
+  padding-top: 11px;
+  border-top: 0.5px solid var(--ob-hairline);
+  font-size: 11px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  letter-spacing: 0.01em;
+  color: var(--ob-hint);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ── 产品线专属能力卡 (V-6) ── */
+.obv3-intro {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  width: 100%;
+}
+
+.obv3-intro__card {
+  display: flex;
+  flex-direction: column;
+  padding: 18px 18px 16px;
+  animation: obv3-rise 320ms cubic-bezier(0.2, 0.85, 0.25, 1) both;
+  animation-delay: calc(var(--i, 0) * 40ms);
+}
+
+.obv3-intro__text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  color: var(--ob-muted);
+  font-size: 12.75px;
+  line-height: 1.5;
+}
+
+.obv3-intro__text b {
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--ob-fg);
+  letter-spacing: -0.01em;
+}
+
+/* ── 迁移条：安静低调的工具条，与卡片严格等宽，零彩色底框图标 ── */
+.obv3-migrate {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 12px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  border: 1px solid var(--ob-hairline);
+  background: var(--ob-soft-bg);
+  transition: border-color 0.16s ease, background-color 0.16s ease;
+}
+
+.obv3-migrate__icon {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ob-muted);
+}
+
+.obv3-migrate.is-done .obv3-migrate__icon {
+  color: var(--ob-success);
+}
+
+.obv3-migrate__text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  font-size: 12.75px;
+}
+
+.obv3-migrate__text b {
+  font-weight: 500;
+  color: var(--ob-fg);
+}
+
+.obv3-migrate__text span {
+  color: var(--ob-muted);
+}
+
+/* ── 底部行动区：居中聚焦，跟卡片形成稳定黄金三角 ── */
+.obv3-actions {
+  margin-top: 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.obv3-shortcut {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11.5px;
+  color: var(--ob-hint);
+  user-select: none;
+}
+
+.obv3-shortcut kbd {
+  display: inline-grid;
+  place-items: center;
+  min-width: 18px;
+  height: 17px;
+  padding: 0 4px;
+  border-radius: 4px;
+  border: 0.5px solid var(--ob-border-hover);
+  background: var(--ob-soft-bg);
+  font-family: inherit;
+  font-size: 10.5px;
+  line-height: 1;
+  color: var(--ob-muted);
+}
+
+/* ── 窄窗口响应式适配 ── */
+@media (max-width: 780px) {
+  .obv3-page { padding: 12px 20px 24px; }
+  .obv3-modes,
+  .obv3-modes--2,
+  .obv3-modes--4,
+  .obv3-intro {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 460px;
+    margin: 0 auto;
+    gap: 10px;
+  }
+  .obv3-mode {
+    min-height: auto;
+    padding: 16px 18px;
+  }
+  .obv3-mode__top { margin-bottom: 10px; }
+  .obv3-mode__meta { margin-top: 12px; padding-top: 8px; }
+  .obv3-migrate { max-width: 460px; margin: 10px auto 0; width: 100%; box-sizing: border-box; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .obv3-page,
+  .obv3-mode,
+  .obv3-intro__card { animation: none; }
+}

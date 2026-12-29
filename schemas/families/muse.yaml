@@ -1,0 +1,29 @@
+# Meta Muse 家族能力声明
+#
+# 2026-11-18 新增 (Muse Wonder 2026-10-12 发布)。
+# 思考参数形态未核实, 所以 thinking / reasoning_effort 都按"不支持"声明 ——
+# 宁可少给能力, 也不要发出上游不认的字段 (400)。实测确认后再改这里和 model yaml。
+
+id: muse
+display_name: Meta Muse
+
+aliases:
+  - muse
+  - meta
+
+capabilities:
+  thinking:
+    native: false
+  reasoning_effort:
+    supported: false
+  vision: true
+  parallel_tool_use: true
+  prompt_cache: true
+  structured_output: false
+  tool_use_shape: openai-function
+
+markdown_constraint: light
+supplement_key: generic_parallel
+
+fast_patterns:
+  - /spark/i

@@ -1,0 +1,46 @@
+# 智谱 GLM-5.4
+#
+# 2026-11-23 发布 (Loop Transformer, GLM-5 基座续训), 2026-12-02 开放 API, 价格同 5.3。
+# 官方迁移文档 docs.bigmodel.cn/cn/guide/start/migrate-to-glm-new (2026-12-11 核对):
+#   · 思考强制开启, 发 thinking:{type:disabled} 直接报错 —— 不给 off 档。
+#   · reasoning_effort: low (轻度) / high (增强) / max (深度, 默认)。
+#   · clear_thinking 默认 false (保留式思考), 旧模型默认 true。
+#   · 原生多模态: 文本 / 图片 / 视频 / 文件。1M 上下文 / 128K 输出。
+#   · 默认档我们取 high 不取官方的 max: max 一轮动辄几万思考 token, Agent 多轮跑下来又慢又贵。
+#   · 「关思考」请求 (side-agent 起标题 / 摘要) 由 GLM provider 换成最低档 low, 见 lightestEffortWhenNoOff。
+id: glm-5.4
+display_name: GLM-5.4
+family: glm
+released: 2026-11
+availability: ga
+
+context_window: 1000000
+max_output_tokens: 128000
+
+upstream_slugs:
+  prov_openrouter: z-ai/glm-5.4
+
+capabilities:
+  vision: true
+  tool_use: true
+  reasoning_blocks: true
+  thinking:
+    supported: true
+    field: thinking
+    default_level: high
+  reasoning_effort:
+    supported: true
+    default: high
+  prompt_cache:
+    supported: false
+
+effort_map:
+  low:  { thinking: { type: enabled }, reasoning_effort: low }
+  high: { thinking: { type: enabled }, reasoning_effort: high }
+  max:  { thinking: { type: enabled }, reasoning_effort: max }
+
+pricing:
+  input_per_mtok: 1.40
+  cached_input_per_mtok: 0.26
+  output_per_mtok: 4.40
+  currency: USD

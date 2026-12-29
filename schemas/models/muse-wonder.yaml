@@ -1,0 +1,36 @@
+# Meta Muse Wonder
+#
+# 官方规格 (2026-10-12 发布, 2026-11-18 核对):
+#   · 上下文 1M token; 输入支持文本 / 图像 / 视频 / 音频。
+#   · 定价 输入 $4 / 缓存输入 $0.20 / 输出 $20 每百万 token。
+#   · Muse Wonder Full 能力更强但只走 Muse Code 订阅, 不开放 API, 因此不登记。
+#   · 思考参数: Meta Model API 的 reasoning 字段形态本次未核实 —— 不声明 thinking,
+#     避免发出上游不认的字段 (400)。界面上不出思考开关, 实测确认后在这里补 effort_map。
+id: muse-wonder
+display_name: Muse Wonder
+family: muse
+vendor: Meta
+released: 2026-10-12
+availability: ga
+
+context_window: 1048576
+max_output_tokens: 128000
+
+upstream_slugs:
+  prov_openrouter: meta/muse-wonder
+
+capabilities:
+  vision: true
+  tool_use: true
+  reasoning_blocks: true
+  thinking:
+    supported: false
+  prompt_cache:
+    supported: true
+    type: openai-prompt-cache
+
+pricing:
+  input_per_mtok: 4.00
+  cached_input_per_mtok: 0.20
+  output_per_mtok: 20.00
+  currency: USD

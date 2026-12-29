@@ -1,0 +1,42 @@
+# Grok 4.6
+#
+# 官方规格 (2026-08 发布, 2026-12-28 核对):
+#   · 上下文 500K token，支持文本 + 图像输入与工具调用。
+#   · reasoning_effort 四档 low / medium / high / xhigh，默认 high。
+#   · 定价: 输入 $2 / 缓存读 $0.30 / 输出 $6 每百万 token。
+id: grok-4.6
+display_name: Grok 4.6
+family: xai
+released: 2026-08
+availability: ga
+
+context_window: 500000
+max_output_tokens: 32000
+
+upstream_slugs:
+  prov_openrouter: x-ai/grok-4.6
+
+capabilities:
+  vision: true
+  tool_use: true
+  reasoning_blocks: true
+  reasoning_effort:
+    supported: true
+    field: reasoning_effort
+    values: [low, medium, high, xhigh]
+    default: high
+  prompt_cache:
+    supported: true
+    type: openai-prompt-cache
+
+effort_map:
+  low:    { reasoning_effort: low }
+  medium: { reasoning_effort: medium }
+  high:   { reasoning_effort: high }
+  xhigh:  { reasoning_effort: xhigh }
+
+pricing:
+  input_per_mtok: 2.00
+  cached_input_per_mtok: 0.30
+  output_per_mtok: 6.00
+  currency: USD

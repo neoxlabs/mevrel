@@ -1,0 +1,26 @@
+{
+  "name": "@mevrel/harness",
+  "version": "0.1.0",
+  "description": "Swappable Agent Harness protocol, registry, and external runtime adapters (Pi, OpenCode, legacy ChatEngine) for Mevrel",
+  "type": "module",
+  "private": true,
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc --project tsconfig.build.json",
+    "clean": "rm -rf dist"
+  },
+  "license": "AGPL-3.0-only",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/neoxlabs/mevrel.git",
+    "directory": "packages/harness"
+  },
+  "homepage": "https://github.com/neoxlabs/mevrel"
+}

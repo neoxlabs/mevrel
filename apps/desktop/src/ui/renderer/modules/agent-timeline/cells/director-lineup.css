@@ -1,0 +1,171 @@
+/* Director 建议阵容卡: 只读共享卡片 token (--atl-card-*), 浅陶 / 黑玻璃同一套结构; 动效只动 transform / opacity */
+
+.nx-dl {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 260px;
+  max-width: min(100%, 460px);
+  padding: 10px 12px;
+  border-radius: var(--atl-card-radius, 11px);
+  /* 11-29 跟时间线里其它卡同一套玻璃 (变量在 timeline-polish.css G-01; 时间线外退回原来的实底) */
+  background: var(--tl-glass-bg, var(--atl-card-bg, var(--neox-bg-elevated, #fff)));
+  border: 0;
+  box-shadow: inset 0 0 0 0.5px var(--tl-glass-edge, var(--atl-card-border, rgba(15, 23, 42, 0.1))), inset 0 1px 0 var(--tl-glass-hi, transparent), var(--tl-glass-shadow, 0 6px 18px -10px rgba(0, 0, 0, 0.12));
+  font-size: 13px;
+  color: var(--neox-fg-primary);
+  animation: nx-dl-in 0.26s cubic-bezier(0.2, 0.9, 0.3, 1.12);
+}
+@keyframes nx-dl-in { from { opacity: 0; transform: translateY(4px) scale(0.985); } }
+
+.nx-dl-hd { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.nx-dl-size {
+  flex: none;
+  height: 18px;
+  padding: 0 7px;
+  border-radius: 9px;
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--neox-fg-secondary);
+  background: var(--neox-bg-subtle, rgba(127, 127, 127, 0.1));
+}
+.nx-dl[data-size='large'] .nx-dl-size { color: var(--neox-accent, #c2662d); background: color-mix(in srgb, var(--neox-accent, #c2662d) 12%, transparent); }
+.nx-dl-task { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--neox-fg-secondary); }
+
+.nx-dl-rows { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+.nx-dl-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 28px;
+  padding: 0 6px;
+  border-radius: 7px;
+  animation: nx-dl-row 0.24s cubic-bezier(0.2, 0.9, 0.3, 1.12) backwards;
+  transition: background-color 0.15s ease;
+}
+.nx-dl-row:hover { background: var(--neox-bg-hover, rgba(127, 127, 127, 0.07)); }
+@keyframes nx-dl-row { from { opacity: 0; transform: translateX(-4px); } }
+.nx-dl-row.is-review { margin-top: 4px; position: relative; }
+.nx-dl-row.is-review::before {
+  content: '';
+  position: absolute;
+  left: 6px;
+  right: 6px;
+  top: -3px;
+  height: 1px;
+  background: var(--atl-card-border, rgba(15, 23, 42, 0.08));
+}
+.nx-dl-role { flex: none; width: 36px; font-size: 12px; color: var(--neox-fg-hint); }
+.nx-dl-logo { width: 18px; height: 18px; object-fit: contain; }
+[data-theme='dark'] img.nx-dl-logo[data-hub-logo='pi'], [data-theme='dark'] img.nx-dl-logo[data-hub-logo='opencode'], [data-theme='dark'] img.nx-dl-logo[data-hub-logo='kimi_code'] { filter: invert(1); }
+.nx-dl-logo.is-blank { display: inline-block; border-radius: 5px; background: var(--neox-bg-subtle, rgba(127, 127, 127, 0.15)); }
+.nx-dl-who { font-weight: 500; white-space: nowrap; }
+.nx-dl-pin { color: var(--neox-fg-hint); }
+.nx-dl-why { display: inline-grid; place-items: center; color: var(--neox-fg-hint); opacity: 0; transition: opacity 0.15s ease; cursor: help; }
+.nx-dl-row:hover .nx-dl-why { opacity: 1; }
+
+/* 计划卡: 每行末尾的状态 (点 · 字 · 用时), 状态切换只淡入 (组件里按状态做 key, 换状态 = 重挂) */
+.nx-dl-st { margin-left: auto; padding-left: 12px; display: inline-flex; align-items: center; gap: 5px; font-size: 12px; color: var(--neox-fg-secondary); animation: nx-dl-fade 0.24s cubic-bezier(0.2, 0.9, 0.3, 1.12) backwards; }
+@keyframes nx-dl-fade { from { opacity: 0; } }
+.nx-dl-st > i { width: 6px; height: 6px; border-radius: 50%; background: var(--neox-fg-hint); }
+.nx-dl-st > em { font-style: normal; color: var(--neox-fg-hint); font-variant-numeric: tabular-nums; }
+.nx-dl-st.is-run > i { background: #3b82f6; animation: nx-dl-pulse 1.2s ease-in-out infinite; }
+.nx-dl-st.is-ok > i { background: #3f9b5a; }
+.nx-dl-st.is-warn > i { background: #d08a2a; }
+.nx-dl-st.is-bad { color: #d0533f; }
+.nx-dl-st.is-bad > i { background: #d0533f; }
+.nx-dl-st.is-wait { color: var(--neox-fg-hint); }
+@keyframes nx-dl-pulse { 50% { opacity: 0.35; transform: scale(0.8); } }
+
+/* E-08 改计划: 新加 / 换了人的行左侧一道强调色, 去掉的列一行删除线; 旧版收成一行 */
+.nx-dl-rev { flex: none; height: 18px; padding: 0 7px; border-radius: 9px; font-size: 12px; line-height: 18px; color: var(--neox-accent, #c2662d); background: color-mix(in srgb, var(--neox-accent, #c2662d) 12%, transparent); animation: nx-dl-in 0.26s cubic-bezier(0.2, 0.9, 0.3, 1.12); }
+.nx-dl-row.is-added, .nx-dl-row.is-changed { position: relative; }
+.nx-dl-row.is-added::after, .nx-dl-row.is-changed::after { content: ''; position: absolute; left: 0; top: 6px; bottom: 6px; width: 2px; border-radius: 1px; background: var(--neox-accent, #c2662d); transform-origin: center; animation: nx-dl-mark 0.4s cubic-bezier(0.2, 0.9, 0.3, 1.2) both; }
+.nx-dl-row.is-changed::after { background: #d08a2a; }
+@keyframes nx-dl-mark { from { transform: scaleY(0); opacity: 0; } }
+.nx-dl-removed { font-size: 12px; color: var(--neox-fg-hint); padding: 0 6px; text-decoration: line-through; }
+.nx-dl.is-old { flex-direction: row; align-items: center; gap: 8px; padding: 6px 10px; min-width: 0; opacity: 0.7; box-shadow: none; animation: none; }
+.nx-dl.is-old .nx-dl-size { color: var(--neox-fg-hint); }
+.nx-dl-down { flex: none; color: var(--neox-fg-hint); font-size: 12px; }
+
+/* E-09 结束的一行: 悬停出「重跑 / 换人」; 换人展开一排可选的 */
+.nx-dl-acts { flex: none; display: inline-flex; gap: 4px; margin-left: 6px; opacity: 0; transform: translateX(3px); transition: opacity 0.15s ease, transform 0.15s ease; }
+.nx-dl-row:hover .nx-dl-acts, .nx-dl-acts:focus-within { opacity: 1; transform: none; }
+.nx-dl-mini { height: 20px; padding: 0 7px; border: 0; border-radius: 5px; font: inherit; font-size: 12px; color: var(--neox-fg-secondary); background: var(--neox-bg-subtle, rgba(127, 127, 127, 0.1)); cursor: pointer; transition: transform 0.12s ease; }
+.nx-dl-mini:active { transform: scale(0.96); }
+.nx-dl-mini[aria-expanded='true'] { color: var(--neox-fg-primary); }
+.nx-dl-swap { display: flex; flex-wrap: wrap; gap: 6px; padding: 2px 6px 6px 50px; animation: nx-dl-in 0.22s cubic-bezier(0.2, 0.9, 0.3, 1.12); }
+.nx-dl-swap .nx-dl-chip { border: 0; font: inherit; font-size: 12.5px; color: var(--neox-fg-primary); cursor: pointer; transition: transform 0.12s ease; }
+.nx-dl-swap .nx-dl-chip:hover { background: var(--neox-bg-hover, rgba(127, 127, 127, 0.14)); }
+.nx-dl-swap .nx-dl-chip:active { transform: scale(0.97); }
+
+.nx-dl-quota { margin-left: auto; flex: none; width: 44px; height: 5px; border-radius: 3px; display: flex; overflow: hidden; background: rgba(127, 127, 127, 0.12); }
+.nx-dl-quota i { height: 100%; transform-origin: left; animation: nx-rv-grow 0.45s cubic-bezier(0.2, 0.9, 0.3, 1) backwards; }
+.nx-dl-quota i.is-used { background: rgba(127, 127, 127, 0.5); }
+.nx-dl-quota i.is-est { background: #d08a2a; animation-delay: 0.12s; }
+
+/* 审查卡 */
+.nx-rv-bar { flex: 1; min-width: 40px; max-width: 120px; height: 5px; display: flex; border-radius: 3px; overflow: hidden; background: rgba(127, 127, 127, 0.12); }
+.nx-rv-bar i { height: 100%; transform-origin: left; animation: nx-rv-grow 0.45s cubic-bezier(0.2, 0.9, 0.3, 1) backwards; }
+.nx-rv-bar i.is-high { background: #d0533f; }
+.nx-rv-bar i.is-medium { background: #d08a2a; }
+.nx-rv-bar i.is-low { background: rgba(127, 127, 127, 0.45); }
+@keyframes nx-rv-grow { from { transform: scaleX(0); } }
+.nx-rv-verdict { flex: none; font-size: 12px; font-weight: 500; }
+.nx-rv.is-pass .nx-rv-verdict { color: #3f9b5a; }
+.nx-rv.is-rework .nx-rv-verdict { color: #d08a2a; }
+.nx-rv.is-escalate .nx-rv-verdict { color: #d0533f; }
+.nx-rv-row { height: auto; min-height: 26px; }
+.nx-rv-lv { flex: none; width: 22px; height: 18px; border-radius: 5px; display: grid; place-items: center; font-size: 11px; font-weight: 600; }
+.nx-rv-lv.is-high { color: #d0533f; background: rgba(208, 83, 63, 0.12); }
+.nx-rv-lv.is-medium { color: #b8761f; background: rgba(208, 138, 42, 0.13); }
+.nx-rv-lv.is-low { color: var(--neox-fg-hint); background: rgba(127, 127, 127, 0.1); }
+.nx-rv-file { flex: none; max-width: 160px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; border: 0; padding: 0; background: none; font: inherit; font-size: 12px; font-family: var(--neox-font-mono, ui-monospace, monospace); color: var(--neox-fg-secondary); cursor: pointer; }
+.nx-rv-file:hover { text-decoration: underline; }
+.nx-rv-text { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--neox-fg-primary); }
+
+/* 合并卡: 预演空心点, 真合实心点 */
+.nx-mg-dot { margin-left: 0; padding-left: 0; }
+.nx-mg.is-predict .nx-dl-st.nx-mg-dot > i { background: none; border: 1.5px solid currentColor; width: 5px; height: 5px; }
+.nx-mg.is-predict .nx-mg-dot.is-ok { color: #3f9b5a; }
+.nx-mg.is-predict .nx-mg-dot.is-bad { color: #d0533f; }
+.nx-mg.is-predict .nx-mg-dot.is-idle { color: var(--neox-fg-hint); }
+.nx-mg-bar { flex: 1; min-width: 30px; height: 4px; border-radius: 2px; background: rgba(127, 127, 127, 0.12); overflow: hidden; }
+.nx-mg-bar i { display: block; height: 100%; background: var(--neox-fg-secondary); transform-origin: left; transition: transform 0.45s cubic-bezier(0.2, 0.9, 0.3, 1); animation: nx-rv-grow 0.45s cubic-bezier(0.2, 0.9, 0.3, 1) backwards; }
+.nx-mg-state { flex: none; font-size: 12px; color: var(--neox-fg-hint); animation: nx-dl-fade 0.24s cubic-bezier(0.2, 0.9, 0.3, 1.12) backwards; }
+.nx-mg-state.is-ok { color: #3f9b5a; }
+.nx-mg-state.is-bad, .nx-mg-conf { color: #d0533f; }
+.nx-mg-conf { flex: none; max-width: 180px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; font-family: var(--neox-font-mono, ui-monospace, monospace); }
+
+.nx-dl-self, .nx-dl-miss { font-size: 12px; color: var(--neox-fg-hint); padding: 0 6px; }
+.nx-dl-avail { display: flex; flex-wrap: wrap; gap: 6px; }
+.nx-dl-chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  height: 26px; padding: 0 10px 0 6px; border-radius: 13px;
+  background: var(--neox-bg-subtle, rgba(127, 127, 127, 0.08));
+  font-size: 12.5px;
+}
+.nx-dl-chip .nx-dl-logo { width: 16px; height: 16px; }
+
+.nx-dl-act { display: flex; align-items: center; gap: 6px; padding-top: 2px; }
+.nx-dl-btn {
+  height: 26px; padding: 0 12px; border-radius: 8px; border: 0; cursor: pointer;
+  font-size: 12.5px; font-weight: 500;
+  color: var(--neox-fg-primary);
+  background: var(--neox-bg-subtle, rgba(127, 127, 127, 0.1));
+  transition: transform 0.12s ease, opacity 0.12s ease;
+}
+.nx-dl-btn:hover { opacity: 0.85; }
+.nx-dl-btn:active { transform: scale(0.97); }
+.nx-dl-btn.is-pri { color: var(--neox-bg-base, #fff); background: var(--neox-fg-primary, #2f2b26); }
+.nx-dl-done { font-size: 12px; color: var(--neox-fg-hint); animation: nx-dl-in 0.22s cubic-bezier(0.2, 0.9, 0.3, 1.12); }
+
+/* 减少动效 (系统设置 / 动效档 off): 进场、长条、状态淡入、跑动呼吸全关, 直接落终态 */
+@media (prefers-reduced-motion: reduce) {
+  :root :is(.nx-dl, .nx-dl-row, .nx-dl-st, .nx-dl-st.is-run > i, .nx-dl-rev, .nx-dl-swap, .nx-dl-done, .nx-dl-acts, .nx-dl-why, .nx-dl-quota i,.nx-rv-bar i, .nx-mg-bar i, .nx-mg-state) { animation: none; transition: none; }
+  :root :is(.nx-dl-row.is-added, .nx-dl-row.is-changed)::after { animation: none; }
+}
+:root[data-motion='off'] :is(.nx-dl, .nx-dl-row, .nx-dl-st, .nx-dl-st.is-run > i, .nx-dl-rev, .nx-dl-swap, .nx-dl-done, .nx-dl-acts, .nx-dl-why, .nx-dl-quota i,.nx-rv-bar i, .nx-mg-bar i, .nx-mg-state) { animation: none; transition: none; }
+:root[data-motion='off'] :is(.nx-dl-row.is-added, .nx-dl-row.is-changed)::after { animation: none; }
+/* 同一家多个账号: 名字后面一个淡 ×N */
+.nx-dl-n { margin-left: 2px; font-style: normal; font-size: 11.5px; color: var(--neox-fg-hint); font-variant-numeric: tabular-nums; }

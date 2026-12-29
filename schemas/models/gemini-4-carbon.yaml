@@ -1,0 +1,46 @@
+# Gemini 4 Carbon
+#
+# 官方规格 (2026-10-29 限量预览 / 2026-11-10 开放付费 API, 2026-11-18 核对):
+#   · Gemini 4 家族最强档, 主攻长链路智能体 / 复杂编程 / 科研推理 / 网络安全。
+#   · 上下文 1,048,576 token; 常规输出上限 65,536, Long Decode 模式拉到 1,048,576。
+#   · 思考三档 low / medium(默认) / high —— 注意比 Neon/Hydrogen 少一档, 没有 xhigh。
+#     官方文档明确: Carbon 每轮思考 token 比 Argon 多, 思考按输出价计费, 长任务成本偏高。
+#   · **不支持显式缓存** (没法指定缓存哪段), 只有 Google 后台的隐式缓存。
+#   · 定价 (限时价至 2026-11-30): 输入 $2 / 输出 $10 / 缓存 $0.10 每百万 token;
+#     2026-12-01 起翻倍为 $4 / $20 / $0.20, 官方没有给早期用户锁价。
+#   · 无免费档 (官方: "Gemini 4 Carbon 不在免费层提供")。
+id: gemini-4-carbon
+display_name: Gemini 4 Carbon
+family: gemini
+released: 2026-11-10
+availability: ga
+
+context_window: 1048576
+max_output_tokens: 65536
+
+upstream_slugs:
+  prov_openrouter: google/gemini-4-carbon
+
+capabilities:
+  vision: true
+  tool_use: true
+  reasoning_blocks: true
+  thinking:
+    supported: true
+    field: thinking_config
+    default_level: medium
+  # 显式缓存不可用, 只有隐式缓存 —— 不声明 prompt_cache, 免得界面给出缓存断点开关。
+  prompt_cache:
+    supported: false
+  search_grounding_supported: true
+
+effort_map:
+  low:    { thinking_config: { thinking_level: low } }
+  medium: { thinking_config: { thinking_level: medium } }
+  high:   { thinking_config: { thinking_level: high } }
+
+pricing:
+  input_per_mtok: 2.00
+  cached_input_per_mtok: 0.10
+  output_per_mtok: 10.00
+  currency: USD

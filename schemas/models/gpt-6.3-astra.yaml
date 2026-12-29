@@ -1,0 +1,47 @@
+# GPT-6.3 Astra
+#
+# 官方规格 (2026-12-11 发布, 2026-12-28 核对):
+#   · OpenAI 当前旗舰模型: 原生音频/视频/图像感知、复杂编码与持久化 Agent 执行。
+#   · 上下文 1.05M token (≤272K 标准费率, >272K 长文本加价) / 最大输出 128K token。
+#   · 定价: 输入 $8 / 缓存输入 $0.40 / 输出 $40 每百万 token。
+#   · reasoning_effort 五档 low/medium/high/xhigh/max, 默认 high。
+id: gpt-6.3-astra
+display_name: GPT-6.3 Astra
+family: openai
+released: 2026-12-11
+availability: ga
+
+context_window: 1050000
+max_output_tokens: 128000
+
+upstream_slugs:
+  prov_openrouter: openai/gpt-6.3-astra
+  prov_openai_direct: gpt-6.3-astra
+
+capabilities:
+  vision: true
+  tool_use: true
+  reasoning_blocks: true
+  reasoning_effort:
+    supported: true
+    field: reasoning_effort
+    values: [low, medium, high, xhigh, max]
+    default: high
+  prompt_cache:
+    supported: true
+    type: openai-prompt-cache
+    key_field: prompt_cache_key
+  uses_max_completion_tokens: true
+
+effort_map:
+  low:    { reasoning_effort: low }
+  medium: { reasoning_effort: medium }
+  high:   { reasoning_effort: high }
+  xhigh:  { reasoning_effort: xhigh }
+  max:    { reasoning_effort: max }
+
+pricing:
+  input_per_mtok: 8.00
+  cached_input_per_mtok: 0.40
+  output_per_mtok: 40.00
+  currency: USD

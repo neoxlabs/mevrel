@@ -1,0 +1,135 @@
+/* 时间线打磨 11-27 (内部设计文档)
+ *
+ * 这一轮的修补集中放这里, 不再往 2.6 万行的 agent-timeline.css 末尾堆: 每条写清对应清单里哪一项。
+ * 浅陶 / 黑玻璃共用, 颜色一律按前景色混 (两个皮肤都不用另配)。不加强制标记, 选择器带 html:root 前缀压过皮肤层。 */
+
+/* ── S-01 / S-02 思考框: 上下被切时才渐隐, 滚动条悬停才露 ─────────────────────────────
+ * 类由 ThinkingView 按真实滚动位置挂 (syncThinkingClip)。渐隐用 mask, 不画底色渐变 —— 两个皮肤底色不同也不用配。 */
+html:root .neox-shell .agent-timeline .atl-thinking {
+  --tl-think-fade-top: 0px;
+  --tl-think-fade-bottom: 0px;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 var(--tl-think-fade-top), #000 calc(100% - var(--tl-think-fade-bottom)), transparent 100%);
+          mask-image: linear-gradient(to bottom, transparent 0, #000 var(--tl-think-fade-top), #000 calc(100% - var(--tl-think-fade-bottom)), transparent 100%);
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
+  /* 不加 overscroll-behavior: contain —— 滚时间线时鼠标正好路过思考框, 外层会被卡住不动 */
+}
+html:root .neox-shell .agent-timeline .atl-thinking.is-clip-top { --tl-think-fade-top: 28px; }
+html:root .neox-shell .agent-timeline .atl-thinking.is-clip-bottom { --tl-think-fade-bottom: 22px; }
+html:root .neox-shell .agent-timeline .atl-thinking:hover {
+  scrollbar-color: color-mix(in srgb, var(--neox-fg-primary, #2b2620) 20%, transparent) transparent;
+}
+
+html:root:root[data-theme] .neox-shell .agent-timeline .markdown-content.atl-msg__md ul.md-list {
+  padding-left: 22px;
+}
+html:root:root[data-theme] .neox-shell .agent-timeline .markdown-content.atl-msg__md ul.md-list > li {
+  padding-left: 3px;
+}
+html:root:root[data-theme] .neox-shell .agent-timeline .markdown-content.atl-msg__md ol.md-ol {
+  padding-left: max(0px, calc(25px - var(--md-ol-slot, 1.4em)));
+}
+
+/* ── L-06 / M-02 引用块文字贴底 ───────────────────────────────────────────────────
+ * 引用里第一段也吃了段距 (--md-block-gap 14), 上内距 6+14 = 20、下内距 6, 字沉在块底。首段 / 末段不吃段距。 */
+html:root:root[data-theme] .neox-shell .agent-timeline .markdown-content.atl-msg__md blockquote > :first-child {
+  --md-block-gap: 0px;
+  margin-top: 0;
+}
+html:root:root[data-theme] .neox-shell .agent-timeline .markdown-content.atl-msg__md blockquote > :last-child {
+  margin-bottom: 0;
+}
+/* C-04 引用块: 竖线 + 整块底色两种强调叠一起, 黑玻璃下竖线是 #dcdcdc 3px 的亮条 → 竖线 2px、前景色 22% */
+html:root:root[data-theme] .neox-shell .agent-timeline .markdown-content.atl-msg__md blockquote {
+  border-left-width: 2px;
+  /* 竖线颜色被 theme-packs.css 用强制标记钉在 var(--neox-primary-600) 上 —— 在块自己身上改这个变量 */
+  --neox-primary-600: color-mix(in srgb, var(--neox-fg-primary, #2b2620) 22%, transparent);
+}
+/* ── R-07 用户气泡「展开全部」截在半行字中间 ─────────────────────────────────────
+ * 原来按 140px 截, 行高 22 → 6.36 行, 第 7 行露上半截。改成整 6 行 (6lh, 跟着行高走), 最后一行渐隐。
+ * 要不要截仍由 UserCell 按 140px 判 (CLAMP_HEIGHT_PX), 只改截在哪。 */
+html:root .neox-shell .agent-timeline .atl-msg__text-clamp {
+  max-height: 9lh;
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 1.15lh), transparent);
+          mask-image: linear-gradient(to bottom, #000 calc(100% - 1.15lh), transparent);
+}
+
+html:root .neox-shell .agent-timeline :is(.atl-changes, .atl-bgcard) {
+  container-type: inline-size;
+}
+html:root .neox-shell .agent-timeline :is(.atl-changes__count, .atl-changes__btn, .atl-bgcard__state, .atl-bgcard__pid, .atl-bgcard__time) {
+  white-space: nowrap;
+}
+@container (max-width: 520px) {
+  html:root .neox-shell .agent-timeline .atl-changes__btn-label { display: none; }
+  html:root .neox-shell .agent-timeline :is(.atl-bgcard__pid, .atl-bgcard__time) { display: none; }
+}
+
+/* L-08 「回到底部」窄栏 (时间线 ≤ 560) 只留箭头: 带字的胶囊 120 宽, 窄栏里压在询问卡 / 改动卡的字上 */
+html:root .neox-shell .agent-timeline .atl-feed-shell {
+  container: tl-feed / inline-size;
+}
+@container tl-feed (max-width: 560px) {
+  html:root .neox-shell .agent-timeline .atl-scroll-bottom > span { display: none; }
+  html:root .neox-shell .agent-timeline .atl-scroll-bottom {
+    width: 30px;
+    padding: 0;
+    justify-content: center;
+  }
+}
+
+/* M-03 / R-05 表格的字号 / 行高在 modules/shell/type-system.css 改 (那边是排版的唯一出处, 带强制标记) */
+
+
+/* 思考框: 新到的字从无到有洇开 (ThinkingView 给最近 240ms 的字包 span)。只动 color —— 卡片内容里
+ * opacity / transform 动画是被 clay-studio.css 统一掐掉的 (长会话丢合成瓦片), color 不开合成层 */
+html:root .neox-shell .agent-timeline .atl-thinking .nx-think-ink {
+  animation: nx-think-ink 240ms cubic-bezier(0.2, 0, 0, 1) both !important;
+}
+@keyframes nx-think-ink { from { color: transparent; } }
+/* 跑着的思考框 5 行高, 满了新行在框里上卷 (ThinkingView 的 glide); 时间线高度不再跟着思考一行行涨 */
+html:root .neox-shell .agent-timeline .atl-thinking.is-live { max-height: 5lh; }
+
+/* 新的一行 (工具行 / 工具组 / 一段话 / 你的问题): 纯 GPU 合成层淡入 + 轻柔上浮 6px。
+ * 相比旧版 height: 28px → auto 动画，零每帧重排、零触发 ResizeObserver 贴底滚动风暴。 */
+html:root .neox-shell .agent-timeline .atl-row-clamp--fresh > :is(.nx-tool, .nx-tlist, .atl-msg) {
+  animation: nx-row-grow 200ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+html:root .neox-shell .agent-timeline .atl-row-clamp--fresh > .atl-msg.is-assistant { animation-duration: 160ms; }
+@keyframes nx-row-grow {
+  0% { opacity: 0; transform: translate3d(0, 6px, 0); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html:root .neox-shell .agent-timeline .atl-row-clamp--fresh > :is(.nx-tool, .nx-tlist, .atl-msg),
+  html:root .neox-shell .agent-timeline .atl-thinking .nx-think-ink { animation: none !important; }
+}
+html[data-motion='off'] .neox-shell .agent-timeline :is(.atl-row-clamp--fresh > :is(.nx-tool, .nx-tlist, .atl-msg), .atl-thinking .nx-think-ink) { animation: none !important; }
+
+html:root .neox-shell .agent-timeline {
+  --tl-glass-bg: rgba(255, 255, 255, 0.38);
+  --tl-glass-edge: color-mix(in srgb, var(--neox-fg-primary, #1d2026) 9%, transparent);
+  --tl-glass-hi: rgba(255, 255, 255, 0.75);
+  --tl-glass-shadow: 0 1px 2px rgba(30, 45, 70, 0.04), 0 8px 20px -14px rgba(30, 45, 70, 0.18);
+}
+html:root[data-theme='dark'] .neox-shell .agent-timeline {
+  --tl-glass-bg: rgba(255, 255, 255, 0.045);
+  --tl-glass-edge: rgba(255, 255, 255, 0.09);
+  --tl-glass-hi: rgba(255, 255, 255, 0.06);
+  --tl-glass-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+}
+
+/* ── G-02 Agent 卡 (派给 Codex 那张): 一行卡头, 不重复任务 ─────────────────────────────
+ * 卡上面那一行已经写着「交给 Codex 新建 c.txt」, 卡里再写一遍「新建 c.txt」是重复;
+ * 「查看过程」借的是卡身按钮的样式 (上移 4), 放在卡头就比「完成」高出一截。 */
+html:root .neox-shell .agent-timeline .nx-tool__body .atl-acard { gap: 6px; }
+html:root .neox-shell .agent-timeline .nx-tool__body .atl-acard__task { display: none; }
+html:root .neox-shell .agent-timeline .nx-tool__body .atl-acard__body:not(:has(> :not(.atl-acard__task))) { display: none; }
+html:root .neox-shell .agent-timeline .atl-acard__head { min-height: 26px; }
+html:root .neox-shell .agent-timeline .atl-acard__head .atl-acard__more {
+  align-self: center; margin: 0 0 0 2px; height: 22px; padding: 0 6px; border-radius: 6px;
+  font-size: 12px; color: var(--neox-fg-muted); transition: background-color .15s, color .15s;
+}
+html:root .neox-shell .agent-timeline .atl-acard__head .atl-acard__more:hover { color: var(--neox-fg-primary); background: color-mix(in srgb, var(--neox-fg-primary) 6%, transparent); }
+html:root .neox-shell .agent-timeline .atl-acard__badge { height: 18px; padding: 0 6px; font-size: 11px; font-weight: 500; background: none; box-shadow: inset 0 0 0 0.5px var(--tl-glass-edge); }
+html:root .neox-shell .agent-timeline .atl-acard__status { font-size: 12px; font-weight: 500; }

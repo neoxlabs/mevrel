@@ -1,0 +1,87 @@
+/* 录音转写稿 (TranscriptView.tsx) —— 跟 Word 预览同一套平铺: 纸色底, 正文 14px, 说话人一列对齐 */
+.nx-trs {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  background: var(--neox-bg-card, #fff);
+}
+.nx-trs__head { display: flex; align-items: flex-start; gap: 16px; padding: 20px 28px 8px; }
+.nx-trs__headline { min-width: 0; flex: 1 1 auto; }
+.nx-trs__actions { flex: none; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; max-width: 60%; }
+.nx-trs__act {
+  height: 28px; padding: 0 12px; border-radius: 8px; border: 1px solid var(--neox-line, rgba(60, 45, 25, 0.12));
+  background: var(--neox-bg-card, #fbfaf7); font: inherit; font-size: 13px; color: var(--neox-fg-primary); cursor: pointer;
+  transition: transform 160ms ease;
+}
+.nx-trs__act:hover { border-color: rgba(47, 107, 255, 0.4); color: var(--clay-blue, #2f6bff); }
+.nx-trs__act:active { transform: scale(0.97); }
+.nx-trs__seghint { margin: 6px 28px 4px; padding: 10px 12px; border-radius: 10px; background: color-mix(in srgb, #e08a2a 9%, transparent); font-size: 13px; line-height: 1.6; color: var(--neox-fg-secondary); }
+.nx-trs__seghint-row { display: flex; align-items: center; gap: 12px; }
+.nx-trs__seghint-row > span { flex: 1; min-width: 0; }
+.nx-trs__merge { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 8px; animation: nx-trs-pop 220ms cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+.nx-trs__merge-select { min-width: 140px; }
+.nx-trs__merge-arrow { font-size: 12px; color: var(--neox-fg-hint); }
+.nx-trs__act.is-primary:disabled { opacity: 0.45; cursor: default; }
+@keyframes nx-trs-pop { from { opacity: 0; transform: translateY(-4px) scale(0.98); } to { opacity: 1; transform: none; } }
+.nx-trs__tools { display: flex; align-items: center; gap: 10px; padding: 6px 28px 2px; }
+.nx-trs__search {
+  width: min(320px, 50%); height: 30px; padding: 0 10px; border-radius: 8px; border: 1px solid var(--neox-line, rgba(60, 45, 25, 0.12));
+  background: var(--neox-bg-card, #fbfaf7); font: inherit; font-size: 13px; color: var(--neox-fg-primary);
+}
+.nx-trs__search:focus { outline: 2px solid rgba(47, 107, 255, 0.35); outline-offset: 0; }
+.nx-trs__count { font-size: 12px; color: var(--clay-blue, #2f6bff); }
+.nx-trs__tip { margin-left: auto; font-size: 12px; color: var(--neox-fg-hint); }
+.nx-trs__hit { background: rgba(224, 138, 42, 0.22); color: inherit; border-radius: 3px; padding: 0 1px; }
+.nx-trs__seg.is-dim { opacity: 0.38; }
+.nx-trs__seg.is-marked { box-shadow: inset 3px 0 0 #e08a2a; }
+.nx-trs__star { color: #e08a2a; margin-right: 4px; }
+.nx-trs__rename { width: 88px; height: 24px; padding: 0 6px; border-radius: 6px; border: 1px solid rgba(47, 107, 255, 0.5); font: inherit; font-size: 13px; }
+.nx-trs__title { font-size: 17px; font-weight: 600; color: var(--neox-fg-primary); }
+.nx-trs__meta { margin-top: 2px; font-size: 12px; color: var(--neox-fg-hint); }
+.nx-trs__audio { display: block; width: calc(100% - 56px); height: 36px; margin: 8px 28px 4px; }
+.nx-trs__noaudio { margin: 8px 28px 4px; font-size: 12px; color: var(--neox-fg-hint); }
+
+.nx-trs__list { flex: 1 1 auto; min-height: 0; overflow: auto; list-style: none; margin: 0; padding: 8px 20px 28px; }
+.nx-trs__seg {
+  display: grid;
+  grid-template-columns: 92px 1fr;
+  column-gap: 12px;
+  padding: 8px;
+  border-radius: 10px;
+  transition: background-color 0.2s ease;
+}
+.nx-trs__seg.is-active { background: rgba(47, 107, 255, 0.07); }
+.nx-trs__who { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding-top: 2px; }
+.nx-trs__who button { padding: 0; border: 0; background: none; font: inherit; text-align: left; cursor: pointer; }
+.nx-trs__who button:disabled { cursor: default; }
+.nx-trs__who button:focus-visible { outline: 2px solid var(--clay-blue, #2f6bff); outline-offset: 2px; border-radius: 4px; }
+.nx-trs__at:not(:disabled):hover { color: var(--clay-blue, #2f6bff); }
+.nx-trs__name:hover { text-decoration: underline dotted; }
+.nx-trs__name { font-size: 13px; font-weight: 600; line-height: 20px; }
+.nx-trs__name.is-a { color: #3a63c9; }
+.nx-trs__name.is-b { color: #b4652a; }
+.nx-trs__name.is-c { color: #2f8a5b; }
+.nx-trs__name.is-d { color: #8a4fb8; }
+.nx-trs__at { font-size: 12px; color: var(--neox-fg-hint); font-variant-numeric: tabular-nums; }
+.nx-trs__text { margin: 0; font-size: 14px; line-height: 1.75; color: var(--neox-fg-primary); white-space: pre-wrap; overflow-wrap: anywhere; }
+
+/* R4 (11-17): 勾选引用、时间轴缩略、导出 */
+.nx-trs__seg { grid-template-columns: 92px 1fr 22px; }
+.nx-trs__pick { display: flex; align-items: flex-start; justify-content: center; padding-top: 4px; opacity: 0; transition: opacity 160ms ease; cursor: pointer; }
+.nx-trs__seg:hover .nx-trs__pick, .nx-trs__pick.is-on { opacity: 1; }
+.nx-trs__pick input { width: 15px; height: 15px; accent-color: var(--clay-blue, #2f6bff); cursor: pointer; }
+.nx-trs__act.is-quiet { color: var(--neox-fg-secondary); }
+.nx-trs__act.is-primary { border-color: transparent; background: var(--clay-blue, #2f6bff); color: #fff; }
+.nx-trs__picked { margin-left: auto; display: inline-flex; align-items: center; gap: 8px; }
+.nx-trs__clear { border: 0; background: none; font: inherit; font-size: 12px; color: var(--neox-fg-hint); cursor: pointer; }
+.nx-trs__map { position: relative; height: 14px; margin: 6px 28px 2px; border-radius: 7px; background: var(--neox-bg-hover, rgba(60, 45, 25, 0.05)); overflow: hidden; cursor: pointer; }
+.nx-trs__span { position: absolute; top: 3px; bottom: 3px; border-radius: 2px; opacity: 0.75; }
+.nx-trs__span.is-a { background: #3a63c9; }
+.nx-trs__span.is-b { background: #b4652a; }
+.nx-trs__span.is-c { background: #2f8a5b; }
+.nx-trs__span.is-d { background: #8a4fb8; }
+.nx-trs__pin { position: absolute; top: 0; bottom: 0; width: 3px; margin-left: -1px; background: #e08a2a; }
+.nx-trs__head-pos { position: absolute; top: -2px; bottom: -2px; width: 2px; margin-left: -1px; background: var(--neox-fg-primary, #2b2620); }
+/* 文档预览里, 右上角有它自己的工具条 (复制 / 保存 / PDF / 预览 / 源码) —— 转写稿头部让出那一行 */
+.sfc-doc-wrap .nx-trs__head { padding-top: 58px; }

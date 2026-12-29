@@ -1,0 +1,39 @@
+# 腾讯混元 Hy4
+#
+# 官方规格 (2026-11-04 正式版上线, 2026-11-18 核对):
+#   · MoE 总参数 770B / 激活 49B; 输入 960K token / 输出 64K。
+#   · 首次引入视觉理解与 Computer Use (可解读图表/文档, 操作图形界面与命令行)。
+#   · 定价: 输入 6 元 / 输出 18 元每百万 token, 按 7.2 汇率折 $0.83 / $2.50。
+#   · 思考开关用混元 API 的 enable_thinking 布尔字段。
+#   · 权重近期开源, WorkBuddy / CodeBuddy 已接入。
+id: hunyuan-hy4
+display_name: 混元 Hy4
+family: hunyuan
+released: 2026-11-04
+availability: ga
+
+context_window: 960000
+max_output_tokens: 64000
+
+upstream_slugs:
+  prov_openrouter: tencent/hunyuan-hy4
+
+capabilities:
+  vision: true
+  tool_use: true
+  reasoning_blocks: true
+  thinking:
+    supported: true
+    field: enable_thinking
+    default_level: on
+  prompt_cache:
+    supported: false
+
+effort_map:
+  off: { enable_thinking: false }
+  on:  { enable_thinking: true }
+
+pricing:
+  input_per_mtok: 0.83
+  output_per_mtok: 2.50
+  currency: USD

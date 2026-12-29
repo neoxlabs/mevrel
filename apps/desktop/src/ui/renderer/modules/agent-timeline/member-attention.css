@@ -1,0 +1,39 @@
+/* 主线上「成员要你处理」(V-18): 审批条上的「谁在问」+ 外部成员停在交互提示上那一行。
+   样式跟审批条 (.atl-approve) 同一套: 颜色全走主题变量, 浅陶 / 黑玻璃各自取值; 动效只动 transform / opacity。 */
+
+.nx-asker {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  max-width: 100%;
+  margin: 0 0 4px 11px;
+  font-size: var(--neox-fs-xxs, 11px);
+  color: var(--neox-fg-hint);
+  animation: nx-asker-enter var(--neox-dur-base, 180ms) cubic-bezier(0.2, 0.9, 0.3, 1.12) backwards;
+}
+.atl-composer--minimal .nx-asker { margin-left: 14px; }
+.nx-asker__logo { flex: 0 0 auto; display: inline-flex; }
+.nx-asker__name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--neox-fg-secondary, var(--neox-fg-hint));
+}
+
+/* 成员在等你: 盾牌换成它的 logo, 其余跟审批条一模一样 */
+.nx-member-wait__logo { flex: 0 0 auto; display: inline-flex; }
+.nx-member-wait .atl-approve__cmd-tail {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@keyframes nx-asker-enter {
+  from { opacity: 0; transform: translateY(2px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nx-asker { animation: none; }
+}
+html[data-motion='off'] .nx-asker { animation: none; }

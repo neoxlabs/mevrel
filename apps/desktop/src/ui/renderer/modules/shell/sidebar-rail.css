@@ -1,0 +1,395 @@
+
+html:root .neox-shell.neox-shell { --neox-rail-width: 56px; }
+
+/* ── 12-10 侧栏改版 (对标 WorkBuddy) ───────────────────────────────────────
+ * 侧栏展开: 不要左轨。字标在红绿灯下面一行 (侧栏第一行), 上半是功能 (四行 + 一行图标), 一道分隔,
+ * 下半是项目和会话, 最底下一行头像 · 通知 · 设置。侧栏收起时还是窄轨 (入口不丢)。 */
+html:root .neox-shell.neox-shell:not(.is-sidebar-collapsed):not(.is-fullpage) { --neox-rail-width: 0px; }
+html:root .neox-shell:not(.is-sidebar-collapsed):not(.is-fullpage) .neox-rail.neox-shell__rail { display: none; }
+/* 字标进了侧栏, 顶栏那一份藏掉 (用 React 挂的 .has-sidebar-brand 替代根级 :has()，避免每帧整壳重算样式) */
+html:root .neox-shell.has-sidebar-brand:not(.is-sidebar-collapsed) .neox-topbar .neox-mode-pick { display: none; }
+html:root .neox-shell .neox-sidebar__brand { display: flex; align-items: center; height: 40px; padding: 0 12px 4px; flex: none; }
+/* 功能区: 技能 · 更多 两行直接排在四行那一块里 (display: contents), 六行同一个行距; 跟项目之间不画线, 靠留白分开 */
+.neox-feat { display: contents; }
+html:root .neox-shell .neox-sidebar .neox-sidebar__quick:has(.neox-feat) { margin-bottom: 14px; }
+/* 字标: 去掉 ▾, 左缘跟下面六行的图标对齐 */
+html:root .neox-shell .neox-sidebar__brand .neox-mode-pick__chev { display: none; }
+html:root .neox-shell .neox-sidebar .neox-sidebar__brand { padding-left: 4.5px; }
+/* 收起侧栏的按钮: 侧栏展开时放在侧栏右上角 (跟会话行的时间同一条右缘), 不挤在红绿灯旁 */
+/* 12-10 二改: 图标右缘跟下面快捷键 / 会话时间那条右缘对齐; 搜索紧挨在它左边 */
+html:root .neox-shell.has-sidebar-brand:not(.is-sidebar-collapsed):not(.is-fullpage) .neox-topbar .neox-topbar__left > .neox-topbar__sidebar-toggle { margin-left: 2px; margin-right: 6px; }
+html:root .neox-shell.has-sidebar-brand:not(.is-sidebar-collapsed):not(.is-fullpage) .neox-topbar .neox-topbar__left > .neox-topbar__search-btn { margin-left: auto; }
+html:root .neox-shell .neox-topbar .neox-topbar__search-btn { display: inline-grid; place-items: center; width: 28px; height: 28px; padding: 0; border: 0; border-radius: 7px; background: transparent; color: var(--neox-fg-secondary); cursor: pointer; -webkit-app-region: no-drag; }
+html:root .neox-shell .neox-topbar .neox-topbar__search-btn:hover { color: var(--neox-fg-primary); background: color-mix(in srgb, var(--neox-fg-primary) 6%, transparent); }
+/* 12-10 二改: 弹层太大太松 —— 宽 180、行高 32、字 13、图标 16, 跟「＋ 项目」菜单同一套 */
+.neox-feat__pop { position: fixed; z-index: 9000; padding: 5px; border-radius: 12px; background: var(--nx-menu-bg, var(--neox-bg-elevated, #2a2725)); backdrop-filter: var(--nx-menu-blur, none); -webkit-backdrop-filter: var(--nx-menu-blur, none); box-shadow: 0 0 0 0.5px color-mix(in srgb, var(--neox-fg-primary) 14%, transparent), 0 10px 28px rgba(0,0,0,.16), 0 1px 3px rgba(0,0,0,.06); animation: neox-feat-in .15s cubic-bezier(.2,.8,.2,1); transform-origin: top left; }
+@keyframes neox-feat-in { from { opacity: 0; transform: translateY(-3px) scale(.98); } to { opacity: 1; transform: none; } }
+.neox-feat__pop > button { display: flex; align-items: center; gap: 9px; width: 100%; height: 32px; padding: 0 8px; border: 0; border-radius: 8px; font: inherit; font-size: 13px; text-align: left; color: var(--neox-fg-primary); background: none; cursor: pointer; }
+.neox-feat__pop > button svg { flex: none; width: 16px; height: 16px; color: var(--neox-fg-secondary); }
+.neox-feat__pop > button:hover:not(:disabled), .neox-feat__pop > button.is-on { background: color-mix(in srgb, var(--neox-fg-primary) 7%, transparent); }
+.neox-feat__pop > button:disabled { opacity: .4; cursor: default; }
+/* 底部账户行 */
+html:root .neox-shell .neox-sidebar__foot { flex: none; margin-top: auto; padding: 2px 10px 1px 0; border: 0; }
+.neox-acct-row { height: 36px; }
+.neox-acct-row { display: flex; align-items: center; gap: 2px; }
+.neox-acct-row__sp { flex: 1; }
+.neox-acct-row .neox-rail__acct { margin: 0; }
+.neox-acct-row .neox-rail__acct { height: 34px; }
+.neox-acct-row .neox-acct-row__main { flex: 1; min-width: 0; display: flex; place-items: center stretch; margin-right: 4px; }
+.neox-acct-row .neox-rail__avatar { flex: none; width: 22px; height: 22px; }
+/* 头像 + 名字: 一整块可点, 悬停 / 打开时一层淡底 */
+.neox-acct-pill {
+  flex: 1; min-width: 0; display: flex; align-items: center; gap: 9px;
+  height: 34px; padding: 0 10px 0 9px; border: 0; border-radius: 9px;
+  background: transparent; color: var(--neox-fg-primary); font: inherit; font-size: 13px; text-align: left; cursor: pointer;
+  transition: background-color 140ms ease;
+}
+.neox-acct-pill:hover, .neox-acct-pill.is-open { background: color-mix(in srgb, var(--neox-fg-primary) 6%, transparent); }
+.neox-acct-pill .neox-rail__avatar { pointer-events: none; }
+.neox-acct-pill__name { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+
+/* ── 账户面板: 跟账户行同宽, 白玻璃外壳 + 三张内卡 (身份 / 套餐 / 入口) ── */
+.nx-acctp {
+  position: fixed; z-index: 3000; box-sizing: border-box;
+  display: flex; flex-direction: column; gap: 6px; padding: 6px;
+  border-radius: 16px;
+  background: rgba(246, 247, 249, .72);
+  -webkit-backdrop-filter: blur(28px) saturate(170%);
+  backdrop-filter: blur(28px) saturate(170%);
+  box-shadow: inset 0 0 0 .5px rgba(255, 255, 255, .9), 0 0 0 .5px rgba(30, 45, 70, .1), 0 2px 6px rgba(30, 45, 70, .06), 0 24px 48px -16px rgba(30, 45, 70, .28);
+  color: var(--neox-fg-primary); font-size: 13px;
+  transform-origin: 30% 100%;
+  animation: nx-acctp-in 220ms cubic-bezier(.34, 1.36, .5, 1);
+}
+@keyframes nx-acctp-in { from { opacity: 0; transform: translateY(6px) scale(.97); } to { opacity: 1; transform: none; } }
+.nx-acctp__card {
+  border-radius: 11px;
+  background: rgba(255, 255, 255, .72);
+  box-shadow: inset 0 0 0 .5px rgba(255, 255, 255, .95), 0 0 0 .5px rgba(30, 45, 70, .06);
+}
+.nx-acctp__id { display: flex; align-items: center; gap: 10px; padding: 12px; }
+.nx-acctp__av { flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; overflow: hidden; background: rgba(30, 45, 70, .06); }
+.nx-acctp__av img { width: 100%; height: 100%; object-fit: cover; }
+.nx-acctp__av .neox-rail__avatar-fallback { font-size: 14px; background: transparent; }
+.nx-acctp__who { min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.nx-acctp__who b { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 14px; font-weight: 600; }
+.nx-acctp__who small { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 12px; color: var(--neox-fg-muted); }
+.nx-acctp__plan { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 8px; padding: 12px; }
+.nx-acctp__kv { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.nx-acctp__kv small { font-size: 12px; color: var(--neox-fg-muted); }
+.nx-acctp__kv b { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.nx-acctp__btn {
+  height: 28px; border: 0; border-radius: 8px; font: inherit; font-size: 13px; cursor: pointer; white-space: nowrap;
+  background: rgba(255, 255, 255, .6); color: var(--neox-fg-primary);
+  box-shadow: inset 0 0 0 .5px rgba(30, 45, 70, .14);
+  transition: background-color 140ms ease, transform 160ms cubic-bezier(.34, 1.4, .5, 1);
+}
+.nx-acctp__btn:hover { background: #fff; }
+.nx-acctp__btn:active { transform: scale(.97); }
+.nx-acctp__btn.is-primary { background: var(--neox-fg-primary); color: #fff; box-shadow: none; }
+.nx-acctp__btn.is-primary:hover { background: color-mix(in srgb, var(--neox-fg-primary) 86%, #fff); }
+.nx-acctp__list { display: flex; flex-direction: column; padding: 4px; }
+.nx-acctp__item {
+  display: flex; align-items: center; gap: 10px; height: 32px; padding: 0 8px; border: 0; border-radius: 8px;
+  background: transparent; color: inherit; font: inherit; font-size: 13px; text-align: left; cursor: pointer;
+  transition: background-color 120ms ease;
+}
+.nx-acctp__item:hover { background: color-mix(in srgb, var(--neox-fg-primary) 6%, transparent); }
+.nx-acctp__item > span { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.nx-acctp__item > em { flex: none; font-style: normal; font-size: 12px; color: var(--neox-fg-hint); font-variant-numeric: tabular-nums; }
+.nx-acctp__item > em.is-new { color: var(--clay-blue, #3b6fd8); }
+.nx-acctp__ico { flex: none; color: var(--neox-fg-secondary); }
+.nx-acctp__sep { height: .5px; margin: 4px 8px; background: rgba(30, 45, 70, .1); }
+/* 深色主题通用覆盖 (覆盖黑玻璃 obsidian、夜陶、墨夜等全部深色包，避免白字压白底) */
+html:root[data-theme="dark"] .nx-acctp {
+  background: var(--nx-menu-bg, #262627);
+  box-shadow: inset 0 0 0 .5px rgba(255, 255, 255, .1), 0 24px 48px -16px rgba(0, 0, 0, .6);
+}
+html:root[data-theme-skin="obsidian"] .nx-acctp {
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+}
+html:root[data-theme="dark"] .nx-acctp__card { background: rgba(255, 255, 255, .04); box-shadow: inset 0 0 0 .5px rgba(255, 255, 255, .07); }
+html:root[data-theme="dark"] .nx-acctp__btn { background: rgba(255, 255, 255, .07); color: var(--neox-fg-primary, #ececec); box-shadow: inset 0 0 0 .5px rgba(255, 255, 255, .12); }
+html:root[data-theme="dark"] .nx-acctp__btn:hover { background: rgba(255, 255, 255, .12); }
+html:root[data-theme="dark"] .nx-acctp__btn.is-primary { background: #ececec; color: #161616; }
+html:root[data-theme="dark"] .nx-acctp__btn.is-primary:hover { background: #ffffff; color: #111111; }
+html:root[data-theme="dark"] .nx-acctp__sep { background: rgba(255, 255, 255, .08); }
+html:root[data-theme="dark"] .nx-acctp__av { background: rgba(255, 255, 255, .06); }
+.neox-acct-row .neox-rail__avatar-fallback { font-size: 10px; }
+.neox-acct-row .neox-rail__avatar-dot { width: 6px; height: 6px; right: -1px; bottom: -1px; }
+.neox-acct-row :is(.neox-rail__btn, .neox-rail__notif button) { flex: none; display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 9px; background: transparent; color: var(--neox-fg-secondary); cursor: pointer; transition: background-color 140ms ease, color 140ms ease; }
+.neox-acct-row :is(.neox-rail__btn, .neox-rail__notif button):hover { color: var(--neox-fg-primary); background: color-mix(in srgb, var(--neox-fg-primary) 6%, transparent); }
+.neox-acct-row svg { width: 18px; height: 18px; }
+.neox-rail__skydive { position: relative; }
+.neox-rail__skydive.is-open { color: var(--neox-fg-primary); background: color-mix(in srgb, var(--neox-fg-primary) 7%, transparent); }
+.neox-rail__skydive.is-active { color: #0284c7; background: color-mix(in srgb, #38bdf8 14%, transparent); }
+:root[data-theme="dark"] .neox-rail__skydive.is-active { color: #38bdf8; background: color-mix(in srgb, #38bdf8 18%, transparent); }
+.neox-rail__skydive-dot {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #0ea5e9;
+  box-shadow: 0 0 0 1.5px var(--neox-bg-panel, #fff);
+  pointer-events: none;
+}
+.neox-rail__skydive.is-active .neox-rail__skydive-dot { background: #22c55e; }
+html:root .neox-shell .neox-sidebar .neox-wb-proj__icon svg { width: 18px; height: 18px; }
+/* 12-12: 18 的文件夹放进 20 宽的格子居中, 中心跟上面 20 的图标同一竖线 (原来差 1px);
+ * 上面行图标到字是 10, 这里 gap 8 + 2 —— 项目名跟菜单字、账户名同一左缘 (49) */
+html:root .neox-shell .neox-sidebar .neox-wb-proj__icon:has(> svg) { width: 20px; display: inline-grid; place-items: center; flex: none; margin-right: 2px; }
+html:root .neox-shell .atl-topline > svg { width: 17px; height: 17px; }
+html:root .neox-shell .sfc-chrome :is(.sfc-chrome__home, .sfc-chrome__layout-btn, .sfc-chrome__switch-btn) svg { width: 18px; height: 18px; }
+html:root .neox-shell .sfc-chrome .sfc-chrome__tab-close svg { width: 13px; height: 13px; }
+/* 收起成窄轨时侧栏里这几块不用 (侧栏本来就藏了, 防动画中途露出来) */
+html:root .neox-shell.is-sidebar-collapsed :is(.neox-sidebar__brand, .neox-sidebar__features, .neox-sidebar__foot) { visibility: hidden; }
+
+html:root .neox-shell .neox-rail.neox-shell__rail {
+  /* 毛玻璃关时主题给轨铺 --neox-shell-flat-rail-bg (!important, 画布纯色): 白玻璃这类渐变底上就成了一块浅色竖条。
+   * 轨不该有自己的底 —— 在轨自己身上把这个变量置空, 主题那条规则读到的就是透明 */
+  --neox-shell-flat-rail-bg: transparent;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  min-height: 0;
+  padding: 6px 0 10px;
+  overflow: visible;
+  border: 0;
+  -webkit-app-region: no-drag;
+}
+
+html:root .neox-shell.neox-shell.is-pilot { --neox-rail-width: 0px; }
+html:root .neox-shell.is-pilot .neox-rail.neox-shell__rail { display: none; }
+
+html:root .neox-shell.neox-shell.is-sidebar-collapsed:not(.is-fullpage) { --neox-rail-width: 60px; }
+html:root .neox-shell.is-sidebar-collapsed:not(.is-fullpage):not(.is-pilot) .neox-topbar .neox-mode-pick { display: none; }
+/* 图标列居中在 60px 窄轨内 (中线 30px, 40px 按钮 left: 10px), 与顶部红绿灯同轴 */
+html:root .neox-shell.is-sidebar-collapsed:not(.is-fullpage):not(.is-pilot) .neox-topbar .neox-topbar__sidebar-toggle {
+  position: fixed;
+  left: 10px;
+  top: 50px;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  z-index: 5;
+}
+html:root .neox-shell.is-sidebar-collapsed:not(.is-fullpage):not(.is-pilot) .neox-topbar .neox-topbar__sidebar-toggle svg { width: 20px; height: 20px; }
+html:root .neox-shell.is-sidebar-collapsed:not(.is-fullpage):not(.is-pilot) .neox-rail.neox-shell__rail { padding: 48px 0 10px 0; }
+
+/* 整页 (设置等): NeoxShell 内联把轨宽归零 —— 轨本身也要藏, 不然 overflow:visible 的图标会压在设置导航底下 */
+html:root .neox-shell.is-fullpage .neox-rail.neox-shell__rail { display: none; }
+
+html:root .neox-shell .neox-rail .neox-rail__btn > svg { width: 20px; height: 20px; }
+html:root .neox-shell .neox-rail .neox-rail__btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  color: var(--neox-fg-secondary);
+  background: transparent;
+}
+html:root .neox-shell .neox-rail .neox-rail__btn:hover {
+  color: var(--neox-fg-primary);
+  background: color-mix(in srgb, var(--neox-fg-primary) 5%, transparent);
+}
+html:root .neox-shell .neox-rail .neox-rail__btn.is-active {
+  color: var(--neox-fg-primary);
+  background: color-mix(in srgb, var(--neox-fg-primary) 8%, transparent);
+}
+/* 旧轨的左侧竖条选中标记不要 —— 选中 = 一块淡底, 跟侧栏行同一个语言 */
+html:root .neox-shell .neox-rail .neox-rail__btn.is-active::before { content: none; }
+
+.neox-rail__sep {
+  flex: none;
+  width: 22px;
+  height: 1px;
+  margin: 6px 0;
+  background: color-mix(in srgb, var(--neox-fg-primary) 10%, transparent);
+}
+html:root .neox-shell .neox-rail .neox-rail__spacer { flex: 1; min-height: 8px; }
+
+/* ── 工具 (SidebarToolDock variant=rail): 竖排细线图标, 不带字 ── */
+.neox-sidebar__dock.neox-sidebar__dock--rail {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+.neox-sidebar__dock--rail .neox-sidebar__tool {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--neox-fg-secondary);
+  cursor: pointer;
+  -webkit-app-region: no-drag;
+  transition: background var(--neox-dur-fast, 120ms) var(--neox-ease-out), color var(--neox-dur-fast, 120ms) var(--neox-ease-out);
+}
+.neox-sidebar__dock--rail .neox-sidebar__tool:hover:not(:disabled),
+.neox-sidebar__dock--rail .neox-sidebar__tool.is-peek {
+  color: var(--neox-fg-primary);
+  background: color-mix(in srgb, var(--neox-fg-primary) 5%, transparent);
+}
+.neox-sidebar__dock--rail .neox-sidebar__tool.is-active {
+  color: var(--neox-fg-primary);
+  background: color-mix(in srgb, var(--neox-fg-primary) 8%, transparent);
+}
+.neox-sidebar__dock--rail .neox-sidebar__tool:disabled { cursor: not-allowed; }
+.neox-sidebar__dock--rail .neox-sidebar__tool.is-unavailable { opacity: 0.45; }
+.neox-sidebar__dock--rail .neox-sidebar__tool.is-dragging { opacity: 0.35; }
+/* 外面拖进来、这个工具接得住: 一圈钴蓝淡底 */
+.neox-sidebar__dock--rail .neox-sidebar__tool.is-catching {
+  color: var(--clay-blue, #2f6bff);
+  background: color-mix(in srgb, var(--clay-blue, #2f6bff) 10%, transparent);
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--clay-blue, #2f6bff) 45%, transparent);
+}
+/* 拖着换位: 放下后插在它上面 —— 上缘亮一条蓝线 */
+.neox-sidebar__dock--rail .neox-sidebar__tool.is-drop::before {
+  content: '';
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  top: -2px;
+  height: 2px;
+  border-radius: 1px;
+  background: var(--clay-blue, #2f6bff);
+}
+.neox-sidebar__dock--rail .neox-sidebar__tool-icon {
+  width: 20px;
+  height: 20px;
+  transform: none;
+}
+.neox-sidebar__dock--rail .neox-sidebar__tool-icon svg { width: 20px; height: 20px; display: block; }
+/* 角标 (技能个数 / MCP 台数): 右上一颗小胶囊 */
+.neox-sidebar__dock--rail .neox-sidebar__tool-badge {
+  top: -7px;
+  right: -9px;
+  min-width: 15px;
+  height: 15px;
+  padding: 0 4px;
+  border-radius: 8px;
+  font-size: 9.5px;
+  line-height: 15px;
+}
+
+/* ── 名字提示: 从图标右边出 ── */
+.neox-tooltip.neox-tooltip--right {
+  transform: translateY(-50%);
+  animation: neox-tooltip-in-right 110ms ease-out;
+}
+@keyframes neox-tooltip-in-right { from { opacity: 0; transform: translate(-3px, -50%); } to { opacity: 1; transform: translate(0, -50%); } }
+@media (prefers-reduced-motion: reduce) { .neox-tooltip.neox-tooltip--right { animation: none; } }
+
+.neox-shell :is(.neox-sidebar, .neox-rail, .neox-shell__topbar, .neox-rail-more) { -webkit-user-select: none; user-select: none; }
+.neox-shell :is(.neox-sidebar, .neox-shell__topbar) :is(input, textarea, [contenteditable="true"]) { -webkit-user-select: text; user-select: text; }
+
+/* ── 「⋯」更多 (12-04, 参照 ChatGPT 左栏): 全部工具一列, 行尾图钉 —— 钉住的才留在轨上 ── */
+.neox-rail-more {
+  position: fixed;
+  z-index: 9000;
+  min-width: 196px;
+  padding: 6px;
+  border-radius: 14px;
+  background: var(--neox-bg-elevated, #fff);
+  box-shadow: 0 0 0 .5px color-mix(in srgb, var(--neox-fg-primary) 14%, transparent), 0 12px 32px -8px rgba(0, 0, 0, .28);
+  transform-origin: left top;
+  animation: neox-rail-more-in 180ms cubic-bezier(.2, .9, .3, 1.15) both;
+}
+:root[data-theme="dark"] .neox-rail-more { background: #2a2a2a; box-shadow: 0 0 0 .5px rgba(255, 255, 255, .1), 0 14px 36px -8px rgba(0, 0, 0, .6); }
+@keyframes neox-rail-more-in { from { opacity: 0; transform: translateX(-4px) scale(.97); } to { opacity: 1; transform: none; } }
+.neox-rail-more__row { position: relative; display: flex; align-items: center; border-radius: 9px; }
+.neox-rail-more__row:hover,
+.neox-rail-more__row.is-active { background: color-mix(in srgb, var(--neox-fg-primary) 7%, transparent); }
+.neox-rail-more__row.is-unavailable { opacity: .5; }
+.neox-rail-more__go {
+  flex: 1; min-width: 0; height: 34px; display: flex; align-items: center; gap: 10px; padding: 0 8px;
+  border: 0; background: none; font: inherit; font-size: 13px; color: var(--neox-fg-primary); text-align: left; cursor: pointer;
+}
+.neox-rail-more__go:disabled { cursor: default; }
+.neox-rail-more__ic { flex: none; display: grid; place-items: center; width: 18px; height: 18px; color: var(--neox-fg-secondary); }
+.neox-rail-more__ic img { width: 18px; height: 18px; }
+.neox-rail-more__name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.neox-rail-more__pin {
+  flex: none; width: 28px; height: 28px; margin-right: 3px; display: grid; place-items: center;
+  border: 0; border-radius: 7px; background: none; color: var(--neox-fg-hint); cursor: pointer;
+  opacity: 0; transition: opacity 120ms ease, color 120ms ease;
+}
+.neox-rail-more__row:hover .neox-rail-more__pin,
+.neox-rail-more__pin:focus-visible,
+.neox-rail-more__pin.is-on { opacity: 1; }
+.neox-rail-more__pin.is-on { color: var(--neox-fg-secondary); }
+.neox-rail-more__pin:hover { color: var(--neox-fg-primary); background: color-mix(in srgb, var(--neox-fg-primary) 8%, transparent); }
+@media (prefers-reduced-motion: reduce) { .neox-rail-more { animation: none; } }
+
+/* ── 底部: 通知 · 设置 · 头像 ── */
+.neox-rail__notif { display: grid; place-items: center; }
+html:root .neox-shell .neox-rail .neox-rail__notif button {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  color: var(--neox-fg-secondary);
+}
+html:root .neox-shell .neox-rail .neox-rail__notif button svg { width: 20px; height: 20px; }
+.neox-rail__acct { display: grid; place-items: center; margin-top: 4px; }
+/* 头像跟图标同一档 (原 24 圆, 比 20 的线图标一圈还显小) */
+html:root .neox-shell .neox-rail .neox-rail__acct .neox-rail__avatar { width: 24px; height: 24px; }
+
+/* ── 侧栏这边: 顶边距在 shell.css (毛玻璃关那条 !important, 12-03 改成 6); 分区标题也收紧 ── */
+html:root .neox-shell .neox-sidebar .neox-wb { padding-top: 10px; }
+
+/* 收的是快捷区的下边距, 不是给标题负 margin: 外层 .neox-sidebar__section 是 overflow:hidden, 往上挪会被裁掉半截字 */
+html:root .neox-shell .neox-sidebar:has(.neox-wb__pinhead) .neox-sidebar__quick { margin-bottom: 6px; }
+/* 标题行高 24 = 右边按钮的高: 原 18 高时 24 的按钮上下各溢出 3, 悬停底色顶边被裁 */
+html:root .neox-shell .neox-sidebar .neox-wb__pinhead { flex: none; height: 24px; margin: 0 0 2px; }
+html:root .neox-shell .neox-sidebar .neox-wb.has-pinhead {
+  padding-top: 6px;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 6px, #000 calc(100% - 28px), transparent 100%);
+          mask-image: linear-gradient(to bottom, transparent 0, #000 6px, #000 calc(100% - 28px), transparent 100%);
+}
+.neox-wb__pinhead-tools { display: inline-flex; align-items: center; gap: 2px; }
+.neox-wb__locate {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--neox-fg-muted);
+  cursor: pointer;
+}
+.neox-wb__locate:hover { background: var(--neox-bg-hover, rgba(60, 45, 25, 0.06)); color: var(--neox-fg-secondary); }
+/* 点定位后目标行闪两下 (动画 neox-locate-flash 在 shell.css) */
+.neox-wb-row.is-located, .neox-wb-card.is-located {
+  outline: 2px solid transparent;
+  outline-offset: -1px;
+  animation: neox-locate-flash 1.6s var(--neox-ease-out, ease) 1;
+}
+
+html:root .neox-shell .neox-sidebar--ide .ide-sidebar { --neox-shell-flat-sidebar-bg: transparent; }
+html:root .neox-shell .neox-sidebar--ide :is(.commit-panel, .cp-header, .cp-bottom) { background: transparent; }
+
+html:root .neox-shell .neox-sidebar .neox-wb { scrollbar-color: transparent transparent; }
+html:root .neox-shell .neox-sidebar:hover .neox-wb { scrollbar-color: color-mix(in srgb, var(--neox-fg-primary) 18%, transparent) transparent; }
+
+/* 会话行的状态点 (在跑 / 等你): 放在项目缩进那格里, 不挤标题 */
+html:root .neox-shell .neox-sidebar .neox-wb-proj .neox-wb-row { position: relative; }
+html:root .neox-shell .neox-sidebar .neox-wb-proj .neox-wb-row > .neox-wb-card__dot {
+  position: absolute;
+  left: 18px;
+  top: 50%;
+  margin-top: -3px;
+}

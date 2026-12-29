@@ -1,0 +1,54 @@
+# Claude Fable 5.2
+#
+# 官方规格 (2026-11-09 发布, 2026-11-18 核对):
+#   · 上下文 1M token, 最大输出 128000 token, 知识截止 2026-06。
+#   · 自适应思考 (adaptive thinking) 始终开启, 不可关闭; effort 可调 low/medium/high/xhigh/max,
+#     API 默认 high。
+#   · 定价 输入 $8 / 输出 $40 每百万 token, 缓存命中 $0.20; Fast 模式 $16 / $80 (2.5x 速度, 另计)。
+#   · 与 5.1 一样三种字段一起发 (OpenRouter 认 thinking+output_config, 中转只认 reasoning_effort),
+#     原生 Anthropic 适配器会剔掉 OpenAI 系的两个字段。
+id: claude-fable-5-2
+display_name: Claude Fable 5.2
+family: claude
+released: 2026-11-09
+availability: ga
+
+context_window: 1000000
+max_output_tokens: 128000
+
+upstream_slugs:
+  prov_openrouter: anthropic/claude-fable-5.2
+  prov_anthropic_direct: claude-fable-5-2
+
+capabilities:
+  vision: true
+  tool_use: true
+  reasoning_blocks: true
+  thinking:
+    supported: true
+    field: thinking
+    default_level: high
+  reasoning_effort:
+    supported: false
+  prompt_cache:
+    supported: true
+    type: ephemeral
+    max_breakpoints: 4
+    breakpoint_targets:
+      - tools_last
+      - system_first
+      - last_user_or_tool
+
+# 自适应思考关不掉 (官方: 始终开启), 所以没有 off 档; 五档只改深浅。
+effort_map:
+  low:    { thinking: { type: adaptive }, output_config: { effort: low },    reasoning_effort: low }
+  medium: { thinking: { type: adaptive }, output_config: { effort: medium }, reasoning_effort: medium }
+  high:   { thinking: { type: adaptive }, output_config: { effort: high },   reasoning_effort: high }
+  xhigh:  { thinking: { type: adaptive }, output_config: { effort: xhigh },  reasoning_effort: xhigh }
+  max:    { thinking: { type: adaptive }, output_config: { effort: max },    reasoning_effort: max }
+
+pricing:
+  input_per_mtok: 8.00
+  cached_input_per_mtok: 0.20
+  output_per_mtok: 40.00
+  currency: USD

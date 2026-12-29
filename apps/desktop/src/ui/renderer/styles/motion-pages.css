@@ -1,0 +1,77 @@
+
+:root {
+  /* 60fps 丝滑无过冲减速曲线 + 可由「动效节奏」(--nx-motion-scale) 实时调节时长 */
+  --nx-page-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --nx-page-dur: calc(240ms * var(--nx-motion-scale, 1));
+  --nx-page-shift: 14px;
+}
+
+@keyframes nx-page-in {
+  from { opacity: 0; transform: translate3d(var(--nx-page-shift), 0, 0); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes nx-page-back {
+  from { opacity: 0; transform: translate3d(calc(var(--nx-page-shift) * -1), 0, 0); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes nx-page-switch {
+  from { opacity: 0; transform: translate3d(0, 6px, 0); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes nx-page-fade {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.nx-page-in     { animation: nx-page-in var(--nx-page-dur) var(--nx-page-ease) both; }
+.nx-page-back   { animation: nx-page-back var(--nx-page-dur) var(--nx-page-ease) both; }
+.nx-page-switch { animation: nx-page-switch var(--nx-page-dur) var(--nx-page-ease) both; }
+
+/* 11-28 晚 进设置: 整页 (.neox-shell__page.nx-page-in) 从透明滑进来, 里面正文列 (.settings-tab-anim) 又从透明浮起 ——
+ * 两层透明度相乘, 前 120ms 几乎是一整块空白, 看着像闪了一下。改成: 设置页底板直接在 (整页不动),
+ * 左侧导航从左边轻轻滑进来 (不从全透明开始), 正文列照旧浮起; 只动 transform / opacity。 */
+@keyframes nx-settings-nav-in {
+  from { opacity: .45; transform: translate3d(-10px, 0, 0); }
+  to   { opacity: 1; transform: none; }
+}
+.neox-shell__page.nx-page-in:has(> .neox-embedded-settings) { animation: none; }
+.neox-shell__page.nx-page-in > .neox-embedded-settings .settings-sidebar {
+  animation: nx-settings-nav-in calc(220ms * var(--nx-motion-scale, 1)) var(--nx-page-ease) both;
+}
+
+/* 细致动效通道关闭: 页面与页签转场 */
+html[data-motion-page="off"] :is(.nx-page-in, .nx-page-back, .nx-page-switch, .settings-tab-anim) {
+  animation: none !important;
+}
+html[data-motion-page="off"] .neox-shell__page.nx-page-in > .neox-embedded-settings .settings-sidebar {
+  animation: none !important;
+}
+
+/* 动效「关」档和系统「减少动态效果」: 只留一个短淡入, 不位移 */
+html[data-motion="off"] :is(.nx-page-in, .nx-page-back, .nx-page-switch, .settings-tab-anim) {
+  animation: nx-page-fade 120ms ease-out both;
+}
+html[data-motion="off"] .neox-shell__page.nx-page-in > .neox-embedded-settings .settings-sidebar { animation: none; }
+@media (prefers-reduced-motion: reduce) { .neox-shell__page.nx-page-in > .neox-embedded-settings .settings-sidebar { animation: none; } }
+@media (prefers-reduced-motion: reduce) {
+  :is(.nx-page-in, .nx-page-back, .nx-page-switch, .settings-tab-anim) { animation: nx-page-fade 120ms ease-out both; }
+}
+
+/* 11-29 两指滑前进 / 后退 (hooks/useSwipeNav.ts): 边上一颗小圆钮跟手长出来, 到位就触发, 松手淡掉。只动 opacity / transform */
+.nx-swipe-ind {
+  position: fixed;
+  z-index: 6000;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  opacity: 0;
+  color: var(--neox-fg-primary);
+  background: var(--neox-bg-card, #fff);
+  box-shadow: 0 0 0 .5px var(--neox-line), 0 6px 18px -8px rgba(0, 0, 0, .35);
+  transform: translateX(calc((var(--p, 0) - 1) * 14px)) scale(calc(.7 + var(--p, 0) * .3));
+  transition: opacity .16s ease-out;
+}
+.nx-swipe-ind[data-dir="forward"] { transform: translateX(calc((1 - var(--p, 0)) * 14px)) scale(calc(.7 + var(--p, 0) * .3)) rotate(180deg); }

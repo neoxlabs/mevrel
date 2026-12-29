@@ -1,0 +1,312 @@
+/* 「团队」药丸 + 团队面板 —— 设计稿 docs/internal/design/neox「组件 · 团队」
+ * logo 裸放 (不套框不加底色), 状态是右下角一颗小点; 颜色全走主题变量, 深浅色都成立。 */
+
+.nx-tb-stack { display: inline-flex; align-items: center; gap: 4px; }
+/* 药丸的图标位是 16×16 定死的 (dock.css), 里面的子元素还被设成 block —— 团队的 logo 一排要横着放开 */
+:root[data-theme-pack][data-theme] .nx-dock .nx-dock__pill-icon:has(> .nx-tb-stack) { width: auto; height: auto; }
+:root[data-theme-pack][data-theme] .nx-dock .nx-dock__pill-icon > .nx-tb-stack { display: inline-flex; flex-wrap: nowrap; }
+:root[data-theme-pack][data-theme] .nx-dock .nx-dock__pill-icon:has(> .nx-tb-stack)::after { display: none; }
+
+.nx-tb-av { position: relative; display: inline-grid; place-items: center; flex: none; }
+.nx-tb-av::after {
+  content: ''; position: absolute; right: -2px; bottom: -2px; width: 6px; height: 6px; border-radius: 50%;
+  background: var(--nx-tb-dot, transparent); box-shadow: 0 0 0 1.5px var(--neox-bg-card, #fff);
+}
+.nx-tb-av.is-run { --nx-tb-dot: var(--ask-blue, #4b7bec); }
+.nx-tb-av.is-ok { --nx-tb-dot: var(--neox-success-600, #3aa76d); }
+.nx-tb-av.is-stall { --nx-tb-dot: var(--neox-warning-600, #d68c28); }
+.nx-tb-av.is-err { --nx-tb-dot: var(--neox-danger-600, #d9534f); }
+.nx-tb-av.is-run::after { animation: nx-tb-pulse 1.4s ease-in-out infinite; }
+.nx-tb-av.is-q { width: 13px; height: 13px; border-radius: 50%; border: 1.5px dashed var(--neox-fg-hint, rgba(60, 50, 40, .3)); }
+.nx-tb-av.is-q::after { display: none; }
+@keyframes nx-tb-pulse { 50% { transform: scale(.6); opacity: .55; } }
+@media (prefers-reduced-motion: reduce) { .nx-tb-av.is-run::after { animation: none; } }
+
+/* 浮层标题里也会带药丸的图标 —— 一样放开宽度, 别压在「团队」两个字上 */
+:root[data-theme-pack][data-theme] .nx-dock .nx-dock__pop-icon:has(> .nx-tb-stack) { width: auto; height: auto; }
+:root[data-theme-pack][data-theme] .nx-dock .nx-dock__pop-icon:has(> .nx-tb-stack)::after { display: none; }
+
+/* 宽度跟着浮层走 (浮层自己有上限), 不自己撑 —— 自己撑会把右边的角色标签切掉 */
+.nx-tb-pop { width: 100%; min-width: 0; font-size: 13px; color: var(--neox-fg-primary); }
+.nx-tb-row { cursor: pointer; }
+
+.nx-tb-roles { display: flex; flex-wrap: wrap; gap: 6px; margin: 2px 2px 10px; }
+.nx-tb-role {
+  display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 10px 0 8px; border-radius: 13px;
+  background: var(--nx-cap-bg, rgba(60, 50, 40, .05)); font-size: 12.5px; color: var(--neox-fg-primary); border: 0;
+}
+.nx-tb-role { max-width: 100%; min-width: 0; }
+.nx-tb-role-names { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.nx-tb-role-model { color: var(--neox-fg-hint); white-space: nowrap; flex: none; }
+.nx-tb-role.is-add { background: none; box-shadow: inset 0 0 0 1px var(--nx-dock-line, rgba(60, 50, 40, .12)); color: var(--neox-fg-hint); cursor: pointer; }
+.nx-tb-role.is-add:hover { color: var(--neox-fg-primary); }
+
+.nx-tb-pop { container-type: inline-size; }
+.nx-tb-list { display: flex; flex-direction: column; gap: 2px; max-height: 52vh; overflow-y: auto; overflow-x: hidden; }
+/* 一个成员一行: logo (状态在 logo 上) · 在干什么 + 角色 · 右侧一个结果。点开才看细节 */
+.nx-tb-row {
+  display: flex; align-items: center; gap: 10px; height: 36px; padding: 0 10px; border-radius: 10px; min-width: 0;
+  transition: background var(--neox-dur-fast, 120ms) ease;
+}
+.nx-tb-row:hover { background: var(--nx-cap-bg, rgba(60, 50, 40, .045)); }
+.nx-tb-row.is-warn { background: color-mix(in srgb, var(--neox-warning-600, #d68c28) 8%, transparent); }
+.nx-tb-line { flex: 1 1 auto; min-width: 0; display: flex; align-items: baseline; gap: 8px; overflow: hidden; white-space: nowrap; }
+.nx-tb-task { min-width: 0; overflow: hidden; text-overflow: ellipsis; color: var(--neox-fg-primary); }
+.nx-tb-role-tag { flex: none; font-size: 12px; color: var(--neox-fg-hint); }
+.nx-tb-local { flex: none; font-size: 11px; color: #a78bfa; }
+@container (max-width: 320px) { .nx-tb-role-tag { display: none; } }
+/* 右侧结果: 纯文字 + 颜色, 不套底色块 */
+.nx-tb-res { flex: none; font-size: 12.5px; white-space: nowrap; font-variant-numeric: tabular-nums; color: var(--neox-fg-hint); }
+.nx-tb-res.is-run { color: var(--neox-fg-secondary); }
+.nx-tb-res.is-ok { color: var(--neox-success-600, #2c7f53); }
+.nx-tb-res.is-bad { color: var(--neox-danger-600, #b03a36); }
+.nx-tb-res.is-warn { color: var(--neox-warning-600, #b8741f); }
+.nx-tb-flag { flex: none; width: 6px; height: 6px; border-radius: 50%; background: var(--neox-warning-600, #d68c28); }
+.nx-tb-acts { flex: none; display: flex; gap: 4px; }
+.nx-tb-go { width: 24px; height: 24px; display: inline-grid; place-items: center; border: 0; border-radius: 50%; cursor: pointer; transition: transform .14s cubic-bezier(.34, 1.56, .64, 1), filter .15s ease; }
+.nx-tb-go.is-bad { color: #fff; background: var(--neox-danger-600, #d9534f); }
+.nx-tb-go.is-warn { color: #3a2a10; background: var(--neox-warning-500, #e8a23a); }
+.nx-tb-go:hover { transform: scale(1.08); filter: brightness(1.08); }
+.nx-tb-go:active { transform: scale(.94); }
+
+/* 在跑的成员: logo 外一圈转动的细弧 (比一颗跳动的点更像「在干活」) */
+.nx-tb-row > .nx-tb-av { width: 26px; height: 26px; }
+.nx-tb-row > .nx-tb-av.is-run::before {
+  content: ''; position: absolute; inset: 0; border-radius: 50%;
+  background: conic-gradient(from 0deg, transparent 0 62%, var(--ask-blue, #4b7bec) 100%);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 1.6px), #000 calc(100% - 1.5px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 1.6px), #000 calc(100% - 1.5px));
+  animation: nx-tb-spin 1.1s linear infinite;
+}
+.nx-tb-row > .nx-tb-av.is-run::after { display: none; }
+@keyframes nx-tb-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .nx-tb-row > .nx-tb-av.is-run::before { animation: none; } }
+
+.nx-tb-act {
+  flex: none;
+  height: 24px; padding: 0 10px; border-radius: 7px; border: 0; cursor: pointer;
+  background: var(--nx-cap-bg, rgba(60, 50, 40, .07)); color: var(--neox-fg-primary); font-size: 12px; font-weight: 500;
+  transition: transform var(--neox-dur-fast, 120ms) ease;
+}
+.nx-tb-act:hover { transform: translateY(-1px); }
+.nx-tb-act.is-danger { color: var(--neox-danger, #d4503e); }
+.nx-tb-acts > .nx-tb-res { align-self: center; margin-right: 4px; }
+
+/* 面板底栏: 「还有 N 个」+「全部停掉」 */
+.nx-tb-foot { display: flex; align-items: center; justify-content: flex-end; gap: 8px; padding: 6px 8px 2px; border-top: 1px solid var(--nx-dock-line, rgba(60, 50, 40, .07)); margin-top: 4px; }
+/* 放进输入框上方的浮层时: 浮层自己会滚, 列表不再套一层滚动 (两层滚动底栏会被藏到看不见); 底栏贴着浮层底 */
+.nx-dock__pop-body .nx-tb-list { max-height: none; overflow: visible; }
+.nx-dock__pop-body .nx-tb-foot { position: sticky; bottom: 0; background: var(--nx-cap-bg); margin-top: 0; padding-bottom: 4px; }
+.nx-tb-more { margin-right: auto; border: 0; background: none; padding: 0 5px; cursor: pointer; color: var(--neox-fg-secondary); font-size: 12px; }
+.nx-tb-more:hover { color: var(--neox-fg-primary); }
+
+.nx-tb-sep { height: 1px; background: var(--nx-dock-line, rgba(60, 50, 40, .07)); margin: 6px 8px; }
+.nx-tb-q { display: flex; align-items: center; gap: 12px; padding: 6px 13px; color: var(--neox-fg-hint); font-size: 12.5px; }
+
+/* ── 右侧「成员」Surface: 一个成员一个标签, 下面是它的时间线 ── */
+.nx-agents { display: flex; flex-direction: column; height: 100%; min-height: 0; container-type: inline-size; }
+/* 顶栏: 左边标签 (单个) 或汇总 (并排 / 列表), 右边三个看法 */
+.nx-agents-bar { display: flex; align-items: center; gap: 8px; flex: none; padding: 8px 10px; border-bottom: 1px solid var(--nx-dock-line, rgba(60, 50, 40, .08)); min-width: 0; }
+.nx-agents-tabs {
+  display: flex; gap: 4px; overflow-x: auto; flex: 1 1 auto; min-width: 0; scrollbar-width: none;
+  -webkit-mask: linear-gradient(90deg, #000 calc(100% - 28px), transparent);
+  mask: linear-gradient(90deg, #000 calc(100% - 28px), transparent);
+}
+.nx-agents-tabs::-webkit-scrollbar { display: none; }
+.nx-agents-sum { flex: 1 1 auto; min-width: 0; font-size: 13px; color: var(--neox-fg-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-left: 4px; }
+.nx-agents-sum .is-run { color: var(--ask-blue, #4b7bec); }
+.nx-agents-modes { flex: none; display: inline-flex; gap: 2px; padding: 2px; border-radius: 9px; background: var(--nx-cap-bg, rgba(60, 50, 40, .05)); }
+.nx-agents-mode {
+  width: 26px; height: 24px; display: grid; place-items: center; border: 0; border-radius: 7px; cursor: pointer;
+  background: none; color: var(--neox-fg-hint);
+  transition: background var(--neox-dur-fast, 120ms) ease, color var(--neox-dur-fast, 120ms) ease, transform var(--neox-dur-fast, 120ms) cubic-bezier(.34, 1.56, .64, 1);
+}
+.nx-agents-mode:hover { color: var(--neox-fg-primary); }
+.nx-agents-mode:active { transform: scale(.92); }
+.nx-agents-mode.is-on { background: var(--neox-bg-card, rgba(255, 255, 255, .9)); color: var(--neox-fg-primary); box-shadow: 0 1px 2px rgba(0, 0, 0, .12); }
+
+/* 单个: 派活那句折成一行, 点开全文 */
+.nx-ag-task {
+  flex: none; display: flex; gap: 10px; align-items: baseline; width: 100%; text-align: left; border: 0; cursor: pointer;
+  padding: 9px 16px; background: none; border-bottom: 1px solid var(--nx-dock-line, rgba(60, 50, 40, .06)); font-size: 13px;
+}
+.nx-ag-task-k { flex: none; font-size: 12px; color: var(--neox-fg-hint); }
+.nx-ag-task-v { min-width: 0; color: var(--neox-fg-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.nx-ag-task.is-open .nx-ag-task-v { white-space: pre-wrap; max-height: 40vh; overflow: auto; }
+
+/* 并排: 卡片宽度自适应 —— 右栏多宽就一行几张 (窄 1 张, 宽到 4~5 张) */
+.nx-ag-grid {
+  flex: 1; min-height: 0; overflow: auto; padding: 12px;
+  display: grid; gap: 10px; align-content: start;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+}
+.nx-ag-tile {
+  position: relative; overflow: hidden;
+  display: flex; flex-direction: column; gap: 10px; min-width: 0; padding: 12px 14px 12px; border-radius: 16px; cursor: pointer;
+  background: linear-gradient(180deg,
+    color-mix(in srgb, var(--neox-fg-primary, #222) 5.5%, transparent),
+    color-mix(in srgb, var(--neox-fg-primary, #222) 3%, transparent));
+  box-shadow: 0 1px 0 color-mix(in srgb, #fff 6%, transparent) inset, 0 10px 24px -16px rgba(0, 0, 0, .45);
+  transition: transform 180ms cubic-bezier(.34, 1.56, .64, 1), box-shadow 180ms ease, background 180ms ease;
+}
+.nx-ag-tile:hover { transform: translateY(-2px); box-shadow: 0 1px 0 color-mix(in srgb, #fff 8%, transparent) inset, 0 16px 32px -14px rgba(0, 0, 0, .5); }
+.nx-ag-tile:active { transform: scale(.985); }
+.nx-ag-tile.is-running::after, .nx-ag-tile.is-stalled::after {
+  content: ''; position: absolute; left: 12%; right: 12%; bottom: -18px; height: 36px; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--ask-blue, #4b7bec) 26%, transparent), transparent);
+}
+.nx-ag-tile.is-stalled::after { background: radial-gradient(closest-side, color-mix(in srgb, var(--neox-warning-600, #d68c28) 30%, transparent), transparent); }
+.nx-ag-tile-head { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.nx-ag-tile-who { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.nx-ag-tile-name { min-width: 0; font-size: 13px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.nx-ag-tile-time { display: flex; gap: 6px; align-items: baseline; min-width: 0; overflow: hidden; font-size: 11.5px; color: var(--neox-fg-hint); white-space: nowrap; }
+.nx-ag-tile-time .nx-ag-exec { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.nx-ag-tile-time .nx-ag-clock, .nx-ag-tile-time .nx-ag-eta { flex: none; }
+.nx-ag-tile-head > .nx-ag-chk { align-self: flex-start; margin-top: 2px; }
+.nx-ag-clock { font-variant-numeric: tabular-nums; font-feature-settings: 'tnum'; color: var(--neox-fg-secondary); font-size: 11.5px; }
+.nx-ag-eta { color: var(--ask-blue, #4b7bec); }
+
+/* logo + 进度环 */
+.nx-ag-plogo { position: relative; flex: none; display: inline-grid; place-items: center; }
+.nx-ag-plogo > svg { position: absolute; inset: 0; }
+.nx-ag-plogo-track { fill: none; stroke: color-mix(in srgb, var(--neox-fg-primary, #222) 9%, transparent); stroke-width: 2; }
+.nx-ag-plogo-arc { fill: none; stroke-width: 2; stroke-linecap: round; transition: stroke-dasharray 600ms ease; }
+.nx-ag-plogo.is-run .nx-ag-plogo-arc { stroke: var(--ask-blue, #4b7bec); }
+.nx-ag-plogo.is-ok .nx-ag-plogo-arc { stroke: var(--neox-success-600, #3aa76d); }
+.nx-ag-plogo.is-warn .nx-ag-plogo-arc { stroke: var(--neox-warning-600, #d68c28); }
+.nx-ag-plogo.is-bad .nx-ag-plogo-arc { stroke: var(--neox-danger-600, #d9534f); }
+.nx-ag-plogo.is-muted .nx-ag-plogo-arc { stroke: transparent; }
+.nx-ag-plogo.is-spin > svg { animation: nx-tb-spin 1.2s linear infinite; }
+.nx-ag-plogo-in { position: relative; display: grid; place-items: center; }
+.nx-ag-plogo-in .nx-tb-av::after { display: none; }
+
+/* 真实检查: 勾 / 叉 + 数 */
+.nx-ag-chk { flex: none; display: inline-flex; align-items: center; gap: 3px; height: 20px; padding: 0 7px; border-radius: 10px; font-size: 12px; font-variant-numeric: tabular-nums; }
+.nx-ag-chk b { font-weight: 600; }
+.nx-ag-chk.is-ok { color: var(--neox-success-600, #2c7f53); background: color-mix(in srgb, var(--neox-success-600, #3aa76d) 13%, transparent); }
+.nx-ag-chk.is-bad { color: var(--neox-danger-600, #b03a36); background: color-mix(in srgb, var(--neox-danger-600, #d9534f) 13%, transparent); }
+.nx-ag-chk.is-warn { color: var(--neox-warning-600, #a8691c); background: color-mix(in srgb, var(--neox-warning-600, #d68c28) 14%, transparent); }
+.nx-ag-chk.is-muted { color: var(--neox-fg-hint); background: color-mix(in srgb, var(--neox-fg-primary, #222) 6%, transparent); }
+.nx-ag-chk-k { font-size: 11px; }
+
+/* 底栏: 步数 · 文件 · 用量 —— 一行、左对齐、同一个字号同一条基线; 只放一眼读得懂的 */
+.nx-ag-tile-foot {
+  margin-top: auto; flex: none;
+  display: flex; align-items: center; gap: 14px; min-width: 0; height: 18px;
+  font-size: 11.5px; color: var(--neox-fg-hint); font-variant-numeric: tabular-nums; white-space: nowrap;
+}
+.nx-ag-files { display: inline-flex; align-items: center; gap: 3px; min-width: 0; }
+.nx-ag-file { display: inline-grid; place-items: center; width: 14px; height: 14px; }
+.nx-ag-files-n { margin-left: 2px; }
+/* 谁在干: 我们的模型是灰字; 本机外部工具带一点品牌外的强调色, 跟子 Agent 区分开 */
+.nx-ag-exec { color: var(--neox-fg-secondary); }
+.nx-ag-exec.is-external { color: #a78bfa; }
+/* 交付了的卡片退一档, 在跑的才是主角; 交付那句只留一行 */
+.nx-ag-tile.is-completed, .nx-ag-tile.is-aborted { background: color-mix(in srgb, var(--neox-fg-primary, #222) 2.5%, transparent); box-shadow: none; }
+.nx-ag-tile.is-completed .nx-ag-tile-log li.is-now.is-text,
+.nx-ag-tile.is-aborted .nx-ag-tile-log li.is-now.is-text { -webkit-line-clamp: 1; }
+.nx-ag-tile.is-completed .nx-ag-tile-log, .nx-ag-tile.is-aborted .nx-ag-tile-log { min-height: 0; }
+.nx-ag-tile.is-failed, .nx-ag-tile.is-interrupted { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--neox-danger-600, #d9534f) 28%, transparent); }
+.nx-ag-tok { color: var(--neox-fg-hint); font-size: 11.5px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* 团队一条: 并发槽位 · 全队进度 · 总用量 · 总用时 */
+.nx-ag-strip { flex: 1 1 auto; min-width: 0; display: flex; align-items: center; gap: 14px; padding-left: 4px; }
+.nx-ag-slots { display: inline-flex; gap: 3px; flex: none; }
+.nx-ag-slots i { width: 7px; height: 14px; border-radius: 3px; background: color-mix(in srgb, var(--neox-fg-primary, #222) 10%, transparent); }
+.nx-ag-slots i.is-on { background: var(--ask-blue, #4b7bec); animation: nx-ag-breath 1.8s ease-in-out infinite; }
+/* 外部成员 (本机 Codex / Claude Code): 不占名额, 隔开一点画成另一种颜色 */
+.nx-ag-slots-ext { display: inline-flex; gap: 3px; margin-left: 5px; }
+.nx-ag-slots i.is-ext { background: #a78bfa; animation: nx-ag-breath 1.8s ease-in-out infinite; }
+.nx-ag-slots i.is-q { background: none; box-shadow: inset 0 0 0 1.2px color-mix(in srgb, var(--neox-fg-primary, #222) 25%, transparent); }
+@keyframes nx-ag-breath { 50% { opacity: .55; } }
+.nx-ag-progress { flex: 1 1 auto; min-width: 40px; max-width: 220px; display: flex; gap: 2px; height: 6px; }
+.nx-ag-progress i { flex: 1; border-radius: 3px; background: color-mix(in srgb, var(--neox-fg-primary, #222) 10%, transparent); }
+.nx-ag-progress i.is-completed { background: var(--neox-success-600, #3aa76d); }
+.nx-ag-progress i.is-running { background: var(--ask-blue, #4b7bec); }
+.nx-ag-progress i.is-stalled { background: var(--neox-warning-600, #d68c28); }
+.nx-ag-progress i.is-failed, .nx-ag-progress i.is-interrupted { background: var(--neox-danger-600, #d9534f); }
+.nx-ag-tok.is-team { margin-left: 0; }
+@media (prefers-reduced-motion: reduce) { .nx-ag-slots i.is-on, .nx-ag-plogo.is-spin > svg { animation: none; } }
+/* 最近几步: 越早越淡, 最后一行 = 现在在干什么, 最醒目 */
+.nx-ag-tile-log { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 3px; min-height: 40px; justify-content: flex-end; }
+.nx-ag-tile-log li {
+  font-size: 12px; color: var(--neox-fg-hint); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  opacity: calc(1 - var(--i, 1) * .2);
+}
+.nx-ag-tile-log li.is-now { opacity: 1; font-size: 13px; color: var(--neox-fg-primary); display: flex; align-items: center; gap: 6px; }
+.nx-ag-tile-log li.is-now.is-text { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+/* 交付了的成员: 最后一句是它交付时说的, 降一档 (现在在干的才最醒目) */
+.nx-ag-tile-log li.is-now.is-done { color: var(--neox-fg-secondary); font-size: 12.5px; }
+.nx-ag-tile-log li.is-now.is-pending::before,
+.nx-ag-line-now.is-pending::before {
+  content: ''; flex: none; width: 9px; height: 9px; border-radius: 50%;
+  border: 1.5px solid color-mix(in srgb, var(--ask-blue, #4b7bec) 25%, transparent); border-top-color: var(--ask-blue, #4b7bec);
+  animation: nx-tb-spin .9s linear infinite;
+}
+
+/* 列表: 人多时一人一行, 只看「现在在干什么」和结果 */
+.nx-ag-list { flex: 1; min-height: 0; overflow: auto; padding: 6px 8px; display: flex; flex-direction: column; gap: 1px; }
+.nx-ag-line {
+  display: flex; align-items: center; gap: 10px; height: 38px; padding: 0 10px; border-radius: 10px; cursor: pointer; min-width: 0;
+  transition: background var(--neox-dur-fast, 120ms) ease;
+}
+.nx-ag-line:hover { background: var(--nx-cap-bg, rgba(60, 50, 40, .045)); }
+.nx-ag-line > .nx-tb-av { width: 24px; height: 24px; }
+.nx-ag-line-name { flex: 0 1 34%; min-width: 0; font-size: 13px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* block 而不是 flex: flex 容器里的文字不吃 text-overflow, 长句会被硬切而不是出省略号 */
+.nx-ag-line-now { flex: 1 1 auto; min-width: 0; font-size: 12.5px; color: var(--neox-fg-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; }
+.nx-ag-line-now.is-pending::before { display: inline-block; vertical-align: -1px; margin-right: 6px; }
+.nx-ag-line-now.is-done { color: var(--neox-fg-hint); }
+.nx-ag-line-steps { flex: none; font-size: 12px; color: var(--neox-fg-hint); font-variant-numeric: tabular-nums; }
+.nx-ag-line .nx-ag-exec { flex: none; white-space: nowrap; font-size: 12px; }
+.nx-ag-line .nx-ag-line-name { flex: 0 1 30%; min-width: 72px; }
+.nx-ag-line > .nx-ag-chk, .nx-ag-line > .nx-ag-clock { flex: none; }
+@container (max-width: 560px) { .nx-ag-line .nx-ag-exec { display: none; } }
+@container (max-width: 380px) { .nx-ag-line-steps { display: none; } .nx-ag-line-name { flex-basis: 40%; } }
+/* 11-15 第二版: 网格固定几列, 每行状态 / 时间竖着对齐 (logo | 名字 | 在干什么 | 状态图标 | 用时) */
+.nx-ag-line { display: grid; grid-template-columns: 24px minmax(72px, 30%) minmax(0, 1fr) 36px 44px; gap: 10px; }
+.nx-ag-line .nx-ag-clock { text-align: right; font-variant-numeric: tabular-nums; font-size: 12px; color: var(--neox-fg-hint); }
+.nx-ag-mark { justify-self: center; display: inline-grid; place-items: center; min-width: 18px; height: 18px; border-radius: 50%; }
+.nx-ag-mark.is-bad { color: #fff; background: var(--neox-danger-600, #d9534f); }
+.nx-ag-mark.is-warn { color: #3a2a10; background: var(--neox-warning-500, #e8a23a); }
+.nx-ag-mark.is-num { border-radius: 0; background: none; font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.nx-ag-mark.is-num.is-ok { color: var(--neox-success-600, #3aa76d); }
+.nx-ag-mark.is-num.is-bad { color: var(--neox-danger-600, #d9534f); }
+@media (prefers-reduced-motion: reduce) {
+  .nx-ag-tile-log li.is-now.is-pending::before, .nx-ag-line-now.is-pending::before,
+  .nx-ag-tile > .nx-ag-tile-head > .nx-tb-av.is-run::before, .nx-ag-line > .nx-tb-av.is-run::before { animation: none; }
+}
+.nx-agents-tab {
+  display: inline-flex; align-items: center; gap: 7px; height: 30px; padding: 0 12px 0 9px; border-radius: 9px; border: 0; cursor: pointer;
+  background: none; color: var(--neox-fg-secondary); font-size: 13px; white-space: nowrap;
+  transition: background var(--neox-dur-fast, 120ms) ease, transform var(--neox-dur-fast, 120ms) ease;
+}
+.nx-agents-tab:hover { background: var(--nx-cap-bg, rgba(60, 50, 40, .05)); }
+.nx-agents-tab.is-on { background: var(--nx-cap-bg, rgba(60, 50, 40, .07)); color: var(--neox-fg-primary); font-weight: 500; }
+.nx-agents-tab-name { max-width: 160px; overflow: hidden; text-overflow: ellipsis; }
+/* 外壳是 .agent-timeline (样式要挂在它下面), 但这里不要它的整屏网格 / 底部浮层留白 */
+.nx-agents-body { flex: 1; min-height: 0; overflow: auto; }
+.nx-agents-body.agent-timeline { display: block; height: auto; padding: 12px 0 24px; --atl-bottom-float-h: 0px; }
+/* 主时间线给顶栏留的 52px 上内边距, 成员面板没有顶栏 —— 第一行前空出一截 (11-25 走查) */
+/* 压的是 html:root[data-platform="darwin"][data-theme] .neox-shell .agent-timeline .atl-feed (mac 给红绿灯留的 52px) */
+/* 主时间线顶上 0-36px 全透明、80px 才全显的渐隐 (shell-lift.css, 给浮在上面的标题行让位) 也一起压掉:
+ * 成员面板顶上没有浮层, 那段遮罩把成员正文抹成一条空白带 (12-15 用户截图「顶部有一块样式不行」) */
+html:root[data-platform][data-theme] .neox-shell .nx-agents-body.agent-timeline .atl-feed { padding-top: 0; -webkit-mask-image: none; mask-image: none; }
+.neox-shell .nx-agents-body .atl-feed > .atl-row-clamp,
+.neox-shell .nx-agents-body .atl-feed__virtual-item > .atl-row-clamp,
+html:root[data-theme-skin][data-theme] .neox-shell .nx-agents-body.agent-timeline :is(.atl-feed, .atl-feed__virtual-item) > .atl-row-clamp { padding-left: 16px; padding-right: 16px; }
+.neox-shell .nx-agents-body .atl-feed > .atl-row-clamp[data-atl-wide-content],
+.neox-shell .nx-agents-body .atl-feed__virtual-item > .atl-row-clamp[data-atl-wide-content] { padding-left: 16px !important; padding-right: 16px !important; }
+.nx-agents-body .markdown-content .md-code-block {
+  margin: 8px 0 !important;
+  background: color-mix(in srgb, var(--neox-fg-primary, #222) 7%, transparent) !important;
+}
+.nx-agents-body .markdown-content .md-code-block pre { padding: 8px 12px !important; line-height: 1.5 !important; }
+.nx-agents-body .markdown-content .md-code-line:first-child { padding-right: 56px; }
+.nx-agents-body .markdown-content > p,
+.nx-agents-body .markdown-content li > p { margin: 4px 0; }
+.nx-agents-body .markdown-content :is(h1, h2, h3, h4) { margin: 14px 0 4px; }
+.nx-agents-body .markdown-content :is(ul, ol) { margin: 4px 0; }
+.nx-agents-empty { padding: 40px 16px; text-align: center; color: var(--neox-fg-hint); font-size: 13px; }
+/* 本机外部 Agent 的 logo (AgentBrandLogo): Pi / OpenCode / Kimi 是黑色标记, 深色主题反一下 */
+[data-theme='dark'] img[data-hub-logo='pi'], [data-theme='dark'] img[data-hub-logo='opencode'], [data-theme='dark'] img[data-hub-logo='kimi_code'] { filter: invert(1); }

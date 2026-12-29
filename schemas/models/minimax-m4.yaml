@@ -1,0 +1,48 @@
+# MiniMax-M4
+#
+# 官方规格 (2026-12 发布, 2026-12-28 核对):
+#   · 2.74T 总参数 / 66B 激活参数原生多模态 MoE (文本/图像/视频), 1M 上下文, 262K-524K 输出。
+#   · 自适应思考始终开启不可关闭 (传 effort:none 或 thinking:disabled 返回 HTTP 400 code 2013),
+#     不给 off 档; reasoning_effort 五档 low/medium/high/xhigh/max, 伴随 reasoning_split:true。
+#   · 官方默认 max, 这里默认取 high 避免日常任务过度思考。
+#   · 官方定价: 输入 $0.80 / 缓存读 $0.05 / 输出 $3.10 每百万 token。
+id: minimax-m4
+display_name: MiniMax M4
+family: minimax
+released: 2026-12
+availability: ga
+
+context_window: 1000000
+max_output_tokens: 262144
+
+upstream_slugs:
+  prov_openrouter: minimax/minimax-m4
+
+capabilities:
+  vision: true
+  tool_use: true
+  reasoning_blocks: true
+  thinking:
+    supported: true
+    default_level: high
+  reasoning_effort:
+    supported: true
+    field: reasoning_effort
+    values: [low, medium, high, xhigh, max]
+    default: high
+  prompt_cache:
+    supported: true
+    type: openai-prompt-cache
+
+effort_map:
+  low:    { reasoning_effort: low,    reasoning_split: true }
+  medium: { reasoning_effort: medium, reasoning_split: true }
+  high:   { reasoning_effort: high,   reasoning_split: true }
+  xhigh:  { reasoning_effort: xhigh,  reasoning_split: true }
+  max:    { reasoning_effort: max,    reasoning_split: true }
+
+pricing:
+  input_per_mtok: 0.80
+  cached_input_per_mtok: 0.05
+  output_per_mtok: 3.10
+  currency: USD

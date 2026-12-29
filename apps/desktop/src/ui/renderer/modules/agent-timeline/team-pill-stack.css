@@ -1,0 +1,43 @@
+/* 输入框团队药丸 (I-12): 叠放的成员 logo + 在跑人数; 点开的团队浮层弹性进场。只动 transform / opacity。 */
+
+.nx-tb-stack.nx-tps { gap: 5px; align-items: center; }
+.nx-tps-logos { display: inline-flex; align-items: center; }
+.nx-tps-logos > .nx-tps-av {
+  width: 16px; height: 16px; border-radius: 50%;
+  /* 垫一圈跟胶囊同色的底: 叠起来分得清前后, 看着不像套了框 */
+  background: var(--nx-cap-bg, var(--neox-bg-card, #fbfaf7));
+  box-shadow: 0 0 0 1.5px var(--nx-cap-bg, var(--neox-bg-card, #fbfaf7));
+}
+/* 12-04: logo 改单色剪影后不再叠放 (剪影叠在一起分不清), 并排留 3px */
+.nx-tps-logos > .nx-tps-av + .nx-tps-av { margin-left: 3px; }
+.nx-tps-logos > .nx-tps-av.is-q { width: 12px; height: 12px; margin-left: -2px; background: none; box-shadow: none; }
+.nx-tps-logos > .nx-tps-av::after { box-shadow: 0 0 0 1.5px var(--nx-cap-bg, var(--neox-bg-card, #fbfaf7)); }
+
+/* 在跑人数: 数字变了从下往上换一下 */
+.nx-tps-n {
+  font-size: 12px; font-weight: 600; line-height: 1; font-variant-numeric: tabular-nums;
+  color: var(--neox-fg-primary);
+  animation: nx-tps-n-in 360ms cubic-bezier(.34, 1.56, .64, 1) both;
+}
+@keyframes nx-tps-n-in {
+  from { opacity: 0; transform: translateY(5px) scale(.8); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* 点开的团队浮层: 从药丸上方弹出来, 带一点回弹 (盖过 dock 通用的平移淡入) */
+:root[data-theme-pack][data-theme] .nx-dock .nx-dock__pop:has(.nx-tb-pop) {
+  transform-origin: 24px 100%;
+  animation: nx-tps-pop-in 340ms cubic-bezier(.34, 1.56, .64, 1) both;
+}
+@keyframes nx-tps-pop-in {
+  from { opacity: 0; transform: translateY(8px) scale(.94); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* 面板每行的用时: 提示灰等宽数字, 不抢主文字 */
+.nx-tb-time { flex: none; font-size: 12px; color: var(--neox-fg-hint); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+@media (prefers-reduced-motion: reduce) {
+  .nx-tps-n { animation: none; }
+  :root[data-theme-pack][data-theme] .nx-dock .nx-dock__pop:has(.nx-tb-pop) { animation: none; }
+}

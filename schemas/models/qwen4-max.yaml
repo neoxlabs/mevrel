@@ -1,0 +1,47 @@
+# Qwen4-Max
+#
+# 官方规格 (2026-11-11 预览 / 2026-11-16 正式转正, 2026-11-18 核对):
+#   · 上下文 100 万 token (非思考模式最大输入 991,808); 最大输出 393,216
+#     —— 注意这是「思考 + 最终回答」共用的预算, 不是单独答题额度。
+#   · 真多模态: 文本 / 图片 (最大 16M 像素) / 视频 (最长 2 小时 / 2GB); 输出纯文本。
+#   · 思考默认开启, reasoning_effort 三档 low / medium / xhigh;
+#     思考预算默认 131,072 token, 最大 262,144。
+#   · 定价 (新加坡区域): 输入 $1.50 / 输出 $4.50 / 缓存命中 $0.075 每百万 token
+#     (比 Qwen3.8-Max 的 $2/$6 各降四分之一)。
+#   · 兼容 OpenAI 与 Anthropic 两套 API; Function Calling / 结构化输出 / 联网搜索 / MCP / 显式缓存齐全。
+#   · 预览期 ID 是 qwen4-max-preview (别名 qwen4.0-max-preview), 正式 ID 是 qwen4-max。
+id: qwen4-max
+display_name: Qwen4 Max
+family: qwen
+released: 2026-11-16
+availability: ga
+
+context_window: 1000000
+max_output_tokens: 393216
+
+upstream_slugs:
+  prov_openrouter: qwen/qwen4-max
+
+capabilities:
+  vision: true
+  tool_use: true
+  reasoning_blocks: true
+  thinking:
+    supported: true
+    field: enable_thinking
+    default_level: medium
+  prompt_cache:
+    supported: true
+    type: openai-prompt-cache
+
+# 思考默认开启; 三档只改深浅, 官方没有给"零思考"的档位。
+effort_map:
+  low:    { enable_thinking: true, reasoning_effort: low }
+  medium: { enable_thinking: true, reasoning_effort: medium }
+  xhigh:  { enable_thinking: true, reasoning_effort: xhigh }
+
+pricing:
+  input_per_mtok: 1.50
+  cached_input_per_mtok: 0.075
+  output_per_mtok: 4.50
+  currency: USD

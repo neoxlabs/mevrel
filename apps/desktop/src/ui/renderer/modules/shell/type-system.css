@@ -1,0 +1,586 @@
+
+.neox-shell {
+  --ty-fg2: color-mix(in srgb, var(--neox-fg-primary) 68%, var(--neox-bg-card, #fbfaf7));
+  --ty-line: color-mix(in srgb, var(--neox-fg-primary) 9%, transparent);
+  --ty-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", sans-serif;
+}
+/* Windows 没有 SF / 苹方, 对话列留在原来的字体栈 (含 'Neox Rounded Win' 区间别名) */
+html:root:not([data-platform="darwin"]) .neox-shell { --ty-sans: var(--neox-font-sans); }
+
+/* ── 对话列: 一种字 ─────────────────────────────────────────────────────── */
+html:root .neox-shell .agent-timeline .atl-feed,
+html:root .neox-shell .agent-timeline .atl-composer__input,
+html:root .neox-shell .agent-timeline .atl-msg__text,
+html:root .neox-shell .agent-timeline .nx-wp,
+html:root .neox-shell .agent-timeline .atl-turnfold__head {
+  font-family: var(--ty-sans);
+}
+
+/* 设置页给时间线的两个独立乘数。在这里（而非 :root）组合，读取当前会话根上的值。
+ * 100%/100% 保留原有字号、行高及工具行网格；调大字时行框也跟着长，避免多行互叠。 */
+.neox-shell .agent-timeline { --ty-leading: calc(var(--nx-fs-scale, 1) * var(--nx-lh-scale, 1)); }
+
+/* 12-11 对标 WorkBuddy 同屏截图: 回答正文跟侧栏同一档 (14), 13.5 比侧栏小一圈; 行距在 clay-studio 同步到 24 */
+html:root .neox-shell .agent-timeline--code .atl-msg.is-assistant:not(.atl-turnfold__body *) .markdown-content {
+  --atl-fs-body: calc(14px * var(--nx-fs-scale, 1));
+  font-size: var(--atl-fs-body);
+}
+
+html:root .neox-shell .agent-timeline .nx-trow { min-height: calc(26px * var(--ty-leading)); }
+html:root .neox-shell .agent-timeline :is(.nx-trow__v, .nx-tgroup__sum),
+html:root .neox-shell .agent-timeline--code .nx-trow__o {
+  font-size: calc(13px * var(--nx-fs-scale, 1));
+  line-height: calc(28px * var(--ty-leading));
+}
+html:root .neox-shell .agent-timeline :is(.nx-trow__m, .nx-trow__d, .nx-tgroup__rest) {
+  font-size: calc(12px * var(--nx-fs-scale, 1));
+  line-height: calc(28px * var(--ty-leading));
+}
+
+/* 用户气泡: 跟正文同字号 (你说的和它说的一样大) */
+html:root .neox-shell .agent-timeline .atl-msg__text.atl-msg__text--user,
+html:root .neox-shell .agent-timeline .atl-msg__text--user .atl-msg__plain {
+  /* 12-04: 14/22 → 13/21 (跟 Codex 同比例截图对比, 我们整体大约 25%; 正文同步降到 13, 见 clay-studio「12-04 第二版」) */
+  /* 12-11: 正文回到 14 (对标 WorkBuddy), 气泡跟着 14 / 22 */
+  font-size: calc(14px * var(--nx-fs-scale, 1)) !important;
+  line-height: calc(22px * var(--ty-leading)) !important;
+  letter-spacing: 0 !important;
+}
+/* 圆角跟主面板同一个数 (12-03 用户定「全部跟面板 20」, 见 clay-studio.css 末尾「圆角统一」) */
+html:root .neox-shell .agent-timeline .atl-msg__text.atl-msg__text--user { padding: 8px 14px !important; border-radius: var(--clay-slab-radius, 20px) !important; }
+
+/* 回合头「做好了 · 2 分 8 秒 · 21 步」: 13 · 高 32 · r10 · 下面留 14 (留白在 clay-studio .atl-turnfold) */
+html:root .neox-shell .agent-timeline .atl-turnfold__head.atl-turnfold__head {
+  min-height: max(32px, calc(32px * var(--ty-leading)));
+  height: max(32px, calc(32px * var(--ty-leading)));
+  border-radius: 10px;
+  padding: 0 12px;
+  font-size: calc(13px * var(--nx-fs-scale, 1));
+}
+html:root .neox-shell .agent-timeline .atl-turnfold__label { font-size: calc(13px * var(--nx-fs-scale, 1)) !important; line-height: calc(20px * var(--ty-leading)); }
+html:root .neox-shell .agent-timeline .atl-turnfold.is-plainhead > .atl-turnfold__head.atl-turnfold__head {
+  width: auto;
+  height: max(28px, calc(28px * var(--ty-leading)));
+  min-height: max(28px, calc(28px * var(--ty-leading)));
+  padding: 0;
+  gap: 4px;
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  color: var(--neox-fg-muted);
+}
+html:root .neox-shell .agent-timeline .atl-turnfold.is-plainhead > .atl-turnfold__head:hover { background: transparent; color: var(--neox-fg-primary); }
+html:root .neox-shell .agent-timeline .atl-turnfold.is-plainhead .atl-turnfold__label { color: inherit; font-weight: 400; }
+html:root .neox-shell .agent-timeline .atl-turnfold.is-plainhead .atl-turnfold__icon:empty { display: none; }
+html:root .neox-shell .agent-timeline .atl-turnfold.is-plainhead .atl-turnfold__icon { display: inline-flex; align-items: center; color: inherit; }
+html:root .neox-shell .agent-timeline .atl-turnfold.is-plainhead .atl-turnfold__lineic { display: block; }
+html:root .neox-shell .agent-timeline .atl-turnfold.is-plainhead .atl-turnfold__lineic.is-fail { color: #d9a23a; }
+html:root .neox-shell .agent-timeline .atl-turnfold.is-plainhead .atl-turnfold__caret { display: inline-flex; color: inherit; opacity: .8; transition: transform 200ms cubic-bezier(.2, .9, .3, 1); transform: rotate(-90deg); }
+html:root .neox-shell .agent-timeline .atl-turnfold.is-plainhead.atl-turnfold--open .atl-turnfold__caret { transform: none; }
+
+html:root .neox-shell .agent-timeline .atl-turnfold__body .atl-msg__text,
+html:root .neox-shell .agent-timeline .atl-turnfold__body .atl-msg__text .md-paragraph,
+html:root .neox-shell .agent-timeline .atl-turnfold__body .atl-msg__text li {
+  font-size: calc(13px * var(--nx-fs-scale, 1)) !important;
+  line-height: calc(22px * var(--ty-leading)) !important;
+  letter-spacing: 0 !important;
+  color: var(--nx-msg-fg, var(--ty-fg2)) !important;
+}
+
+/* 工具行: 13 · 高 28 · 图标 16 · 动词灰 1 / 对象灰 3 / 次数 12 */
+html:root .neox-shell .agent-timeline .nx-wp__row { min-height: max(28px, calc(28px * var(--ty-leading))); gap: 8px; font-size: calc(13px * var(--nx-fs-scale, 1)); line-height: calc(20px * var(--ty-leading)); }
+html:root .neox-shell .agent-timeline .nx-wp__step { color: var(--neox-fg-primary); }
+html:root .neox-shell .agent-timeline .nx-wp-glyph,
+html:root .neox-shell .agent-timeline .nx-wp-glyph img { width: 16px !important; height: 16px !important; }
+html:root .neox-shell .agent-timeline .nx-wp__tx em { color: var(--neox-fg-hint); }
+html:root .neox-shell .agent-timeline .nx-wp__n { font-size: calc(12px * var(--nx-fs-scale, 1)); }
+
+/* ── 回答正文 ──────────────────────────────────────────────────────────── */
+html:root .neox-shell .agent-timeline .atl-msg__body .md-paragraph,
+html:root .neox-shell .agent-timeline .atl-msg__body li,
+html:root .neox-shell .agent-timeline .atl-msg__body blockquote,
+html:root .neox-shell .agent-timeline--code .atl-msg.is-assistant .markdown-content :is(.md-paragraph, p, li):not(.md-mermaid *) {
+  font-weight: 400 !important;
+  line-height: calc(var(--nx-para-lh, 24px) * var(--ty-leading)) !important;
+  letter-spacing: 0 !important;
+}
+html:root .neox-shell .agent-timeline .markdown-content.atl-msg__md .md-paragraph { margin: 0 0 12px; }
+html:root .neox-shell .agent-timeline .markdown-content.atl-msg__md .md-paragraph:last-child { margin-bottom: 0; }
+html:root .neox-shell .agent-timeline .markdown-content.atl-msg__md li { margin: 4px 0 !important; }
+html:root .neox-shell .agent-timeline .markdown-content.atl-msg__md :is(ul, ol) { margin: 0 0 12px !important; }
+html:root .neox-shell .agent-timeline .markdown-content.atl-msg__md li::marker { color: var(--neox-fg-hint); }
+/* 12-04 第二版 (同比例截图量字宽: Codex 小标题 23.5 px/字, 正文 18.6, 约 1.26 倍): h1 18 · h2 17 · h3 16 · h4-6 14.5 */
+html:root .neox-shell .agent-timeline .markdown-content.atl-msg__md :is(h1, h2) {
+  font-size: calc(18px * var(--nx-fs-scale, 1)) !important;
+  line-height: calc(26px * var(--ty-leading)) !important;
+  font-weight: 600 !important;
+  letter-spacing: 0 !important;
+  margin: 24px 0 8px !important;
+}
+html:root .neox-shell .agent-timeline .markdown-content.atl-msg__md h2 { font-size: calc(17px * var(--nx-fs-scale, 1)) !important; line-height: calc(25px * var(--ty-leading)) !important; }
+html:root .neox-shell .agent-timeline .markdown-content.atl-msg__md :is(h3, h4, h5, h6) {
+  font-size: calc(14.5px * var(--nx-fs-scale, 1)) !important;
+  line-height: calc(22.5px * var(--ty-leading)) !important;
+  font-weight: 600 !important;
+  letter-spacing: 0 !important;
+  margin: 16px 0 4px !important;
+}
+html:root .neox-shell .agent-timeline .markdown-content.atl-msg__md h3 { font-size: calc(16px * var(--nx-fs-scale, 1)) !important; line-height: calc(24px * var(--ty-leading)) !important; }
+html:root .neox-shell .agent-timeline .markdown-content.atl-msg__md > :is(h1, h2, h3, h4):first-child { margin-top: 0 !important; }
+html:root .neox-shell .agent-timeline .markdown-content.atl-msg__md blockquote { color: var(--ty-fg2); }
+
+/* 表格: 外框只画在外层 .md-table-scroller 上 (内层 .md-table-wrapper 清零, 彻底消除双层顶边和底部空隙!) */
+html:root .neox-shell .agent-timeline .markdown-content.atl-msg__md .md-table-scroller {
+  margin: 6px 0 16px !important;
+  border-radius: 10px !important;
+  /* 11-29 跟玻璃主题走: 发丝边画在内阴影里 (变量在 timeline-polish.css G-01) */
+  border: 0 !important;
+  box-shadow: inset 0 0 0 0.5px var(--tl-glass-edge, var(--ty-line)), inset 0 1px 0 var(--tl-glass-hi, transparent), var(--tl-glass-shadow, none) !important;
+  overflow: hidden !important;
+  background: var(--tl-glass-bg, var(--neox-bg-card, #fff));
+}
+html:root .neox-shell .agent-timeline .markdown-content.atl-msg__md .md-table-scroller > .md-table-wrapper {
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  background: transparent !important;
+}
+html:root .neox-shell .agent-timeline .markdown-content.atl-msg__md .md-table-wrapper:not(.md-table-scroller > .md-table-wrapper) {
+  margin: 6px 0 16px !important;
+  border-radius: 10px !important;
+  box-shadow: inset 0 0 0 1px var(--ty-line) !important;
+  overflow: hidden;
+}
+html:root .neox-shell .agent-timeline .markdown-content.atl-msg__md table {
+  margin: 0 !important;
+  width: 100%;
+  --nx-md-cell-lh: calc(20px * var(--ty-leading));
+  font-size: calc(13px * var(--nx-fs-scale, 1)) !important;
+  line-height: calc(20px * var(--ty-leading)) !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+/* 表头跟正文同号 13 (11-27 参照 ZCode: 表头靠淡色 + 500 区分, 不靠小一号); 正文格上下 8 → 7, 行高 37 → 35 */
+html:root .neox-shell .agent-timeline .markdown-content.atl-msg__md th {
+  font-size: calc(13px * var(--nx-fs-scale, 1)) !important;
+  font-weight: 500 !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+  color: var(--ty-fg2) !important;
+  background: color-mix(in srgb, var(--neox-fg-primary) 3.5%, transparent) !important;
+  padding: 7px 12px !important;
+  border: 0 !important;
+}
+html:root .neox-shell .agent-timeline .markdown-content.atl-msg__md td {
+  font-size: calc(13px * var(--nx-fs-scale, 1)) !important;
+  font-weight: 400 !important;
+  letter-spacing: 0 !important;
+  padding: 7px 12px !important;
+  border: 0 !important;
+  border-top: 1px solid var(--ty-line) !important;
+  box-shadow: none !important;
+  vertical-align: top;
+}
+html:root .neox-shell .agent-timeline .markdown-content.atl-msg__md td:first-child { font-weight: 500 !important; }
+html:root .neox-shell .agent-timeline .markdown-content.atl-msg__md :is(th, td) + :is(th, td) { box-shadow: none !important; border-left: 0 !important; }
+html:root .neox-shell .agent-timeline .markdown-content.atl-msg__md tr { border: 0 !important; background: none !important; }
+
+/* 回答下面那行 (时间 + 复制 / 朗读 / 重试): 时间 12 灰 3 */
+html:root .neox-shell .agent-timeline .atl-msg__footer-time { font-size: 12px !important; font-weight: 400 !important; color: var(--neox-fg-hint) !important; }
+
+/* ── 输入框: 14 · 高级瓷面层次 · 同心圆角 (outer 22px = inner 15px + 7px) · 5 枚按钮 30px 等高 ── */
+html:root .neox-shell .agent-timeline .atl-composer__input { font-size: 13px !important; }
+html:root .neox-shell .agent-timeline .atl-composer.atl-composer--minimal:not(.is-expanded) .atl-composer__box.atl-composer__box {
+  --nx-mini-h: 44px;
+  /* 圆角 / 内边距走变量 (兜底即原值): 主题皮肤 (黑玻璃 obsidian.css) 改变量, 不再加一层强制优先级 */
+  border-radius: var(--nx-mini-radius, 22px) !important;
+  padding: var(--nx-mini-box-pad, 6px 7px) !important;
+}
+html:root .neox-shell .agent-timeline .atl-composer.atl-composer--minimal.is-expanded .atl-composer__box.atl-composer__box {
+  border-radius: var(--nx-card-radius, 18px) !important;
+  padding: var(--nx-card-pad, 13px 13px 10px) !important;
+}
+/* 底 / 边 / 影走变量 (缺省即原值): 主题皮肤 (白玻璃 glass-tint.css) 改变量, 不再加一层强制优先级去盖 */
+html:root[data-theme-pack][data-theme="light"] .neox-shell .agent-timeline .atl-composer.atl-composer--minimal .atl-composer__box.atl-composer__box {
+  background: var(--nx-composer-light-bg, #ffffff) !important;
+  border: var(--nx-composer-light-border, 1px solid color-mix(in srgb, var(--clay-blue, #1e3a5f) 11%, rgba(40, 30, 15, 0.08))) !important;
+  box-shadow: var(--nx-composer-light-shadow,
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 1px 2px rgba(25, 32, 44, 0.05),
+    0 10px 28px -8px rgba(25, 32, 44, 0.11)) !important;
+  transition: border-color 160ms ease, box-shadow 200ms ease !important;
+}
+html:root[data-theme-pack][data-theme="light"] .neox-shell .agent-timeline .atl-composer.atl-composer--minimal .atl-composer__box.atl-composer__box:focus-within {
+  border-color: var(--nx-composer-light-border-focus, color-mix(in srgb, var(--clay-blue, #1e3a5f) 28%, rgba(40, 30, 15, 0.1))) !important;
+  box-shadow: var(--nx-composer-light-shadow-focus,
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    0 2px 6px rgba(25, 32, 44, 0.06),
+    0 14px 34px -8px rgba(25, 32, 44, 0.15)) !important;
+}
+html:root[data-theme-pack][data-theme="dark"] .neox-shell .agent-timeline .atl-composer.atl-composer--minimal .atl-composer__box.atl-composer__box {
+  border: var(--nx-composer-border, 1px solid rgba(255, 255, 255, 0.1)) !important;
+  box-shadow: var(--nx-composer-shadow,
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 2px 6px rgba(0, 0, 0, 0.35),
+    0 14px 32px -8px rgba(0, 0, 0, 0.5)) !important;
+  transition: border-color 160ms ease, box-shadow 200ms ease !important;
+}
+html:root[data-theme-pack][data-theme="dark"] .neox-shell .agent-timeline .atl-composer.atl-composer--minimal .atl-composer__box.atl-composer__box:focus-within {
+  border-color: var(--nx-composer-focus-border, color-mix(in srgb, var(--clay-blue, #6d9be0) 42%, rgba(255, 255, 255, 0.14))) !important;
+}
+/* 单行胶囊里文字左右留出呼吸感, 不顶着模型胶囊 */
+html:root .neox-shell .agent-timeline .atl-composer.atl-composer--minimal:not(.is-expanded) .atl-composer__input-wrap {
+  padding: 0 8px 0 4px !important;
+}
+
+html:root[data-theme-pack][data-theme] .neox-shell .atl-composer.atl-composer--minimal {
+  --nx-mini-btn: 30px;
+}
+html:root[data-theme-pack][data-theme] .neox-shell .atl-composer.atl-composer--minimal .atl-composer__model {
+  --nx-model-h: 30px;
+  --nx-model-pad: 0 11px 0 9px;
+}
+html:root[data-theme-pack][data-theme] .neox-shell .atl-composer.atl-composer--minimal .atl-composer__thinkchip {
+  height: var(--nx-mini-btn, 30px) !important;
+  font-size: 12.5px;
+  margin: 0 0 0 6px;
+  transition: background-color 140ms ease, color 140ms ease, transform 140ms cubic-bezier(0.2, 0.9, 0.3, 1.4);
+}
+html:root[data-theme-pack][data-theme] .neox-shell .atl-composer.atl-composer--minimal .atl-composer__thinkchip:active {
+  transform: scale(0.96);
+}
+html:root[data-theme-pack][data-theme] .neox-shell .atl-composer.atl-composer--minimal .atl-composer__plus-wrap {
+  width: var(--nx-mini-btn, 30px) !important;
+  height: var(--nx-mini-btn, 30px) !important;
+  margin-right: 6px !important;
+}
+html:root[data-theme-pack][data-theme] .neox-shell .atl-composer.atl-composer--minimal .atl-composer__ctxring {
+  width: var(--nx-mini-btn, 30px) !important;
+  height: var(--nx-mini-btn, 30px) !important;
+}
+html:root[data-theme-pack][data-theme] .neox-shell .atl-composer.atl-composer--minimal .atl-composer__ctxring.is-idle {
+  padding: 0 !important;
+  background: transparent !important;
+}
+html:root[data-theme-pack][data-theme] .neox-shell .atl-composer.atl-composer--minimal .atl-composer__ctxring.is-idle > .atl-composer__plus,
+html:root[data-theme-pack][data-theme] .neox-shell .atl-composer.atl-composer--minimal .atl-composer__plus {
+  background: transparent !important;
+  box-shadow: var(--nx-plus-ring, inset 0 0 0 1px var(--neox-line)) !important;
+  color: var(--neox-fg-secondary) !important;
+  transition: background-color 140ms ease, color 140ms ease, transform 140ms cubic-bezier(0.2, 0.9, 0.3, 1.4);
+}
+/* 有进度环 (warn/full/running/busy) 时内圆用纯净卡片底色盖住中心, 不显灰脏 */
+html:root[data-theme-pack][data-theme="light"] .neox-shell .atl-composer.atl-composer--minimal .atl-composer__ctxring:not(.is-idle) > .atl-composer__plus {
+  background: #fff !important;
+  box-shadow: none !important;
+}
+html:root[data-theme-pack][data-theme="dark"] .neox-shell .atl-composer.atl-composer--minimal .atl-composer__ctxring:not(.is-idle) > .atl-composer__plus {
+  background: var(--neox-bg-elevated, #24211e) !important;
+  box-shadow: none !important;
+}
+html:root[data-theme-pack][data-theme] .neox-shell .atl-composer.atl-composer--minimal .atl-composer__plus:hover,
+html:root[data-theme-pack][data-theme] .neox-shell .atl-composer.atl-composer--minimal .atl-composer__plus.is-open,
+html:root[data-theme-pack][data-theme] .neox-shell .atl-composer.atl-composer--minimal .atl-composer__ctxring > .atl-composer__plus:hover,
+html:root[data-theme-pack][data-theme] .neox-shell .atl-composer.atl-composer--minimal .atl-composer__ctxring > .atl-composer__plus.is-open {
+  background: color-mix(in srgb, var(--neox-fg-primary) 6%, transparent) !important;
+  color: var(--neox-fg-primary) !important;
+}
+html:root[data-theme-pack][data-theme] .neox-shell .atl-composer.atl-composer--minimal .atl-composer__plus:active {
+  transform: scale(0.95);
+}
+html:root[data-theme-pack][data-theme] .neox-shell .atl-composer.atl-composer--minimal .atl-composer__plus > svg {
+  width: var(--nx-plus-icon, 15px) !important;
+  height: var(--nx-plus-icon, 15px) !important;
+}
+/* 麦克风与发送键: 同为 30×30 圆钮, 间距 6px */
+html:root[data-theme-pack][data-theme] .neox-shell .atl-composer.atl-composer--minimal .voice-input-btn {
+  width: var(--nx-mini-btn, 30px) !important;
+  height: var(--nx-mini-btn, 30px) !important;
+  min-width: var(--nx-mini-btn, 30px) !important;
+  min-height: var(--nx-mini-btn, 30px) !important;
+  margin-right: var(--nx-voice-gap, 6px) !important;
+  border-radius: 999px !important;
+  box-shadow: var(--nx-plus-ring, inset 0 0 0 1px var(--neox-line)) !important;
+  transition: background-color 140ms ease, color 140ms ease, transform 140ms cubic-bezier(0.2, 0.9, 0.3, 1.4);
+}
+html:root[data-theme-pack][data-theme] .neox-shell .atl-composer.atl-composer--minimal .voice-input-btn:hover {
+  background: color-mix(in srgb, var(--neox-fg-primary) 6%, transparent) !important;
+  color: var(--neox-fg-primary) !important;
+}
+html:root[data-theme-pack][data-theme] .neox-shell .atl-composer.atl-composer--minimal .voice-input-btn:active,
+html:root[data-theme-pack][data-theme] .neox-shell .atl-composer.atl-composer--minimal .atl-composer__send:active {
+  transform: scale(0.95);
+}
+html:root[data-theme-pack][data-theme] .neox-shell .atl-composer.atl-composer--minimal .atl-composer__send,
+html:root[data-theme-pack][data-theme] .neox-shell .atl-composer.atl-composer--minimal .atl-composer__stop,
+html:root[data-theme-pack][data-theme] .neox-shell .atl-composer.atl-composer--minimal .atl-composer__retry {
+  width: var(--nx-send-size, 30px) !important;
+  height: var(--nx-send-size, 30px) !important;
+  min-width: var(--nx-send-size, 30px) !important;
+  min-height: var(--nx-send-size, 30px) !important;
+  transition: background-color 140ms ease, transform 140ms cubic-bezier(0.2, 0.9, 0.3, 1.4);
+}
+
+/* ── 页头: 不再是浮着的描边胶囊, 一条 48 高的栏 + 发丝线, 左对齐 ───────────── */
+html:root .neox-shell .nx-wf {
+  justify-content: flex-start;
+  height: 48px;
+  padding: 0 12px 0 20px;
+  align-items: center;
+  background: var(--neox-bg-card);
+  box-shadow: inset 0 -1px 0 var(--ty-line);
+}
+html:root .neox-shell .nx-wf__pill {
+  flex: 1;
+  max-width: none;
+  height: 48px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  font-family: var(--ty-sans);
+}
+html:root .neox-shell .nx-wf__open {
+  margin-left: auto;
+  height: 28px;
+  padding: 0 10px;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ty-fg2);
+}
+html:root .neox-shell .nx-wf__open:hover { background: color-mix(in srgb, var(--neox-fg-primary) 6%, transparent); color: var(--neox-fg-primary); }
+html:root .neox-shell .agent-timeline.has-work-folder .atl-feed { padding-top: 60px; }
+
+/* ── 侧栏 ─────────────────────────────────────────────────────────────── */
+/* 分组标题 12/500 灰 3; 行高 32; 会话 13 / 选中 500 */
+html:root .neox-shell .neox-wb__label { font-size: 12px; font-weight: 500; color: var(--neox-fg-hint); }
+html:root .neox-shell .neox-wb-proj__head { height: 32px; min-height: 32px; }
+html:root .neox-shell .neox-wb-row { height: 31px; min-height: 31px; }
+html:root .neox-shell .neox-wb-row__title { font-size: 13px; font-weight: 400; color: var(--ty-fg2); }
+html:root .neox-shell .neox-wb-row.is-active .neox-wb-row__title { font-weight: 500; color: var(--neox-fg-primary); }
+html:root .neox-shell .neox-wb-row__time { font-size: 12px; font-variant-numeric: tabular-nums; }
+html:root .neox-shell .neox-sidebar__acct-name { font-size: 13px; font-weight: 500; }
+
+/* ── Surface 顶栏: 标签 13/500 高 28; 「放在哪」从三键分段收成一颗按钮 + 小菜单 ───────── */
+html:root .neox-shell .sfc-chrome__tab { height: 28px; border-radius: 8px; font-size: 13px; }
+html:root .neox-shell .sfc-chrome__layout { position: relative; gap: 0; padding: 0; margin: 0 2px 0 4px; background: transparent; border-radius: 8px; }
+html:root .neox-shell .sfc-chrome__layout-btn {
+  min-width: 28px; width: 28px; height: 28px; padding: 0; border-radius: 8px;
+  background: transparent; box-shadow: none; color: var(--neox-fg-muted);
+}
+html:root .neox-shell .sfc-chrome__layout-btn:hover,
+html:root .neox-shell .sfc-chrome__layout-btn.is-open { background: color-mix(in srgb, var(--neox-fg-primary) 6%, transparent); color: var(--neox-fg-primary); }
+html:root .neox-shell .sfc-chrome__layout-btn svg { width: 15px; height: 15px; }
+.sfc-chrome__layout-menu {
+  position: fixed; z-index: 9000;
+  min-width: 152px; padding: 4px; border-radius: 10px;
+  background: var(--neox-bg-elevated, #fff);
+  box-shadow: 0 0 0 .5px color-mix(in srgb, var(--neox-fg-primary) 12%, transparent), 0 8px 24px rgba(40, 30, 15, 0.14);
+  transform-origin: top right;
+  animation: ty-pop 180ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+@keyframes ty-pop { from { opacity: 0; transform: scale(0.94) translateY(-2px); } to { opacity: 1; transform: none; } }
+.sfc-chrome__layout-item {
+  width: 100%; height: 30px; display: flex; align-items: center; gap: 8px; padding: 0 8px;
+  border: 0; border-radius: 6px; background: none; font: inherit; font-size: 13px; color: var(--neox-fg-primary); cursor: pointer; text-align: left;
+}
+.sfc-chrome__layout-item:hover { background: color-mix(in srgb, var(--neox-fg-primary) 6%, transparent); }
+.sfc-chrome__layout-item > svg:first-child { color: var(--neox-fg-muted); flex: none; }
+.sfc-chrome__layout-item span { flex: 1; }
+.sfc-chrome__layout-item > svg:last-child:not(:first-child) { color: var(--neox-fg-primary); }
+
+/* ── Surface 工作台 (法律, 第二版): 不要大标题; 四组四种摆法 —— 主卡 / 三列竖卡 / 卡内列表 / Dock ──────
+ * 白卡统一材质: #fff (深色走 bg-elevated) + 1px 发丝边 + 一层很淡的散影; 悬停只抬 1px + 影子深一档 */
+html:root .neox-shell .sfc-landing.is-launch:has(.sfc-launch-groups.is-v2) { justify-content: flex-start; align-items: stretch; max-width: 640px; padding: 20px 20px 28px; overflow: auto; }
+html:root .neox-shell .sfc-landing.is-launch:has(.sfc-launch-groups.is-v2) > :is(.sfc-landing__title, .sfc-landing__desc) { display: none; }
+.neox-shell .sfc-launch-groups.is-v2 {
+  --wb-card: var(--neox-bg-elevated, #fff);
+  --wb-line: color-mix(in srgb, var(--neox-fg-primary) 8%, transparent);
+  --wb-shadow: 0 1px 2px rgba(40, 30, 15, 0.04), 0 4px 14px -6px rgba(40, 30, 15, 0.1);
+  --wb-shadow-hi: 0 1px 2px rgba(40, 30, 15, 0.05), 0 10px 24px -8px rgba(40, 30, 15, 0.16);
+  gap: 22px;
+}
+html:root[data-theme="light"] .neox-shell .sfc-launch-groups.is-v2 { --wb-card: #fff; }
+html:root .neox-shell .sfc-launch-groups.is-v2 .sfc-launch-group__title { margin: 0 2px 8px; font-size: 12px; font-weight: 500; letter-spacing: 0; color: var(--neox-fg-hint); }
+.sfc-launch-groups.is-v2 button { font: inherit; color: var(--neox-fg-primary); cursor: pointer; text-align: left; }
+
+/* 录音: 一张主卡 —— 泥塑麦克风 44 · 名字 15/600 · 说明 12 · 右边一颗红点「去录音」 */
+.sfc-hero {
+  width: 100%; display: flex; align-items: center; gap: 14px; padding: 14px 14px 14px 16px;
+  border: 0; border-radius: 14px; background: var(--wb-card);
+  background-image: radial-gradient(120% 140% at 100% 0%, rgba(229, 83, 75, 0.07), transparent 55%);
+  box-shadow: inset 0 0 0 1px var(--wb-line), var(--wb-shadow);
+  transition: transform 220ms cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 160ms ease;
+}
+.sfc-hero:hover { transform: translateY(-1px); box-shadow: inset 0 0 0 1px var(--wb-line), var(--wb-shadow-hi); }
+.sfc-hero:active { transform: scale(0.99); }
+.sfc-hero__art img { width: 44px; height: 44px; display: block; }
+.sfc-hero__text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.sfc-hero__name { font-size: 15px; line-height: 22px; font-weight: 600; }
+.sfc-hero__hint { font-size: 12px; line-height: 18px; color: var(--neox-fg-hint); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sfc-hero__go { flex: none; display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 12px 0 10px; border-radius: 999px; background: rgba(229, 83, 75, 0.1); color: #c23c31; font-size: 13px; font-weight: 500; }
+.sfc-hero__go i { width: 7px; height: 7px; border-radius: 50%; background: #e5534b; box-shadow: 0 0 0 3px rgba(229, 83, 75, 0.18); }
+
+/* 检索: 三列竖卡 —— 图 32 · 名字 13/500 · 说明 12 两行 */
+.sfc-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.sfc-tile {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 2px; min-height: 104px; padding: 12px;
+  border: 0; border-radius: 12px; background: var(--wb-card); box-shadow: inset 0 0 0 1px var(--wb-line), var(--wb-shadow);
+  transition: transform 220ms cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 160ms ease;
+}
+.sfc-tile:hover { transform: translateY(-2px); box-shadow: inset 0 0 0 1px var(--wb-line), var(--wb-shadow-hi); }
+.sfc-tile:active { transform: scale(0.98); }
+.sfc-tile__art { margin-bottom: 8px; } .sfc-tile__art img { width: 32px; height: 32px; display: block; }
+.sfc-tile__name { font-size: 13px; line-height: 20px; font-weight: 500; }
+.sfc-tile__hint { font-size: 12px; line-height: 17px; color: var(--neox-fg-hint); display: -webkit-box; -webkit-box-orient: vertical; overflow: hidden; -webkit-line-clamp: 2; }
+
+/* 计算: 一张卡里的清单 —— 行高 44 · 图 20 · 名字 13/500 · 公式 12 灰 3 靠右 */
+.sfc-list { border-radius: 12px; background: var(--wb-card); box-shadow: inset 0 0 0 1px var(--wb-line), var(--wb-shadow); overflow: hidden; }
+.sfc-list__row { width: 100%; height: 44px; display: flex; align-items: center; gap: 10px; padding: 0 12px 0 14px; border: 0; background: none; transition: background-color 120ms ease; }
+.sfc-list__row + .sfc-list__row { box-shadow: inset 0 1px 0 var(--wb-line); }
+.sfc-list__row:hover { background: color-mix(in srgb, var(--neox-fg-primary) 3.5%, transparent); }
+.sfc-list__art img { width: 20px; height: 20px; display: block; }
+.sfc-list__name { flex: none; font-size: 13px; font-weight: 500; }
+.sfc-list__hint { flex: 1; min-width: 0; text-align: right; font-size: 12px; color: var(--neox-fg-hint); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sfc-list__chev { flex: none; color: var(--neox-fg-hint); opacity: 0.6; }
+
+/* 文件: 一排小方块 (Dock) —— 图 30 · 名字 12, 说明放悬停提示 */
+.sfc-dock { display: grid; grid-template-columns: repeat(auto-fill, minmax(72px, 1fr)); gap: 6px; }
+.sfc-dock__item {
+  display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 12px 4px 10px;
+  border: 0; border-radius: 12px; background: transparent; transition: background-color 120ms ease, transform 220ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.sfc-dock__item:hover { background: var(--wb-card); box-shadow: inset 0 0 0 1px var(--wb-line), var(--wb-shadow); transform: translateY(-2px); }
+.sfc-dock__art img { width: 30px; height: 30px; display: block; }
+.sfc-dock__art > svg { width: 22px; height: 22px; color: var(--neox-fg-secondary); }
+.sfc-dock__name { font-size: 12px; line-height: 16px; color: var(--neox-fg-secondary); white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) { .sfc-hero, .sfc-tile, .sfc-dock__item { transition: none; } }
+
+html:root .neox-shell .sfc-landing.is-launch:has(.sfc-launch-groups.is-v2) { padding: 16px 20px 20px; }
+.neox-shell .sfc-launch-groups.is-v2 { gap: 16px; }
+html:root .neox-shell .sfc-launch-groups.is-v2 .sfc-launch-group__title { margin-bottom: 6px; }
+.sfc-hero { padding: 10px 12px 10px 14px; gap: 12px; }
+.sfc-hero__art img { width: 40px; height: 40px; }
+.sfc-tiles { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+@container (max-width: 380px) { .sfc-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.sfc-tile { min-height: 0; align-items: center; gap: 6px; padding: 12px 4px 10px; }
+.sfc-tile__art { margin-bottom: 0; } .sfc-tile__art img { width: 30px; height: 30px; }
+.sfc-tile__name { font-size: 12.5px; line-height: 16px; white-space: nowrap; }
+.sfc-tile__hint { display: none; }
+.sfc-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.sfc-list__row {
+  height: auto;
+  min-height: 54px;
+  padding: 10px 12px;
+  gap: 10px;
+  align-items: center;
+}
+.sfc-list__text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.sfc-list__art img { width: 22px; height: 22px; display: block; }
+.sfc-list__name { font-size: 13px; line-height: 18px; font-weight: 500; }
+.sfc-list__hint {
+  text-align: left;
+  font-size: 11.5px;
+  line-height: 16px;
+  color: var(--neox-fg-hint);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.sfc-list__row + .sfc-list__row { box-shadow: none; }
+.sfc-list__row:nth-child(n+3) { box-shadow: inset 0 1px 0 var(--wb-line); }
+.sfc-list__row:nth-child(2n) { box-shadow: inset 1px 0 0 var(--wb-line); }
+.sfc-list__row:nth-child(2n):nth-child(n+3) { box-shadow: inset 1px 0 0 var(--wb-line), inset 0 1px 0 var(--wb-line); }
+.sfc-list__chev { display: none; }
+/* 奇数末项 (期限): 横跨整行, 消除右下角缺角空洞, 并给轻提示箭头突出防漏期限这一高频刚需 */
+.sfc-list__row:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+  min-height: 48px;
+  padding: 10px 14px 10px 12px;
+  background: color-mix(in srgb, var(--clay-blue, #1e3a5f) 3%, transparent);
+  box-shadow: inset 0 1px 0 var(--wb-line);
+}
+.sfc-list__row:last-child:nth-child(odd):hover {
+  background: color-mix(in srgb, var(--clay-blue, #1e3a5f) 6%, transparent);
+}
+.sfc-list__row:last-child:nth-child(odd) .sfc-list__chev { display: block; }
+/* 文档 Dock: 4 张等宽克制白卡, 与上方三组视觉材质统一 */
+.sfc-dock { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.sfc-dock__item {
+  padding: 10px 6px 9px;
+  gap: 6px;
+  background: var(--wb-card);
+  box-shadow: inset 0 0 0 1px var(--wb-line), var(--wb-shadow);
+}
+.sfc-dock__item:hover {
+  box-shadow: inset 0 0 0 1px var(--wb-line), var(--wb-shadow-hi);
+  transform: translateY(-1px);
+}
+.sfc-dock__art img { width: 26px; height: 26px; }
+
+/* ── 分屏 (右侧 Surface 开着) 时中间这列多用一点宽度 ─────────────────────────
+ * 正文列只剩 ~545 宽, 再扣 56 / 33 的留白 (左 56 是给回合头左外侧那颗头像的) 只剩 456。
+ * 分屏下头像收掉, 两边一样留 24 —— 正文 497, 每行多出三四个字。全宽时照旧 (800 封顶居中 + 头像)。 */
+html:root .neox-shell.has-surface:is([data-panel-layout='split'], [data-panel-layout='swap']) .atl-shell > .agent-timeline:not(.agent-timeline--empty-focus) :is(.atl-composer, .atl-approve-dock, .nx-dock, .atl-feed > .atl-row-clamp, .atl-feed > .atl-row-clamp[data-atl-wide-content], .atl-feed__virtual-item > .atl-row-clamp, .atl-feed__virtual-item > .atl-row-clamp[data-atl-wide-content]) {
+  padding-left: max(24px, calc((100% - var(--atl-content-max, 800px)) / 2)) !important;
+  padding-right: max(24px, calc((100% - var(--atl-content-max, 800px)) / 2)) !important;
+}
+html:root .neox-shell.has-surface:is([data-panel-layout='split'], [data-panel-layout='swap']) .agent-timeline .atl-turnfold::before { display: none; }
+
+html:root .neox-shell .atl-scroll-nav {
+  position: absolute !important;
+  top: var(--atl-scroll-nav-top, 18px) !important;
+  bottom: var(--atl-scroll-nav-bottom, 18px) !important;
+  right: 4px !important;
+  width: 12px !important;
+}
+html:root .neox-shell .atl-feed-shell.show-scroll-nav.show-scroll-btn .atl-scroll-nav,
+html:root .neox-shell .atl-feed-shell.show-scroll-nav:hover .atl-scroll-nav,
+html:root .neox-shell .atl-scroll-nav:hover { opacity: 1 !important; }
+html:root .neox-shell .atl-scroll-nav__track { width: 12px !important; }
+html:root .neox-shell .atl-scroll-nav__thumb {
+  left: 4px !important;
+  width: 4px !important;
+  min-height: 32px !important;
+  max-height: none !important;
+  border-radius: 999px !important;
+  background: color-mix(in srgb, var(--neox-fg-primary) 16%, transparent) !important;
+  opacity: 1 !important;
+  transition: width 140ms ease, left 140ms ease, background-color 140ms ease !important;
+}
+html:root .neox-shell .atl-scroll-nav:hover .atl-scroll-nav__thumb,
+html:root .neox-shell .atl-scroll-nav__track:hover .atl-scroll-nav__thumb {
+  left: 3px !important;
+  width: 6px !important;
+  background: color-mix(in srgb, var(--neox-fg-primary) 30%, transparent) !important;
+}
+
+/* ── 工具箱面板 (检索 / … / 计算器) ─────────────────────────────── */
+html:root .neox-shell .nx-lk__nav { padding: 4px 12px 0; }
+html:root .neox-shell .nx-lk__nav button.is-on { font-weight: 500; }
+/* 搜索: 36 高白底 14 号, 回车就查 —— 不另放一颗墨色「查询」键跟输入框抢 (表单 onSubmit 照旧) */
+html:root .neox-shell .nx-lk__search { padding: 14px 16px 6px; }
+html:root .neox-shell .nx-lk__search input { height: 36px; border-radius: 10px; border: 0; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--neox-fg-primary) 14%, transparent); background: var(--neox-bg-card, #fff); font-size: 14px; }
+html:root[data-theme="light"] .neox-shell .nx-lk__search input { background: #fff; }
+html:root .neox-shell .nx-lk__search input:focus { outline: 0; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--neox-fg-primary) 32%, transparent); }
+html:root .neox-shell .nx-lk__search button[type="submit"]:not(:disabled) { background: transparent; color: var(--ty-fg2); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--neox-fg-primary) 14%, transparent); height: 36px; border-radius: 10px; padding: 0 12px; }
+html:root .neox-shell .nx-lk__search button[type="submit"]:disabled { display: none; }
+/* 条文: 法名 13/600 · 原文 14/24 */
+html:root .neox-shell .nx-lk__title { font-size: 13px; line-height: 20px; }
+html:root .neox-shell .nx-lk__body { font-size: 14px; line-height: 24px; }
+html:root .neox-shell :is(.nx-lk__acts, .nx-lc__out) button { height: 28px; padding: 0 10px; border-radius: 8px; font-size: 13px; }
+html:root .neox-shell .nx-lk__acts button:first-child { font-weight: 500; }
+/* 计算器: 种类分段 26 高 / 选中 500; 字段标签 12/500 灰 2 */
+html:root .neox-shell .nx-lc__tabs { padding: 2px; border-radius: 8px; }
+html:root .neox-shell .nx-lc__tabs button { height: 26px; padding: 0 10px; border-radius: 6px; }
+html:root .neox-shell .nx-lc__tabs button.is-on { font-weight: 500; }
+html:root .neox-shell .nx-lc__form label { font-weight: 500; color: var(--ty-fg2); }

@@ -1,0 +1,184 @@
+/* Agent Hub「调度」页 (清单 9.7) —— 跟列表同一套 hb 变量, 三主题只换皮
+ * 11-29 改版: 首页 = 总开关 + 规划 → 执行 → 审查 一条线 + 常用搭配 + 两行进二级页 */
+.nx-dc { display: flex; flex-direction: column; padding-bottom: 20px; color: var(--hb-ink); }
+.nx-dc .nx-hb-sec { margin-top: 12px; }
+
+.nx-dc-t { display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0; }
+.nx-dc-t > b { font-size: 14px; font-weight: 600; letter-spacing: -.005em; }
+.nx-dc-t > span { font-size: 12px; color: var(--hb-ink3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
+
+.nx-dr-bar { display: flex; align-items: center; gap: 6px; height: 32px; margin: 2px 0 8px; }
+.nx-dr-pill { display: inline-flex; align-items: center; gap: 6px; height: 28px; max-width: 60%; padding: 0 10px; border: 0; border-radius: 8px; background: none; color: var(--hb-ink2); font: inherit; font-size: 12.5px; cursor: pointer; transition: background .15s, color .15s; }
+.nx-dr-pill > span { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.nx-dr-pill > svg { flex: none; color: var(--hb-ink4); }
+.nx-dr-pill:hover { background: var(--hb-chip); color: var(--hb-ink); }
+.nx-dr-pill.is-plan { padding-left: 8px; color: var(--hb-ink); box-shadow: inset 0 0 0 .5px var(--hb-line2); }
+.nx-dr-pill.is-plan b { font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.nx-dr-planname { width: 160px; height: 28px; padding: 0 8px; border: 0; border-radius: 8px; background: var(--hb-raise, var(--hb-chip)); box-shadow: 0 0 0 1px var(--hb-link); color: var(--hb-ink); font: inherit; font-size: 13px; font-weight: 600; outline: none; }
+.nx-dr-gear { width: 30px; height: 30px; display: grid; place-items: center; border: 0; border-radius: 8px; background: none; color: var(--hb-ink3); cursor: pointer; transition: background .15s, color .15s, transform .3s cubic-bezier(.2, .9, .3, 1.2); }
+.nx-dr-gear:hover { background: var(--hb-chip); color: var(--hb-ink); }
+.nx-dr-gear:hover svg { transform: rotate(30deg); transition: transform .3s cubic-bezier(.2, .9, .3, 1.2); }
+/* 空角色的建议成员: 淡, 悬停才实 */
+.nx-dr-m.is-suggest { background: none; box-shadow: inset 0 0 0 .5px var(--hb-line2); opacity: .55; }
+.nx-dr-m.is-suggest:hover { opacity: 1; background: var(--hb-chip); }
+.nx-dr-m.is-suggest .nx-hb-tile { filter: grayscale(.6); }
+.nx-dr-m.is-suggest:hover .nx-hb-tile { filter: none; }
+
+/* ── 分工图: 一块板, 根 (Director) → 每个角色一枝 → 成员链 ──
+ * 树线用两根发丝线: 每行一段竖干 (最后一行只到中点) + 一段横枝; 根标的中心线 x = 板内边距 14 + 标宽 32 / 2 = 30 */
+.nx-dr { --dr-x: 30px; --dr-in: 52px; padding: 6px 0 8px; margin-top: 4px; transition: opacity .2s ease; }
+.nx-dr.is-off .nx-dr-role { opacity: .5; transition: opacity .2s ease; }
+.nx-dr.is-off:hover .nx-dr-role, .nx-dr.is-off:focus-within .nx-dr-role { opacity: .85; }
+.nx-dr-root { display: flex; align-items: center; gap: 10px; padding: 8px 14px 10px; }
+.nx-dr-mk { position: relative; width: 32px; height: 32px; flex: none; display: grid; place-items: center; }
+.nx-dr-mk img { width: 30px; height: 30px; position: relative; }
+/* 有人在跑: 根标外一圈呼吸 (只动 transform / opacity) */
+.nx-dr-mk.is-live::before { content: ''; position: absolute; inset: -3px; border-radius: 50%; box-shadow: 0 0 0 1.5px var(--hb-ok); animation: nx-dr-breathe 2.4s ease-in-out infinite; }
+@keyframes nx-dr-breathe { 0%, 100% { opacity: .15; transform: scale(.94); } 50% { opacity: .7; transform: scale(1.04); } }
+
+/* 一个角色两行: 名字 · 职责 / 成员链 (成员多了也不挤职责); 枝接在第一行 */
+.nx-dr-role { --dr-y: 19px; position: relative; display: flex; flex-direction: column; gap: 6px; padding: 6px 14px 10px var(--dr-in); }
+.nx-dr-role::before { content: ''; position: absolute; left: var(--dr-x); top: 0; bottom: 0; width: 1px; background: var(--hb-line2); }
+.nx-dr-role:last-child::before { bottom: auto; height: var(--dr-y); }
+.nx-dr-branch { position: absolute; left: var(--dr-x); top: var(--dr-y); width: 14px; height: 1px; background: var(--hb-line2); }
+.nx-dr-branch::after { content: ''; position: absolute; right: -2px; top: -2px; width: 5px; height: 5px; border-radius: 50%; background: var(--hb-ink4); }
+/* 有成员在跑的枝: 光点从干流到角色 */
+.nx-dr-branch > i { position: absolute; left: 0; top: -1.5px; width: 4px; height: 4px; border-radius: 50%; background: var(--hb-ok); opacity: 0; }
+.nx-dr-role.is-live .nx-dr-branch::after { background: var(--hb-ok); }
+.nx-dr-role.is-live .nx-dr-branch > i { animation: nx-dr-flow 1.4s cubic-bezier(.4, 0, .2, 1) infinite; }
+@keyframes nx-dr-flow { 0% { opacity: 0; transform: translateX(0); } 20% { opacity: 1; } 80% { opacity: 1; } 100% { opacity: 0; transform: translateX(12px); } }
+/* Agent 在对话里刚改的那枝: 底色亮一下再退 */
+.nx-dr-role.is-fresh::after { content: ''; position: absolute; inset: 2px 6px 2px calc(var(--dr-in) - 8px); border-radius: 10px; background: var(--hb-link); opacity: 0; pointer-events: none; animation: nx-dr-fresh 2.4s ease-out 1; }
+@keyframes nx-dr-fresh { 0% { opacity: 0; } 15% { opacity: .12; } 100% { opacity: 0; } }
+
+/* 角色名 / 职责: 看着是字, 点了就能改 */
+.nx-dr-who { display: flex; align-items: baseline; gap: 8px; min-width: 0; height: 26px; align-items: center; }
+.nx-dr-who input { min-width: 0; padding: 2px 5px; margin-left: -5px; border: 0; border-radius: 5px; background: none; color: inherit; font: inherit; outline: none; text-overflow: ellipsis; transition: background .15s, box-shadow .15s; }
+.nx-dr-who input:hover { background: var(--hb-hov); }
+.nx-dr-who input:focus { background: var(--hb-raise, var(--hb-hov)); box-shadow: 0 0 0 1px var(--hb-line2); }
+/* 名字按字宽 (field-sizing), 职责吃掉剩下的 */
+.nx-dr-name { flex: none; field-sizing: content; min-width: 2em; max-width: 10em; font-size: 13px; font-weight: 600; }
+.nx-dr-duty { flex: 1; width: 100%; font-size: 12px; color: var(--hb-ink3) !important; }
+.nx-dr-duty::placeholder { color: var(--hb-ink4); }
+
+/* 成员链 */
+.nx-dr-chain { display: flex; align-items: center; flex-wrap: wrap; gap: 4px; margin-left: -4px; }
+.nx-dr-chain .nx-dc-chev { color: var(--hb-ink4); }
+.nx-dr-auto { font-size: 12px; color: var(--hb-ink3); padding: 0 4px; }
+.nx-dr-m { position: relative; display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 8px 0 4px; border: 0; border-radius: 9px; background: var(--hb-chip); color: inherit; font: inherit; font-size: 12.5px; cursor: pointer; transition: background .15s, transform .15s cubic-bezier(.2, .9, .3, 1.2); }
+.nx-dr-m:hover { background: var(--hb-hov); }
+.nx-dr-m:active { transform: scale(.97); }
+.nx-dr-m:focus-visible { outline: 2px solid var(--hb-link); outline-offset: 1px; }
+.nx-dr-m .nx-hb-tile { width: 22px; height: 22px; }
+.nx-dr-m-neox { width: 22px; height: 22px; display: grid; place-items: center; }
+.nx-dr-m-neox img { width: 18px; height: 18px; }
+.nx-dr-m-n { max-width: 120px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.nx-dr-m.is-off { opacity: .45; }
+.nx-dr-ring .fg { stroke: var(--hb-ok); }
+.nx-dr-ring.is-warn .fg { stroke: var(--hb-warn); }
+.nx-dr-ring.is-hot .fg { stroke: var(--hb-bad); }
+/* 同时几个 / 在跑几个: 一排小点, 在跑的实心 */
+.nx-dr-dots { display: inline-flex; gap: 2px; }
+.nx-dr-dots i { width: 4px; height: 4px; border-radius: 50%; background: var(--hb-ink4); opacity: .45; }
+.nx-dr-dots i.on { opacity: 1; }
+.nx-dr-dots i.on { background: var(--hb-ok); box-shadow: none; animation: nx-dr-dot 1.6s ease-in-out infinite; }
+@keyframes nx-dr-dot { 50% { opacity: .45; } }
+.nx-dr-add { width: 26px; height: 26px; display: grid; place-items: center; border: 0; border-radius: 8px; background: none; color: var(--hb-ink3); cursor: pointer; box-shadow: inset 0 0 0 1px var(--hb-line2); transition: background .15s, color .15s; }
+.nx-dr-add:hover { background: var(--hb-chip); color: var(--hb-ink); }
+.nx-dr-del { position: absolute; right: 10px; top: calc(var(--dr-y) - 10px); width: 20px; height: 20px; display: grid; place-items: center; border: 0; border-radius: 6px; background: var(--hb-panel, transparent); color: var(--hb-ink4); cursor: pointer; opacity: 0; transition: opacity .15s; }
+.nx-dr-role:hover .nx-dr-del, .nx-dr-del:focus-visible { opacity: 1; }
+.nx-dr-del:hover { color: var(--hb-bad); }
+.nx-dr-role:hover .nx-dr-duty { margin-right: 22px; }
+
+/* ── 拖拽 ── */
+/* 角色把手: 悬停时出现在角色名左边 (盖在枝的末端上) */
+.nx-dr-grip { position: absolute; left: calc(var(--dr-in) - 17px); top: calc(var(--dr-y) - 8px); width: 12px; height: 16px; display: grid; place-items: center; border-radius: 4px; color: var(--hb-ink4); cursor: grab; opacity: 0; transition: opacity .15s; }
+.nx-dr-grip svg { fill: currentColor; }
+.nx-dr-role:hover .nx-dr-grip { opacity: 1; }
+.nx-dr-grip:hover { color: var(--hb-ink2); background: var(--hb-hov); }
+.nx-dr-grip:active { cursor: grabbing; }
+.nx-dr-m[draggable] { cursor: grab; }
+.nx-dr-m.is-drag, .nx-dr-role.is-drag { opacity: .35; }
+/* 成员落点: 一道竖线 */
+.nx-dr-caret { width: 2px; height: 24px; margin: 0 1px; border-radius: 1px; background: var(--hb-link); animation: nx-dr-caret .18s ease-out; }
+@keyframes nx-dr-caret { from { opacity: 0; transform: scaleY(.4); } }
+/* 成员拖到别的角色: 那一行底色提示 */
+.nx-dr-role.is-drop::after { content: ''; position: absolute; inset: 2px 6px 2px calc(var(--dr-in) - 8px); border-radius: 10px; box-shadow: inset 0 0 0 1px var(--hb-link); background: color-mix(in srgb, var(--hb-link) 6%, transparent); pointer-events: none; }
+/* 角色落点: 行上沿一道横线 */
+.nx-dr-role.is-drop-before::after { content: ''; position: absolute; left: calc(var(--dr-in) - 8px); right: 10px; top: -1px; height: 2px; border-radius: 1px; background: var(--hb-link); pointer-events: none; }
+
+/* 「+ 角色」: 虚线枝 */
+.nx-dr-role.is-new { --dr-y: 17px; padding-bottom: 4px; }
+.nx-dr-role.is-new > .nx-dr-newrole { align-self: flex-start; }
+.nx-dr-role.is-new .nx-dr-branch { background: none; border-top: 1px dashed var(--hb-line2); height: 0; }
+.nx-dr-role.is-new .nx-dr-branch::after { display: none; }
+.nx-dr-newrole { height: 26px; padding: 0 8px; margin-left: -8px; border: 0; border-radius: 7px; background: none; color: var(--hb-ink3); font: inherit; font-size: 12.5px; cursor: pointer; }
+.nx-dr-newrole:hover { background: var(--hb-chip); color: var(--hb-ink); }
+
+/* 加载中的骨架 */
+.nx-dr-role.is-skel .nx-dr-who s { display: block; height: 10px; width: 30%; border-radius: 4px; background: var(--hb-chip); }
+.nx-dr-role.is-skel .nx-dr-who s + s { width: 55%; margin-top: 6px; }
+
+/* ── 进二级页的两行 ── */
+.nx-dc-links { margin-top: 12px; }
+.nx-dc-sum { min-width: 0; font-size: 12px; color: var(--hb-ink3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.nx-dc-chev { flex: none; color: var(--hb-ink4); }
+
+/* ── 二级页 ── */
+.nx-dc-subhd { position: relative; display: flex; align-items: center; justify-content: center; height: 32px; margin: 2px 0 4px; }
+.nx-dc-subhd > b { font-size: 13px; font-weight: 600; }
+.nx-dc-back { position: absolute; left: -4px; top: 50%; transform: translateY(-50%); display: inline-flex; align-items: center; gap: 2px; height: 26px; padding: 0 8px 0 4px; border: 0; border-radius: 7px; background: none; color: var(--hb-link); font: inherit; font-size: 12.5px; cursor: pointer; }
+.nx-dc-back:hover { background: var(--hb-chip); }
+.nx-dc-back .nx-dc-chev { color: inherit; width: 12px; height: 12px; }
+.nx-dc-none { padding: 40px 0; text-align: center; font-size: 12.5px; color: var(--hb-ink3); }
+
+/* ── 行 (规则 / 仓库) ── */
+.nx-dc-row { position: relative; display: flex; align-items: center; gap: 8px; width: 100%; min-height: 44px; padding: 0 12px; border: 0; border-radius: 10px; background: none; color: inherit; font: inherit; text-align: left; }
+.nx-dc-row + .nx-dc-row::before { content: ''; position: absolute; top: 0; left: 12px; right: 12px; height: .5px; background: var(--hb-line); }
+.nx-dc-row.is-btn { cursor: pointer; }
+.nx-dc-row.is-btn:hover, .nx-dc-row.is-btn:focus-visible { background: var(--hb-hov); outline: none; }
+.nx-dc-row.is-btn:hover::before, .nx-dc-row.is-btn:hover + .nx-dc-row::before { opacity: 0; }
+.nx-dc-k { width: 84px; flex: none; font-size: 12.5px; color: var(--hb-ink2); }
+.nx-dc-links .nx-dc-k { width: auto; margin-right: 6px; color: var(--hb-ink); }
+.nx-dc-m { font-size: 12px; color: var(--hb-ink3); white-space: nowrap; }
+.nx-dc .is-warn { color: var(--hb-warn); }
+.nx-dc .is-bad { color: var(--hb-bad); }
+.nx-dc-tag { flex: none; display: inline-flex; align-items: center; height: 18px; padding: 0 6px; border-radius: 5px; font-size: 11px; font-weight: 500; color: var(--hb-ink3); box-shadow: inset 0 0 0 .5px var(--hb-line2); white-space: nowrap; }
+
+/* 二级页「各仓库的分工」: 一个仓库一块, 小号三站 */
+.nx-dc-repo { position: relative; padding: 10px 12px 12px; }
+.nx-dc-repo + .nx-dc-repo::before { content: ''; position: absolute; top: 0; left: 12px; right: 12px; height: .5px; background: var(--hb-line); }
+.nx-dc-repo-hd { display: flex; align-items: center; gap: 8px; min-height: 24px; }
+.nx-dc-repo-hd b { min-width: 0; font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.nx-dc-repo-hd small { flex: none; font-size: 11px; color: var(--hb-ink4); }
+.nx-dc-reset { flex: none; height: 24px; padding: 0 8px; border: 0; border-radius: 7px; background: none; color: var(--hb-link); font: inherit; font-size: 12px; cursor: pointer; opacity: .85; }
+.nx-dc-reset:hover { background: var(--hb-chip); opacity: 1; }
+.nx-dc-mini { display: grid; grid-template-columns: minmax(0, 1fr) 16px minmax(0, 1fr) 16px minmax(0, 1fr); align-items: center; gap: 4px; margin-top: 8px; }
+.nx-dc-mini-st { display: flex; align-items: center; gap: 7px; min-width: 0; }
+.nx-dc-mini-st > i { width: 22px; height: 22px; flex: none; border-radius: 6px; box-shadow: inset 0 0 0 1px var(--hb-line2); }
+.nx-dc-mini-st > span { display: flex; flex-direction: column; min-width: 0; font-size: 12px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.nx-dc-mini-st em { font-style: normal; font-size: 10.5px; font-weight: 600; color: var(--hb-ink4); }
+.nx-dc-mini-st.is-def > span { color: var(--hb-ink3); font-weight: 400; }
+.nx-dc-repo.is-auto .nx-dc-mini { opacity: .75; }
+
+.nx-dc-rule { position: relative; display: flex; align-items: center; gap: 8px; min-height: 38px; padding: 0 6px 0 12px; font-size: 12.5px; color: var(--hb-ink2); }
+.nx-dc-rule + .nx-dc-rule::before { content: ''; position: absolute; top: 0; left: 12px; right: 12px; height: .5px; background: var(--hb-line); }
+.nx-dc-rule .nx-hb-tile { width: 18px; height: 18px; border-radius: 5px; }
+.nx-dc-rule .nx-hb-tile img { width: 11px; height: 11px; }
+.nx-dc-rule .nx-hb-tile.is-full img { width: 100%; height: 100%; }
+.nx-dc-rule-t { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.nx-dc-rule.is-auto .nx-dc-rule-t { color: var(--hb-ink3); }
+.nx-dc-rule.is-auto .nx-hb-tile { opacity: .7; }
+.nx-dc-x { flex: none; width: 22px; height: 22px; display: grid; place-items: center; border: 0; border-radius: 6px; background: none; color: var(--hb-ink4); cursor: pointer; opacity: 0; transition: opacity .15s, background .15s; }
+.nx-dc-rule:hover .nx-dc-x, .nx-dc-x:focus-visible { opacity: 1; }
+.nx-dc-x:hover { background: var(--hb-chip); color: var(--hb-ink); }
+
+.nx-dc .nx-hub-seg { display: inline-flex; flex: none; }
+.nx-dc .nx-hub-seg button { height: 22px; padding: 0 9px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .nx-dr, .nx-dr-m, .nx-dc-x { transition: none; }
+  .nx-dr-mk.is-live::before, .nx-dr-branch > i, .nx-dr-dots i.on, .nx-dr-role.is-fresh::after { animation: none; }
+}
+:root[data-motion='off'] :is(.nx-dr, .nx-dr-m, .nx-dc-x) { transition: none; }
+:root[data-motion='off'] :is(.nx-dr-mk.is-live::before, .nx-dr-branch > i, .nx-dr-dots i.on, .nx-dr-role.is-fresh::after) { animation: none; }

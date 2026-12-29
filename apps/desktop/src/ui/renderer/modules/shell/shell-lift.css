@@ -1,0 +1,170 @@
+:root:is([data-platform="darwin"], [data-platform="win32"]) .neox-shell {
+  --nx-lift: 36px;
+}
+:root:is([data-platform="darwin"], [data-platform="win32"]) .neox-shell.is-fullpage {
+  --nx-lift: 0px;
+}
+:root:is([data-platform="darwin"], [data-platform="win32"]) .neox-shell:not(.is-sidebar-collapsed) .neox-shell__topbar {
+  justify-self: start;
+  width: calc(var(--neox-rail-width, 0px) + var(--neox-sidebar-width));
+}
+:root:is([data-platform="darwin"], [data-platform="win32"]) .neox-shell.is-sidebar-collapsed .neox-shell__topbar {
+  justify-self: start;
+  width: var(--neox-topbar-left-band, 300px);
+}
+:root:is([data-platform="darwin"], [data-platform="win32"])[data-theme-pack] .neox-shell.is-sidebar-collapsed .neox-shell__topbar.neox-topbar,
+:root:is([data-platform="darwin"], [data-platform="win32"])[data-theme-pack] .neox-shell.is-sidebar-collapsed .neox-shell__topbar {
+  background: transparent !important;
+  background-image: none !important;
+}
+:root:is([data-platform="darwin"], [data-platform="win32"]) .neox-shell :is(.neox-shell__main, .neox-shell__right) {
+  position: relative;
+  top: calc(-1 * var(--nx-lift));
+  height: calc(100% + var(--nx-lift));
+}
+
+:root:is([data-platform="darwin"], [data-platform="win32"]) .neox-shell .neox-shell__dragstrip {
+  position: absolute;
+  top: -8px;
+  left: 0;
+  /* 右侧让出「控制电脑」+ 运行中胶囊 + 右栏开关, 防止拖拽带盖住按钮上半截 */
+  right: 216px;
+  height: 28px;
+  z-index: 40;
+  pointer-events: none;
+  -webkit-app-region: drag;
+}
+:root[data-platform="win32"] .neox-shell:not(.has-surface) .neox-shell__dragstrip {
+  right: 336px;
+}
+:root:is([data-platform="darwin"], [data-platform="win32"]) .neox-shell.is-fullpage .neox-shell__dragstrip,
+.neox-shell__dragstrip {
+  display: none;
+}
+:root:is([data-platform="darwin"], [data-platform="win32"]) .neox-shell:not(.is-fullpage) .neox-shell__dragstrip {
+  display: block;
+}
+
+/* 右栏开关: 顶栏收窄后它会挤进侧栏, 钉到对话板右上角 */
+/* 12-04: top 18 → 8 —— 开关中线 y=32, 比左上 logo / 红绿灯那行 (y=22) 低 10px, 顶部一行不齐 (Windows 下面另有自己的 12) */
+:root:is([data-platform="darwin"], [data-platform="win32"]) .neox-shell .neox-topbar__right {
+  position: fixed;
+  top: 8px;
+  right: 22px;
+  z-index: 45;
+}
+/* Surface 开着时右上角是 Surface 自己的按钮, 开关挪到对话板的右上角 */
+:root:is([data-platform="darwin"], [data-platform="win32"]) .neox-shell.has-surface .neox-topbar__right {
+  right: calc(var(--neox-rightpanel-width) + 22px);
+  transition: right 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+:root:is([data-platform="darwin"], [data-platform="win32"]) .neox-shell.is-resizing .neox-topbar__right,
+:root:is([data-platform="darwin"], [data-platform="win32"]) .neox-shell.is-layout-instant .neox-topbar__right {
+  transition: none;
+}
+/* 对调版面 (Surface 在左): 对话板在窗口右侧, 开关回到窗口右上角 */
+:root:is([data-platform="darwin"], [data-platform="win32"]) .neox-shell.has-surface[data-panel-layout="swap"] .neox-topbar__right {
+  right: 22px;
+}
+/* 整页右上角有页面自己的按钮。判据用 NeoxShell 挂的 is-utility-page 类 ——
+ * 不能用 `.neox-shell:not(:has(...))`: 以整个壳为锚点的 :has 让流式时每次 DOM 变动都整壳重算样式 */
+:root:is([data-platform="darwin"], [data-platform="win32"]) .neox-shell.is-utility-page .neox-topbar__right {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* 左上一簇收进侧栏宽度: 字标左移 4、高 16、间距 4 (侧栏 280 时开关也不会压到对话板上) */
+:root[data-platform="darwin"] .neox-shell {
+  --neox-shell-brand-left: 84px;
+}
+:root:is([data-platform="darwin"], [data-platform="win32"]) .neox-shell .neox-topbar__left .neox-mode-pick__brand {
+  height: 16px;
+  width: auto;
+}
+:root:is([data-platform="darwin"], [data-platform="win32"]) .neox-shell .neox-topbar__left {
+  gap: 4px;
+  column-gap: 4px;
+}
+
+/* 对话滚动区: 顶部 26px 透明 → 60px 实, 开关那一角永远是干净的底;
+ * 底部只在输入框上沿的 20px 渐隐 (输入框上沿 = 容器底 - (bottom-safe - 24))。
+ * mask-image 只能有一条, 顶 / 底两段合进同一个渐变。 */
+html:root:is([data-platform="darwin"], [data-platform="win32"])[data-theme] .neox-shell .agent-timeline .atl-feed {
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, transparent 36px, #000 80px,
+    #000 calc(100% - var(--atl-feed-bottom-safe, 24px) + 4px), transparent calc(100% - var(--atl-feed-bottom-safe, 24px) + 24px));
+          mask-image: linear-gradient(to bottom, transparent 0, transparent 36px, #000 80px,
+    #000 calc(100% - var(--atl-feed-bottom-safe, 24px) + 4px), transparent calc(100% - var(--atl-feed-bottom-safe, 24px) + 24px));
+  padding-top: 64px;
+}
+
+.atl-topline { display: none; }
+:root:is([data-platform="darwin"], [data-platform="win32"]) .neox-shell:not(.is-fullpage) .agent-timeline { position: relative; }
+/* Pilot 不要: 聊天头已经写了助理名, 再浮一行就是聊天区顶上孤零零的「小航」 */
+:root:is([data-platform="darwin"], [data-platform="win32"]) .neox-shell:not(.is-fullpage):not(.is-pilot) .agent-timeline > .atl-topline {
+  position: absolute;
+  top: 0;
+  left: 22px;
+  /* 右侧让出「控制电脑」+ 运行中胶囊 + 右栏开关, 防止长标题穿进右上角按钮后面 */
+  right: 216px;
+  z-index: 3;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  font-size: 13px;
+  color: var(--neox-fg-muted);
+  pointer-events: none;
+  white-space: nowrap;
+}
+.atl-topline__ic { flex: none; opacity: .8; }
+.atl-topline__ws { flex: none; max-width: 40%; overflow: hidden; text-overflow: ellipsis; }
+.atl-topline__sep { flex: none; color: var(--neox-fg-hint); }
+.atl-topline__title { min-width: 0; overflow: hidden; text-overflow: ellipsis; color: var(--neox-fg-primary); font-weight: 500; }
+/* Windows 窗口按钮浮在右上角: 右栏关着时标题再让出那组按钮 */
+:root[data-platform="win32"] .neox-shell:not(.has-surface):not(.is-fullpage) .agent-timeline > .atl-topline { right: 336px; }
+/* Windows 顶部中线是 26 (见文件末尾), 下移 4 */
+:root[data-platform="win32"] .neox-shell:not(.is-fullpage) .agent-timeline > .atl-topline { top: 4px; }
+
+:root[data-platform="win32"] .neox-win-controls.neox-win-controls--fixed {
+  top: 8px;
+  right: 8px;
+  height: 32px;
+  border-radius: 10px;
+  overflow: hidden;
+}
+:root[data-platform="win32"] .neox-win-controls--fixed .neox-win-controls__btn {
+  width: 40px;
+}
+:root[data-platform="win32"] .neox-shell .neox-topbar__right {
+  top: 10px;
+  right: 136px;
+}
+:root[data-platform="win32"] .neox-shell.has-surface .neox-topbar__right {
+  right: calc(var(--neox-rightpanel-width) + 22px);
+}
+/* 右栏 (Surface) 在最右时, 它的标题栏右端给窗口按钮让位 —— 否则「分栏 / 宫格」两颗按钮被压在下面 */
+:root[data-platform="win32"] .neox-shell.has-surface:not([data-panel-layout="swap"]) .sfc-chrome {
+  padding-right: 128px;
+}
+:root[data-platform="win32"] .neox-win-controls.neox-win-controls--fixed { top: 10px; }
+:root[data-platform="win32"] .neox-shell .neox-topbar__right { top: 12px; }
+:root[data-platform="win32"] .neox-shell .neox-topbar__left { transform: translateY(4px); }
+:root[data-platform="win32"] .neox-shell .sfc-chrome { height: 36px; min-height: 36px; }
+:root[data-platform="darwin"] .neox-shell .sfc-chrome { height: 36px; min-height: 36px; }
+:root[data-platform="darwin"] .neox-shell:not(.is-fullpage):not(.is-pilot) .agent-timeline > .atl-topline { top: 4px; }
+:root[data-platform="darwin"] .neox-shell .neox-topbar__right { top: 12px; }
+:root[data-platform="darwin"] .neox-shell .neox-topbar__left { transform: translateY(4px); }
+:root[data-platform="win32"] .neox-shell .neox-topbar__left .neox-mode-pick { transform: translateX(-5px); }
+/* 侧栏收起态 (Windows): 开关落在图标轨顶上 —— 上面那 4px 下移 (transform) 会让它偏离图标轨中线, 收起时去掉 */
+:root[data-platform="win32"] .neox-shell.is-sidebar-collapsed .neox-topbar__left { transform: none; }
+html:root:root[data-platform="win32"] .neox-shell.is-sidebar-collapsed:not(.is-fullpage):not(.is-pilot) .neox-topbar .neox-mode-pick {
+  display: inline-flex;
+  position: absolute;
+  left: 6px;
+  top: 11px;
+  transform: none;
+}
+html:root:root[data-platform="win32"] .neox-shell.is-sidebar-collapsed:not(.is-fullpage):not(.is-pilot) .neox-topbar .neox-mode-pick :is(.neox-mode-pick__brand, svg) {
+  display: none;
+}

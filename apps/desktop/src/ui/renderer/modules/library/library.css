@@ -1,0 +1,295 @@
+
+.neox-shelf {
+  height: 100%;
+  overflow-y: auto;
+  padding: 26px max(24px, min(56px, 5%)) 48px;
+  box-sizing: border-box;
+}
+.neox-shelf__inner {
+  width: min(1080px, 100%);
+  margin: 0 auto;
+}
+
+/* 返回按钮: 与全站 .tp-back 统一的透明幽灵态，顶部避开 20px 拖拽带，光学左对齐标题区 */
+.neox-shelf__back {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 28px;
+  max-width: 100%;
+  margin: 0 0 14px -8px;
+  padding: 0 10px 0 6px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--neox-fg-secondary);
+  cursor: pointer;
+  -webkit-app-region: no-drag;
+  transition: background 120ms ease, color 120ms ease;
+}
+.neox-shelf__back:hover {
+  background: var(--neox-bg-hover, color-mix(in srgb, var(--neox-fg-primary) 6%, transparent));
+  color: var(--neox-fg-primary);
+}
+
+/* 头部: 与工具页 (知识库 / 插件 / 定时任务) 同构 — 60px 陶土图标 + 垂直堆叠标题与副标题 */
+.neox-shelf__head {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.neox-shelf__icon {
+  width: 58px;
+  height: 58px;
+  object-fit: contain;
+  flex: none;
+}
+.neox-shelf__title {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.neox-shelf__title h1 {
+  margin: 0;
+  font-size: 28px;
+  line-height: 1.2;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--neox-fg-primary);
+}
+.neox-shelf__title p {
+  margin: 6px 0 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--neox-fg-muted);
+}
+
+/* 工具栏: 类型筛选胶囊 + 右侧搜索框同排对齐，上下充足留白 */
+.neox-shelf__toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 16px;
+  flex-wrap: wrap;
+  margin: 24px 0 28px;
+}
+
+.neox-shelf__search {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex: 0 1 256px;
+  min-width: min(200px, 100%);
+  max-width: 100%;
+  height: 34px;
+  margin-left: auto;
+  box-sizing: border-box;
+  padding: 0 10px 0 12px;
+  border-radius: 10px;
+  background: var(--neox-bg-card);
+  box-shadow: inset 0 0 0 1px var(--neox-line);
+  color: var(--neox-fg-muted);
+  transition: box-shadow 120ms ease;
+}
+.neox-shelf__search:focus-within {
+  box-shadow: inset 0 0 0 1px var(--neox-line-strong), 0 0 0 3px color-mix(in srgb, var(--clay-blue, #2f6bff) 18%, transparent);
+}
+.neox-shelf__search input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--neox-fg-primary);
+  font: inherit;
+  font-size: 13px;
+}
+.neox-shelf__search input::placeholder { color: var(--neox-fg-hint); }
+.neox-shelf__search-clear {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  flex: none;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--neox-fg-hint);
+  cursor: pointer;
+}
+.neox-shelf__search-clear:hover {
+  background: color-mix(in srgb, var(--neox-fg-primary) 7%, transparent);
+  color: var(--neox-fg-primary);
+}
+
+.neox-shelf__kinds {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.neox-shelf__kind {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 13px;
+  border: 0;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--neox-bg-card) 68%, transparent);
+  box-shadow: inset 0 0 0 1px var(--neox-line-soft);
+  color: var(--neox-fg-secondary);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 120ms ease, box-shadow 120ms ease, color 120ms ease;
+}
+.neox-shelf__kind em {
+  font-style: normal;
+  font-size: 12px;
+  color: var(--neox-fg-hint);
+  font-variant-numeric: tabular-nums;
+}
+.neox-shelf__kind:hover {
+  background: var(--neox-bg-card);
+  box-shadow: inset 0 0 0 1px var(--neox-line);
+  color: var(--neox-fg-primary);
+}
+/* 选中的那一颗是这页唯一的钴蓝 (设计稿「全部 128」) */
+.neox-shelf__kind.is-on {
+  background: var(--clay-blue, #2f6bff);
+  box-shadow: none;
+  color: #fff;
+  font-weight: 500;
+}
+/* 数字跟着按钮字色走: 黑玻璃里选中底是亮色、字是深色, 写死白色就看不见了 */
+.neox-shelf__kind.is-on em { color: inherit; opacity: .76; }
+
+.neox-shelf__group { margin-bottom: 32px; }
+.neox-shelf__group h2 {
+  margin: 0 0 14px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--neox-fg-secondary);
+}
+.neox-shelf__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(184px, 1fr)); gap: 16px; }
+
+/* 卡片常驻泥板 (设计稿每件成品都是一张小板), 悬停只浮起 + 露动作 */
+.neox-shelf__card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  padding: 8px 8px 12px;
+  border-radius: 16px;
+  background: var(--neox-bg-card);
+  box-shadow: 0 0 0 1px var(--neox-line-subtle), 0 1px 2px rgb(60 40 20 / 0.04);
+  cursor: pointer;
+  -webkit-app-region: no-drag;
+  transition: box-shadow 160ms ease, translate 160ms ease;
+}
+.neox-shelf__card:hover {
+  box-shadow: 0 0 0 1px var(--neox-line-subtle), var(--neox-shadow-2);
+  translate: 0 -2px;
+}
+.neox-shelf__card:focus-visible { outline: 2px solid color-mix(in srgb, var(--clay-blue, #2f6bff) 50%, transparent); outline-offset: 2px; }
+
+.neox-shelf__thumb {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 3;
+  max-width: 100%;
+  overflow: hidden;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--neox-bg-canvas) 60%, var(--neox-bg-card));
+  box-shadow: inset 0 0 0 1px var(--neox-line-subtle);
+}
+.neox-shelf__thumb img { width: 100%; height: 100%; object-fit: cover; }
+.neox-shelf__tag {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  padding: 2px 8px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--neox-bg-card) 88%, transparent);
+  box-shadow: 0 0 0 1px var(--neox-line-subtle);
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--neox-fg-secondary);
+  backdrop-filter: blur(6px);
+}
+
+.neox-shelf__name {
+  margin-top: 6px;
+  padding: 0 4px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--neox-fg-primary);
+}
+.neox-shelf__meta { display: flex; align-items: center; gap: 8px; min-width: 0; padding: 0 4px; font-size: 12px; color: var(--neox-fg-hint); }
+.neox-shelf__from {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  text-align: left;
+  color: var(--neox-fg-muted);
+  font: inherit;
+  cursor: pointer;
+}
+.neox-shelf__from:hover { color: var(--neox-fg-primary); text-decoration: underline; text-underline-offset: 2px; }
+.neox-shelf__time { padding: 0 4px; font-size: 12px; line-height: 24px; color: var(--neox-fg-hint); font-variant-numeric: tabular-nums; }
+
+/* 动作条压在时间那一行的位置上, 悬停淡入 —— 卡片高度不跳 */
+.neox-shelf__acts {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: 10px;
+  display: flex;
+  gap: 2px;
+  background: var(--neox-bg-card);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 120ms ease;
+}
+.neox-shelf__card:hover .neox-shelf__acts, .neox-shelf__card:focus-within .neox-shelf__acts { opacity: 1; pointer-events: auto; }
+.neox-shelf__acts button {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 24px;
+  padding: 0 6px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--neox-fg-secondary);
+  font: inherit;
+  font-size: 12px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.neox-shelf__acts button:hover { background: color-mix(in srgb, var(--neox-fg-primary) 6%, transparent); color: var(--neox-fg-primary); }
+
+.neox-shelf__empty { padding: 80px 20px; text-align: center; color: var(--neox-fg-muted); font-size: 13px; }
+.neox-shelf__empty-title { margin: 0 0 6px; font-size: 16px; font-weight: 500; color: var(--neox-fg-primary); }
+.neox-shelf__empty-hint { margin: 0; }
+
+@media (prefers-reduced-motion: reduce) { .neox-shelf__card { transition: none; } }
+
+.neox-shelf__back:focus-visible { outline: 2px solid var(--clay-blue, #2f6bff); outline-offset: 2px; }
