@@ -112,6 +112,7 @@ function migrateLegacyIfNeeded(): void {
   /* 同 migrateDocumentsRootIfNeeded: 目标存在就跳过, 绝不删。 */
   if (existsSync(target)) return;
   try {
+    mkdirSync(getNeoxUserRoot(), { recursive: true });
     renameSync(legacy, target);
   } catch { /* 迁不动不阻塞, 用户会看到两处路径, 手动挪即可 */ }
 }

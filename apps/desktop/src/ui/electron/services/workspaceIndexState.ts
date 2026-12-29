@@ -90,7 +90,7 @@ function getNeoxConfigDir(): string {
     return path.join(process.env.APPDATA || path.join(os.homedir(), 'AppData', 'Roaming'), DISTRIBUTION.appName);
   }
   const xdgConfig = process.env.XDG_CONFIG_HOME || path.join(os.homedir(), '.config');
-  return path.join(xdgConfig, 'neox');
+  return path.join(xdgConfig, DISTRIBUTION.appName.toLowerCase());
 }
 
 function workspaceHash(workspaceRoot: string): string {

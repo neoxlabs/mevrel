@@ -25,10 +25,18 @@ describe('应用图标: mac 留边距 / win 近全出血, 两张图分开', () =
     }
   });
 
-  it('出图脚本 mac / win 各出一张: mac 留边距带投影, win 近全出血', () => {
-    const src = readFileSync(join(ROOT, 'scripts/rebrand/render-mevrel.cjs'), 'utf8');
-    expect(src).toMatch(/mac\s*=\s*icon\(824,\s*100,\s*true\)/);
-    expect(src).toMatch(/win\s*=\s*icon\(940,\s*42\)/);
+  it('mac and Windows have distinct safe margins in the shipped icons', async () => {
+    const { default: sharp } = await import('sharp');
+    for (const [name, min, max] of [['icon.png', 0.79, 0.82], ['icon-win.png', 0.90, 0.94]] as const) {
+      const { data, info } = await sharp(join(ROOT, 'build', name)).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+      const middle = Math.floor(info.height / 2) * info.width;
+      let opaque = 0;
+      for (let x = 0; x < info.width; x++) {
+        if (data[(middle + x) * info.channels + info.channels - 1]! > 127) opaque++;
+      }
+      expect(opaque / info.width).toBeGreaterThan(min);
+      expect(opaque / info.width).toBeLessThan(max);
+    }
     for (const file of ['icon.icns', 'icon.ico', 'icon.png', 'icon-win.png']) {
       expect(readFileSync(join(ROOT, 'build', file)).equals(
         readFileSync(join(ROOT, 'apps/desktop/src/ui/renderer/assets', file))

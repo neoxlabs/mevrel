@@ -19,7 +19,7 @@ describe('图例判定用 name, 不用 key', () => {
     const i = SRC.indexOf('const staleKind =');
     expect(i).toBeGreaterThan(0);
     const block = SRC.slice(i, i + 260);
-    for (const key of ['neox.db.backups', 'bin/.stale', 'semantic/.orphan']) {
+    for (const key of ['mevrel.db.backups', 'bin/.stale', 'semantic/.orphan']) {
       expect(block, `${key} 仍在拿 key 判`).toContain(`s.name === '${key}'`);
     }
     expect(block, 'staleKind 里还留着 s.key 比较').not.toMatch(/s\.key ===/);

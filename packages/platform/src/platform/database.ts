@@ -252,7 +252,7 @@ function getConfigDir(): string {
         return path.join(process.env.APPDATA || path.join(os.homedir(), 'AppData', 'Roaming'), appName);
     }
     const xdgConfig = process.env.XDG_CONFIG_HOME || path.join(os.homedir(), '.config');
-    return path.join(xdgConfig, isElectronDev ? 'neox-dev' : 'neox');
+    return path.join(xdgConfig, appName.toLowerCase());
 }
 
 const CONFIG_DIR = getConfigDir();

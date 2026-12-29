@@ -242,7 +242,7 @@ export function tokenDirPath(): string {
     return join(process.env.APPDATA || join(os.homedir(), 'AppData', 'Roaming'), DISTRIBUTION.appName);
   }
   const xdgConfig = process.env.XDG_CONFIG_HOME || join(os.homedir(), '.config');
-  return join(xdgConfig, 'neox');
+  return join(xdgConfig, DISTRIBUTION.appName.toLowerCase());
 }
 export const tokenFilePath = () => join(tokenDirPath(), 'auth.enc');
 

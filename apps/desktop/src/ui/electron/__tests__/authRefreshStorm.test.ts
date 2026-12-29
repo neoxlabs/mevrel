@@ -5,9 +5,14 @@ import { join } from 'node:path';
 import { DISTRIBUTION } from '@mevrel/kernel/platform/distribution.js';
 
 const SANDBOX_HOME = mkdtempSync(join(tmpdir(), 'neox-auth-storm-'));
+vi.stubEnv('XDG_CONFIG_HOME', join(SANDBOX_HOME, '.config'));
+vi.stubEnv('APPDATA', join(SANDBOX_HOME, 'AppData', 'Roaming'));
+afterAll(() => vi.unstubAllEnvs());
 const TOKEN_DIR = process.platform === 'darwin'
   ? join(SANDBOX_HOME, 'Library', 'Application Support', DISTRIBUTION.appName)
-  : join(SANDBOX_HOME, DISTRIBUTION.homeDirname);
+  : process.platform === 'win32'
+    ? join(SANDBOX_HOME, 'AppData', 'Roaming', DISTRIBUTION.appName)
+    : join(SANDBOX_HOME, '.config', DISTRIBUTION.appName.toLowerCase());
 const TOKEN_FILE = join(TOKEN_DIR, 'auth.enc');
 
 vi.mock('node:os', async (importOriginal) => {
@@ -24,7 +29,7 @@ vi.mock('electron', () => ({
 vi.mock('../services/localSecretCipher.js', () => ({
   encryptLocalSecret: (s: string) => Buffer.from(s, 'utf-8'),
   decryptLocalSecret: (b: Buffer) => b.toString('utf-8'),
-  isLocalSecretBlob: () => false,
+  isLocalSecretBlob: (bytes: Buffer) => bytes[0] === 123,
 }));
 vi.mock('../services/oauthFlow.js', () => ({ oauthFlow: {} }));
 vi.mock('../services/deviceFingerprint.js', () => ({ getDeviceFingerprint: async () => null }));

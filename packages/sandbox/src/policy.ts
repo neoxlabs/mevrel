@@ -50,6 +50,7 @@ export function secretGuards(workspaceRoot: string, home: string): string[] {
     // Neox 自己的密钥/配置 (BYOK 密文 + auth.enc)
     ...['.mevrel', '.mevrel-open', '.mevrel-lite', '.mevrel-vscode', '.mevrel-secrets', '.neox-open', '.neox-secrets', '.mentonte'].map(dir => path.posix.join(home, dir)),
     path.posix.join(home, '.config', 'mevrel'),
+    path.posix.join(home, '.config', 'mevrel open'),
     path.posix.join(home, '.neox'),
     /* .neox-lite 继续留着: 极简版同机共存, 而且 3.5.3~3.6.7 那一周误写进去的数据
      * 在 migrateLiteHomeToStandard 搬完之前还在那儿。留一个字符串的成本是零。 */
@@ -77,7 +78,7 @@ export function secretReadGuards(home: string): string[] {
     path.posix.join(home, '.pypirc'),
     path.posix.join(home, '.netrc'),
     path.posix.join(home, '.git-credentials'),
-    ...['.mevrel', '.mevrel-open', '.mevrel-lite', '.mevrel-vscode', '.neox-open', '.mentonte', '.config/mevrel'].flatMap(dir => ['auth.enc', 'credentials.json'].map(file => path.posix.join(home, dir, file))),
+    ...['.mevrel', '.mevrel-open', '.mevrel-lite', '.mevrel-vscode', '.neox-open', '.mentonte', '.config/mevrel', '.config/mevrel open'].flatMap(dir => ['auth.enc', 'credentials.json'].map(file => path.posix.join(home, dir, file))),
     path.posix.join(home, '.mevrel-secrets'),
     path.posix.join(home, '.neox-secrets'),
     path.posix.join(home, '.neox', 'auth.enc'),

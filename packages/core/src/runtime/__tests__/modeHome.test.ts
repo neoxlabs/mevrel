@@ -21,45 +21,44 @@ afterEach(() => {
 /** 产物根跟发行版走: 默认按商业版 (~/Neox) 测老位置迁移, 公开树里 DISTRIBUTION 是开源版身份, 不钉住就全红 */
 async function loadAs(userRootDirname: string) {
   vi.resetModules();
-  vi.doMock('@mevrel/kernel/platform/distribution.js', async (importOriginal) => {
-    const actual = await importOriginal<typeof import('@mevrel/kernel/platform/distribution.js')>();
+  vi.doMock('@mevrel/kernel/platform/distribution.js', () => {
     /* 「是不是商业版」改按 id 判断 (根目录名改 Mevrel 后不能再看目录名), 开源版身份要连 id 一起换 */
-    const id = userRootDirname === 'Mevrel Open' ? 'mevrel-open' : actual.DISTRIBUTION.id;
-    return { DISTRIBUTION: { ...actual.DISTRIBUTION, userRootDirname, id } };
+    const id = userRootDirname === 'Mevrel Open' ? 'mevrel-open' : 'neox';
+    return { DISTRIBUTION: { userRootDirname, id } };
   });
   return import('../modeHome.js');
 }
 
-const loadModule = () => loadAs('Neox');
+const loadModule = () => loadAs('Mevrel');
 
 afterEach(() => { vi.doUnmock('@mevrel/kernel/platform/distribution.js'); });
 
 describe('modeHome v3', () => {
-  it('新用户的产物根是 ~/Neox, 目录是英文 Work / Code / Pilot', async () => {
+  it('新用户的产物根是 ~/Mevrel, 目录是英文 Work / Code / Pilot', async () => {
     const { ensureModeHome, getNeoxUserRoot } = await loadModule();
-    expect(getNeoxUserRoot()).toBe(join(home, 'Neox'));
+    expect(getNeoxUserRoot()).toBe(join(home, 'Mevrel'));
     const work = ensureModeHome('work');
-    expect(work).toBe(join(home, 'Neox', 'Work'));
+    expect(work).toBe(join(home, 'Mevrel', 'Work'));
     expect(existsSync(work)).toBe(true);
-    expect(ensureModeHome('code')).toBe(join(home, 'Neox', 'Code'));
-    expect(ensureModeHome('pilot')).toBe(join(home, 'Neox', 'Pilot'));
+    expect(ensureModeHome('code')).toBe(join(home, 'Mevrel', 'Code'));
+    expect(ensureModeHome('pilot')).toBe(join(home, 'Mevrel', 'Pilot'));
   });
 
   it('movedLegacyModeHomes: 只列确实搬走了的老目录 (老的不在、新的在), 供会话路径换前缀', async () => {
     mkdirSync(join(home, 'Documents', 'Neox', '工作', 't1'), { recursive: true });
     mkdirSync(join(home, 'Documents', 'Neox', '领航'), { recursive: true });
-    mkdirSync(join(home, 'Neox', 'Pilot'), { recursive: true }); /* 目标已存在 → 领航不搬, 不该列 */
+    mkdirSync(join(home, 'Mevrel', 'Pilot'), { recursive: true }); /* 目标已存在 → 领航不搬, 不该列 */
 
     const { ensureModeHome, movedLegacyModeHomes } = await loadModule();
     ensureModeHome('work');
     ensureModeHome('pilot');
     const moves = movedLegacyModeHomes();
 
-    expect(moves).toContainEqual({ from: join(home, 'Documents', 'Neox', '工作'), to: join(home, 'Neox', 'Work') });
+    expect(moves).toContainEqual({ from: join(home, 'Documents', 'Neox', '工作'), to: join(home, 'Mevrel', 'Work') });
     expect(moves.some(m => m.from.endsWith('领航'))).toBe(false);
   });
 
-  it('老用户 ~/Documents/Neox/工作 迁到 ~/Neox/Work 且名字改成英文', async () => {
+  it('老用户 ~/Documents/Neox/工作 迁到 ~/Mevrel/Work 且名字改成英文', async () => {
     const oldTask = join(home, 'Documents', 'Neox', '工作', '2026-10-19 做PPT');
     mkdirSync(oldTask, { recursive: true });
     writeFileSync(join(oldTask, 'a.pptx'), 'x');
@@ -68,7 +67,7 @@ describe('modeHome v3', () => {
     const dir = ensureModeHome('work');
 
     /* 关键: 返回的路径必须就是文件现在所在的地方, 否则界面打开的是空目录 */
-    expect(dir).toBe(join(home, 'Neox', 'Work'));
+    expect(dir).toBe(join(home, 'Mevrel', 'Work'));
     expect(existsSync(join(dir, '2026-10-19 做PPT', 'a.pptx'))).toBe(true);
     /* 老根搬空 → 收掉 */
     expect(existsSync(join(home, 'Documents', 'Neox'))).toBe(false);
@@ -77,13 +76,13 @@ describe('modeHome v3', () => {
   it('新位置已有内容时不覆盖老数据', async () => {
     mkdirSync(join(home, 'Documents', 'Neox', '工作'), { recursive: true });
     writeFileSync(join(home, 'Documents', 'Neox', '工作', 'old.txt'), 'old');
-    mkdirSync(join(home, 'Neox', 'Work'), { recursive: true });
-    writeFileSync(join(home, 'Neox', 'Work', 'new.txt'), 'new');
+    mkdirSync(join(home, 'Mevrel', 'Work'), { recursive: true });
+    writeFileSync(join(home, 'Mevrel', 'Work', 'new.txt'), 'new');
 
     const { ensureModeHome } = await loadModule();
     const dir = ensureModeHome('work');
 
-    expect(dir).toBe(join(home, 'Neox', 'Work'));
+    expect(dir).toBe(join(home, 'Mevrel', 'Work'));
     expect(existsSync(join(dir, 'new.txt'))).toBe(true);
     expect(existsSync(join(dir, 'old.txt'))).toBe(false);
   });
@@ -92,14 +91,14 @@ describe('modeHome v3', () => {
     const oldTask = join(home, 'Documents', 'Neox', '工作', '老任务');
     mkdirSync(oldTask, { recursive: true });
     writeFileSync(join(oldTask, 'b.docx'), 'y');
-    mkdirSync(join(home, 'Neox', 'Work'), { recursive: true });
+    mkdirSync(join(home, 'Mevrel', 'Work'), { recursive: true });
 
     const { ensureModeHome } = await loadModule();
     const dir = ensureModeHome('work');
 
     /* 目标还在, 且没被删 */
-    expect(dir).toBe(join(home, 'Neox', 'Work'));
-    expect(existsSync(join(home, 'Neox', 'Work'))).toBe(true);
+    expect(dir).toBe(join(home, 'Mevrel', 'Work'));
+    expect(existsSync(join(home, 'Mevrel', 'Work'))).toBe(true);
     /* 老数据原封不动留在原地, 一条都不少 */
     expect(existsSync(join(home, 'Documents', 'Neox', '工作', '老任务', 'b.docx'))).toBe(true);
   });
@@ -121,7 +120,7 @@ describe('modeHome v3', () => {
     const { ensureModeHome } = await loadModule();
     const dir = ensureModeHome('work');
 
-    expect(dir).toBe(join(home, 'Neox', 'Work'));
+    expect(dir).toBe(join(home, 'Mevrel', 'Work'));
     expect(existsSync(join(dir, 'old.txt'))).toBe(true);
   });
 
@@ -130,7 +129,7 @@ describe('modeHome v3', () => {
     const first = ensureModeHome('work');
     const second = ensureModeHome('work');
     expect(second).toBe(first);
-    expect(readdirSync(join(home, 'Neox'))).toEqual(['Work']);
+    expect(readdirSync(join(home, 'Mevrel'))).toEqual(['Work']);
   });
 });
 
