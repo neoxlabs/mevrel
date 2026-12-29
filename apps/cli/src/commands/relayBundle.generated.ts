@@ -1,5 +1,5 @@
 /* 由 scripts/bake-relay-bundle.mjs 生成, 不要手改。源: cloud/relay (不含测试) */
-export const RELAY_BUNDLE_HASH = 'a3855a4aa49e3b10';
+export const RELAY_BUNDLE_HASH = 'd40c0d3957526206';
 export const RELAY_FILES: ReadonlyArray<{ name: string; content: string }> = [
   {
     "name": "Dockerfile",

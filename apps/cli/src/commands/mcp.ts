@@ -10,6 +10,7 @@ import type { SelectionChoice } from '../cliTypes.js';
 import type { MCPServerConfig, MCPTransport } from '@mevrel/platform/utils/config.js';
 import {
   MCPClientManager,
+  getWorkspaceMcpPath,
   addMcpServer,
   removeMcpServer,
   updateMcpServer,
@@ -146,7 +147,7 @@ export async function handleMcpCliCommand(
             return 1;
           }
           cliPrintln('');
-          cliPrintln(colors.warning(L('⚠ 你正在 add 一个 MCP stdio server — 它会在每次 neox 启动时 spawn 跑', '⚠ You’re adding a stdio MCP server — it’s launched every time neox starts')));
+          cliPrintln(colors.warning(L('⚠ 你正在 add 一个 MCP stdio server — 它会在每次 Mevrel 启动时 spawn 跑', '⚠ You’re adding a stdio MCP server — it’s launched every time Mevrel starts')));
           cliPrintln(colors.dim(L('  这等价让 Mevrel 执行任意代码. 仅当你完全信任源时才继续.', '  That means Mevrel runs this code. Only continue if you fully trust the source.')));
           cliPrintln('');
           cliPrintln(colors.dim('  Command:  ') + colors.info(`${server.command} ${(server.args || []).join(' ')}`));
@@ -184,7 +185,7 @@ export async function handleMcpCliCommand(
       case 'list': {
         const servers = listMcpServers(options.workDir);
         outputServerList({ outputLines: (lines) => lines.forEach(cliPrintln) }, servers);
-        /* 仓库带的、还没批准的要单独点出来 —— 不说的话用户在 .neox/mcp.json 里明明
+        /* 仓库带的、还没批准的要单独点出来 —— 不说的话用户在 .mevrel/mcp.json 里明明
          * 看得见配置, 却发现工具没出现, 只会以为 MCP 坏了。 */
         const untrusted = servers.filter(
           (s) => s.scope === 'workspace' && !isWorkspaceServerTrusted(options.workDir, s));
@@ -196,7 +197,7 @@ export async function handleMcpCliCommand(
         }
         return 0;
       }
-      /* 仓库带的 MCP server 默认不连 (见 core/mcp/mcpTrust.ts): `.neox/mcp.json` 是仓库里的
+      /* 仓库带的 MCP server 默认不连 (见 core/mcp/mcpTrust.ts): `.mevrel/mcp.json` 是仓库里的
        * 一个文件, 一条 stdio server 就是"打开这个工作区就执行任意命令"。
        * `mcp add` 那条确认防的是"用户自己抄别人的命令", 这条防的是"clone 下来就带着"。 */
       case 'trust':
@@ -222,7 +223,8 @@ export async function handleMcpCliCommand(
         }
         /* 批准之前把它到底会跑什么**原样摆出来** —— 让人闭着眼点同意的确认没有价值 */
         cliPrintln('');
-        cliPrintln(colors.warning(L('⚠ 这台 server 来自当前仓库的 .neox/mcp.json, 不是你加的', '⚠ This server comes from this repo’s .neox/mcp.json — you didn’t add it')));
+        const source = getWorkspaceMcpPath(options.workDir);
+        cliPrintln(colors.warning(L(`⚠ 这台 server 来自当前仓库的 ${source}，请先检查配置`, `⚠ This server comes from the repository. Check ${source} before trusting it.`)));
         cliPrintln(colors.dim(L('  批准之后, 每次在这个工作区启动都会把它跑起来:', '  Once approved, it runs every time you start in this workspace:')));
         cliPrintln('');
         cliPrintln(colors.dim('  Transport: ') + (server.transport ?? 'stdio'));

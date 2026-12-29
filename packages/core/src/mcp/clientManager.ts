@@ -8,7 +8,7 @@ import type { Tool } from '@mevrel/kernel/types/index.js';
 import { ToolCategory, ToolPermission } from '@mevrel/kernel/types/permissions.js';
 import { cliLogger } from '@mevrel/kernel/platform/cliLogger.js';
 import { VERSION } from '@mevrel/kernel/version.js';
-import { listMcpServers, type MCPServerEntry } from './configStore.js';
+import { getWorkspaceMcpPath, listMcpServers, type MCPServerEntry } from './configStore.js';
 import { splitByTrust, isWorkspaceServerTrusted } from './mcpTrust.js';
 import { formatMcpToolName, dedupeMcpToolName } from './utils.js';
 import {
@@ -94,7 +94,7 @@ export class MCPClientManager {
   /**
    * 真正会被连的那些 —— 工作区带的 server 要用户点过头 (见 mcpTrust.ts)。
    *
-   * `<工作区>/.neox/mcp.json` 是仓库里的一个文件, 一条 stdio server 就是一条任意
+   * `<工作区>/.mevrel/mcp.json` 是仓库里的一个文件, 一条 stdio server 就是一条任意
    * 命令执行, 而且是"打开这个工作区就起"。所以它默认不连。
    */
   listConnectableServers(): MCPServerEntry[] {
@@ -103,7 +103,7 @@ export class MCPClientManager {
     if (blocked.length > 0) {
       cliLogger.warn('MCP',
         `${blocked.length} 台工作区 MCP server 未经批准, 已跳过: ${blocked.map((s) => s.id).join(', ')}`
-        + ' —— 它们来自这个仓库的 .neox/mcp.json, 一条 stdio server 就能执行任意命令。'
+        + ` —— 它们来自这个仓库的 ${getWorkspaceMcpPath(this.workDir)}, 一条 stdio server 就能执行任意命令。`
         + ' 确认没问题的话在桌面端 设置 → MCP 点「批准」, 或命令行 neox mcp trust <id>。');
     }
     return allowed;
@@ -167,7 +167,7 @@ export class MCPClientManager {
      * 报错要说清是**没批准**而不是连不上, 这两件事的下一步完全不同。 */
     if (server.scope === 'workspace' && !isWorkspaceServerTrusted(this.workDir, server)) {
       throw new Error(
-        `MCP server "${serverId}" 来自这个仓库的 .neox/mcp.json, 还没有被批准。`
+        `MCP server "${serverId}" 来自这个仓库的 ${getWorkspaceMcpPath(this.workDir)}, 还没有被批准。`
         + ' 仓库带的 server 一条 stdio 命令就能在你机器上执行任意代码, 所以默认不连。'
         + ' 看过它的配置确认没问题后, 在桌面端 设置 → MCP 点「批准」, 或命令行运行 neox mcp trust ' + serverId + '。',
       );

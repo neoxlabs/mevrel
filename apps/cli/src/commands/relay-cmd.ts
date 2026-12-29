@@ -1,14 +1,14 @@
 /**
- * neox relay —— 一条命令把自托管中继装到自己的 VPS 上 (D-13 / K-06)
+ * mevrel relay —— 一条命令把自托管中继装到自己的 VPS 上 (D-13 / K-06)
  *
- *   neox relay up <user@host> [--domain relay.example.com] [-p 22] [-i ~/.ssh/key]
+ *   mevrel relay up <user@host> [--domain relay.example.com] [-p 22] [-i ~/.ssh/key]
  *       用本机的 ssh 连上去: 没 Docker 就装 (要 root 或免密 sudo) → 传中继源码 → 生成令牌写 .env (600)
  *       → docker compose up -d --build (Caddy 自动 HTTPS) → 等 /healthz 通 → 把地址和令牌加密存到本机,
  *       桌面端「手机 → 自托管中继」就是它, 手机扫配对码时一并拿到。
  *       没给域名就用 <ip>.sslip.io (解析回这台机器的 IP, Caddy 能直接签证书)。
  *       已经装过的再跑一遍: 沿用原来的令牌 (配过的手机不用重配), 只更新代码重启。
- *   neox relay status          本机配的是哪台中继、通不通
- *   neox relay down <user@host> 停掉远端中继, 并忘掉本机的配置
+ *   mevrel relay status          本机配的是哪台中继、通不通
+ *   mevrel relay down <user@host> 停掉远端中继, 并忘掉本机的配置
  *
  *   令牌只经 ssh 的标准输入传过去, 不上命令行 (ps 看不到), 终端里只显示前 4 位。
  */
@@ -50,7 +50,7 @@ export function parseRelayArgs(argv: string[]): RelayArgs | { error: string } {
     else if (!a.startsWith('-') && !out.target) out.target = a;
     else return { error: t(`不认识的参数「${a}」`, `Unknown option "${a}"`) };
   }
-  if ((out.action === 'up' || out.action === 'down') && !out.target) return { error: t('要给出服务器, 例如 neox relay up root@1.2.3.4', 'Give the server, e.g. neox relay up root@1.2.3.4') };
+  if ((out.action === 'up' || out.action === 'down') && !out.target) return { error: t('要给出服务器, 例如 mevrel relay up root@1.2.3.4', 'Give the server, e.g. mevrel relay up root@1.2.3.4') };
   if (out.target && !TARGET_RE.test(out.target)) return { error: t('服务器写法不对 (user@host 或 ssh 配置里的别名)', 'Server must be user@host or an ssh alias') };
   if (out.domain !== undefined && !DOMAIN_RE.test(out.domain)) return { error: t('域名写法不对', 'Invalid domain') };
   if (out.port !== undefined && !(Number.isInteger(out.port) && out.port > 0 && out.port < 65536)) return { error: t('端口不对', 'Invalid port') };
@@ -59,10 +59,15 @@ export function parseRelayArgs(argv: string[]): RelayArgs | { error: string } {
 
 export const sslipDomain = (ip: string) => `${ip.trim().replace(/[.:]/g, '-')}.sslip.io`;
 
+// Keep the original Compose project and token for existing installations.
+const relayDir = [
+  'RELAY_DIR="$HOME/mevrel-relay"',
+  'if [ ! -e "$RELAY_DIR" ] && [ -d "$HOME/neox-relay" ]; then RELAY_DIR="$HOME/neox-relay"; fi',
+];
 /** 远端执行的脚本 (经 ssh 标准输入喂给 bash -s)。回报行以 NEOX_RELAY_ 开头, 本机解析后不显示。 */
 export function remoteUpScript(opts: { domain?: string; token: string }): string {
   const files = RELAY_FILES.map((f, i) => {
-    const tag = `NEOX_RELAY_FILE_${i}_EOF`;
+    const tag = `MEVREL_RELAY_FILE_${i}_EOF`;
     if (f.content.includes(tag)) throw new Error(`relay bundle contains delimiter ${tag}`);
     return `cat > ${f.name} <<'${tag}'\n${f.content}${f.content.endsWith('\n') ? '' : '\n'}${tag}`;
   }).join('\n');
@@ -71,41 +76,43 @@ export function remoteUpScript(opts: { domain?: string; token: string }): string
     'umask 077',
     'SUDO=""',
     'if ! command -v docker >/dev/null 2>&1; then',
-    '  echo "NEOX_RELAY_STEP=docker"',
+    '  echo "MEVREL_RELAY_STEP=docker"',
     '  if [ "$(id -u)" = 0 ]; then curl -fsSL https://get.docker.com | sh >/dev/null',
     '  elif sudo -n true 2>/dev/null; then curl -fsSL https://get.docker.com | sudo -n sh >/dev/null',
-    '  else echo "NEOX_RELAY_ERR=need_docker"; exit 3; fi',
+    '  else echo "MEVREL_RELAY_ERR=need_docker"; exit 3; fi',
     'fi',
     'if ! docker info >/dev/null 2>&1; then',
-    '  if sudo -n docker info >/dev/null 2>&1; then SUDO="sudo -n"; else echo "NEOX_RELAY_ERR=docker_perm"; exit 4; fi',
+    '  if sudo -n docker info >/dev/null 2>&1; then SUDO="sudo -n"; else echo "MEVREL_RELAY_ERR=docker_perm"; exit 4; fi',
     'fi',
-    'if ! $SUDO docker compose version >/dev/null 2>&1; then echo "NEOX_RELAY_ERR=no_compose"; exit 5; fi',
-    'mkdir -p "$HOME/neox-relay" && cd "$HOME/neox-relay"',
-    'echo "NEOX_RELAY_STEP=files"',
+    'if ! $SUDO docker compose version >/dev/null 2>&1; then echo "MEVREL_RELAY_ERR=no_compose"; exit 5; fi',
+    ...relayDir,
+    'mkdir -p "$RELAY_DIR" && cd "$RELAY_DIR" || exit 3',
+    'echo "MEVREL_RELAY_STEP=files"',
     files,
     `DOMAIN=${JSON.stringify(opts.domain ?? '')}`,
     'if [ -z "$DOMAIN" ]; then',
     '  IP=$(curl -fsS4 --max-time 8 https://api.ipify.org 2>/dev/null || hostname -I 2>/dev/null | awk \'{print $1}\')',
-    '  [ -n "$IP" ] || { echo "NEOX_RELAY_ERR=no_ip"; exit 6; }',
+    '  [ -n "$IP" ] || { echo "MEVREL_RELAY_ERR=no_ip"; exit 6; }',
     '  DOMAIN="$(echo "$IP" | tr \'.:\' \'--\').sslip.io"',
     'fi',
     `TOKEN=${JSON.stringify(opts.token)}`,
     /* 装过的沿用原令牌: 配过的手机不用重配 */
-    'if [ -f .env ] && grep -q "^RELAY_TOKEN=" .env; then TOKEN=$(grep "^RELAY_TOKEN=" .env | head -1 | cut -d= -f2-); echo "NEOX_RELAY_REUSED=1"; fi',
+    'if [ -f .env ] && grep -q "^RELAY_TOKEN=" .env; then TOKEN=$(grep "^RELAY_TOKEN=" .env | head -1 | cut -d= -f2-); echo "MEVREL_RELAY_REUSED=1"; fi',
     'printf "RELAY_DOMAIN=%s\\nRELAY_TOKEN=%s\\n" "$DOMAIN" "$TOKEN" > .env',
     'chmod 600 .env',
-    'echo "NEOX_RELAY_STEP=build"',
-    '$SUDO docker compose up -d --build >/dev/null 2>&1 || { echo "NEOX_RELAY_ERR=compose_failed"; $SUDO docker compose logs --tail 20 2>&1 | sed "s/^/  /"; exit 7; }',
-    'echo "NEOX_RELAY_DOMAIN=$DOMAIN"',
-    'echo "NEOX_RELAY_TOKEN=$TOKEN"',
+    'echo "MEVREL_RELAY_STEP=build"',
+    '$SUDO docker compose up -d --build >/dev/null 2>&1 || { echo "MEVREL_RELAY_ERR=compose_failed"; $SUDO docker compose logs --tail 20 2>&1 | sed "s/^/  /"; exit 7; }',
+    'echo "MEVREL_RELAY_DOMAIN=$DOMAIN"',
+    'echo "MEVREL_RELAY_TOKEN=$TOKEN"',
     '',
   ].join('\n');
 }
 
 export const remoteDownScript = () => [
-  'cd "$HOME/neox-relay" 2>/dev/null || { echo "NEOX_RELAY_ERR=not_installed"; exit 3; }',
+  ...relayDir,
+  'cd "$RELAY_DIR" 2>/dev/null || { echo "NEOX_RELAY_ERR=not_installed"; exit 3; }',
   'SUDO=""; docker info >/dev/null 2>&1 || SUDO="sudo -n"',
-  '$SUDO docker compose down >/dev/null 2>&1 && echo "NEOX_RELAY_DOWN=1"',
+  '$SUDO docker compose down >/dev/null 2>&1 && echo "MEVREL_RELAY_DOWN=1"',
   '',
 ].join('\n');
 
@@ -113,7 +120,7 @@ export const remoteDownScript = () => [
 export function parseReport(stdout: string): Record<string, string> {
   const out: Record<string, string> = {};
   for (const line of stdout.split('\n')) {
-    const m = /^NEOX_RELAY_([A-Z]+)=(.*)$/.exec(line.trim());
+    const m = /^(?:MEVREL|NEOX)_RELAY_([A-Z]+)=(.*)$/.exec(line.trim());
     if (m) out[m[1]] = m[2];
   }
   return out;
@@ -151,14 +158,14 @@ function runRemote(a: RelayArgs, script: string): Promise<{ code: number; report
     p.stdout.on('data', (d: Buffer) => {
       out += d.toString();
       /* 进度: 每到一步打一行 */
-      for (const m of d.toString().matchAll(/^NEOX_RELAY_STEP=(\w+)$/gm)) {
+      for (const m of d.toString().matchAll(/^(?:MEVREL|NEOX)_RELAY_STEP=(\w+)$/gm)) {
         const s = STEP_TEXT[m[1]];
         if (s) process.stdout.write(chalk.dim(`  · ${t(s[0], s[1])}\n`));
       }
     });
     p.stderr.on('data', (d: Buffer) => { err += d.toString(); });
     p.on('close', (code) => {
-      const other = (out.split('\n').filter((l) => l && !l.startsWith('NEOX_RELAY_')).join('\n') + '\n' + err).trim();
+      const other = (out.split('\n').filter((l) => l && !/^(?:MEVREL|NEOX)_RELAY_/.test(l)).join('\n') + '\n' + err).trim();
       resolve({ code: code ?? 1, report: parseReport(out), other });
     });
     p.on('error', () => resolve({ code: 127, report: {}, other: t('本机没有 ssh 命令', 'ssh is not available on this machine') }));
@@ -197,13 +204,13 @@ async function healthy(url: string, waitMs: number): Promise<boolean> {
 
 const HELP = () => t(
   `用法:
-  neox relay up <user@host> [--domain 域名] [-p 端口] [-i 私钥]   一条命令装好自托管中继
-  neox relay status                                              看本机配的中继通不通
-  neox relay down <user@host>                                    停掉远端中继并忘掉本机配置`,
+  mevrel relay up <user@host> [--domain 域名] [-p 端口] [-i 私钥]   一条命令装好自托管中继
+  mevrel relay status                                              看本机配的中继通不通
+  mevrel relay down <user@host>                                    停掉远端中继并忘掉本机配置`,
   `Usage:
-  neox relay up <user@host> [--domain name] [-p port] [-i key]   install a self-hosted relay
-  neox relay status                                              check the configured relay
-  neox relay down <user@host>                                    stop it and forget the local config`,
+  mevrel relay up <user@host> [--domain name] [-p port] [-i key]   install a self-hosted relay
+  mevrel relay status                                              check the configured relay
+  mevrel relay down <user@host>                                    stop it and forget the local config`,
 );
 
 export async function runRelayCommand(argv: string[]): Promise<number> {
@@ -213,7 +220,7 @@ export async function runRelayCommand(argv: string[]): Promise<number> {
 
   if (a.action === 'status') {
     const cfg = loadRelayConfig();
-    if (!cfg) { console.log(t('没配自托管中继。装一台: neox relay up <user@host>', 'No self-hosted relay. Install one: neox relay up <user@host>')); return 0; }
+    if (!cfg) { console.log(t('没配自托管中继。装一台: mevrel relay up <user@host>', 'No self-hosted relay. Install one: mevrel relay up <user@host>')); return 0; }
     const ok = await healthy(cfg.url, 1);
     console.log(`${ok ? chalk.green('●') : chalk.red('●')} ${cfg.url}  ${chalk.dim(`${t('令牌', 'token')} ${cfg.token.slice(0, 4)}…`)}  ${ok ? t('通', 'reachable') : t('连不上', 'unreachable')}`);
     return ok ? 0 : 1;
@@ -247,8 +254,8 @@ export async function runRelayCommand(argv: string[]): Promise<number> {
   saveRelayConfig(url, r.report.TOKEN);
   if (!ok) {
     console.error(chalk.yellow(t(
-      `中继装好了, 但 ${url} 两分钟内没连通: 多半是 80 / 443 端口没在防火墙 / 安全组放行。放行后跑 neox relay status 再看。地址和令牌已存到本机。`,
-      `The relay is installed but ${url} did not answer within two minutes — usually ports 80/443 are blocked by a firewall or security group. Open them and run neox relay status. The address and token are saved locally.`,
+      `中继装好了, 但 ${url} 两分钟内没连通: 多半是 80 / 443 端口没在防火墙 / 安全组放行。放行后跑 mevrel relay status 再看。地址和令牌已存到本机。`,
+      `The relay is installed but ${url} did not answer within two minutes — usually ports 80/443 are blocked by a firewall or security group. Open them and run mevrel relay status. The address and token are saved locally.`,
     )));
     return 1;
   }

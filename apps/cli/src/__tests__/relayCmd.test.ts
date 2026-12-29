@@ -21,14 +21,15 @@ function sandbox(opts: { docker?: boolean } = {}) {
   fs.writeFileSync(path.join(bin, 'curl'), '#!/bin/sh\necho 1.2.3.4\n', { mode: 0o755 });
   /* 没有 docker 时也别让脚本真去 sudo */
   fs.writeFileSync(path.join(bin, 'sudo'), '#!/bin/sh\nexit 1\n', { mode: 0o755 });
-  const run = (script: string) => spawnSync('bash', ['-s'], {
+  fs.writeFileSync(path.join(bin, 'id'), '#!/bin/sh\necho 1000\n', { mode: 0o755 });
+  const run = (script: string) => spawnSync('/bin/bash', ['-s'], {
     input: script, encoding: 'utf8',
-    env: { HOME: home, PATH: `${bin}:/usr/bin:/bin` },
+    env: { HOME: home, PATH: opts.docker === false ? bin : `${bin}:/usr/bin:/bin` },
   });
   return { home, log, run };
 }
 
-describe('neox relay 参数', () => {
+describe('mevrel relay 参数', () => {
   it('up 要服务器; 认 --domain / -p / -i', () => {
     expect(parseRelayArgs(['up'])).toHaveProperty('error');
     expect(parseRelayArgs(['up', 'root@1.2.3.4', '--domain', 'relay.example.com', '-p', '2222', '-i', '/k'])).toEqual({ action: 'up', target: 'root@1.2.3.4', domain: 'relay.example.com', port: 2222, identity: '/k' });
@@ -54,7 +55,7 @@ describe('远端脚本 (本机沙箱里真跑)', () => {
     const rep = parseReport(r.stdout);
     expect(rep.DOMAIN).toBe('1-2-3-4.sslip.io');
     expect(rep.TOKEN).toBe('a'.repeat(48));
-    const dir = path.join(s.home, 'neox-relay');
+    const dir = path.join(s.home, 'mevrel-relay');
     for (const f of RELAY_FILES) expect(fs.readFileSync(path.join(dir, f.name), 'utf8')).toBe(f.content.endsWith('\n') ? f.content : `${f.content}\n`);
     const env = path.join(dir, '.env');
     expect(fs.readFileSync(env, 'utf8')).toBe(`RELAY_DOMAIN=1-2-3-4.sslip.io\nRELAY_TOKEN=${'a'.repeat(48)}\n`);
@@ -71,12 +72,24 @@ describe('远端脚本 (本机沙箱里真跑)', () => {
     expect(rep.DOMAIN).toBe('relay.example.com');
   });
   it('没 Docker 又不是 root、没有免密 sudo: 报 need_docker, 不乱装', () => {
-    if (process.getuid?.() === 0) return;
+    // Use the stub identity even on root runners.
     const s = sandbox({ docker: false });
     const r = s.run(remoteUpScript({ token: 'a'.repeat(48) }));
     expect(r.status).not.toBe(0);
     expect(parseReport(r.stdout).ERR).toBe('need_docker');
-    expect(fs.existsSync(path.join(s.home, 'neox-relay'))).toBe(false);
+    expect(fs.existsSync(path.join(s.home, 'mevrel-relay'))).toBe(false);
+  });
+  it('keeps the old Compose directory and token when updating an existing relay', () => {
+    const s = sandbox();
+    const dir = path.join(s.home, 'neox-relay');
+    fs.mkdirSync(dir);
+    fs.writeFileSync(path.join(dir, '.env'), 'RELAY_TOKEN=old-pairing\n');
+    const reply = s.run(remoteUpScript({ token: 'b'.repeat(48), domain: 'relay.example.com' }));
+    expect(reply.status).toBe(0);
+    expect(parseReport(reply.stdout).TOKEN).toBe('old-pairing');
+    expect(fs.existsSync(path.join(s.home, 'mevrel-relay'))).toBe(false);
+    expect(parseReport(s.run(remoteDownScript()).stdout).DOWN).toBe('1');
+    expect(parseReport('NEOX_RELAY_DOWN=1').DOWN).toBe('1');
   });
   it('down: 没装过给 not_installed; 装过就 compose down', () => {
     const s = sandbox();

@@ -317,7 +317,7 @@ describe('产物', () => {
     const { tool: agent } = fakeAgent(() => JSON.stringify({ summary: 'ok', followUps: [] }));
     const out = await run(mk(agent), { topic: 'Adyen vs Stripe 选型', questions: [{ question: 'q' }], scale: 'simple' });
 
-    const dir = path.join(workDir, '.neox', 'research', out.metadata.slug);
+    const dir = path.join(workDir, '.mevrel', 'research', out.metadata.slug);
     expect(await fs.readFile(path.join(dir, 'report.md'), 'utf-8')).toContain('# Adyen vs Stripe 选型');
     const led = JSON.parse(await fs.readFile(path.join(dir, 'ledger.json'), 'utf-8'));
     expect(led.topic).toBe('Adyen vs Stripe 选型');
@@ -332,7 +332,7 @@ describe('中断也不白花钱 —— 报告增量落盘', () => {
     const { tool: agent } = fakeAgent((args: any) => {
       /* 从 prompt 里捞 slug, 第一次派发时还没有报告, 之后每次都该有 */
       const slug = (String(args.prompt).match(/^slug:\s*(.+)$/m)?.[1] ?? '').trim();
-      dir = path.join(workDir, '.neox', 'research', slug);
+      dir = path.join(workDir, '.mevrel', 'research', slug);
       seen.push(fsSync.existsSync(path.join(dir, 'report.md')));
       return JSON.stringify({ summary: 'ok', followUps: [] });
     });

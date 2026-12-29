@@ -58,7 +58,7 @@ describe('入账', () => {
     expect(led.sources[0].fetchedAt).toBe('2026-09-12T00:00:00Z');
     expect(led.claims[0].status).toBe('single-source');
     /* 归档的就是校验用的那一份 */
-    const archive = await fs.readFile(path.join(workDir, '.neox', 'research', slug, led.sources[0].archivePath), 'utf-8');
+    const archive = await fs.readFile(path.join(workDir, '.mevrel', 'research', slug, led.sources[0].archivePath), 'utf-8');
     expect(archive).toBe(PAGES['https://docs.adyen.com/w']);
   });
 

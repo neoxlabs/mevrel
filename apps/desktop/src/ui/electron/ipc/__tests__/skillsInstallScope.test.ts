@@ -166,7 +166,7 @@ describe('P0-2 · 商店装的技能 (user 级) 在设置页能卸载 / 信任 /
     vi.stubGlobal('fetch', vi.fn(async () => ({ ok: true, status: 200, statusText: 'OK', text: async () => MARKET_SKILL_MD })));
     const installed = await ipc('skills:install', ['https://example.com/market.md']);
     expect(installed.success).toBe(true);
-    const metaFile = path.join(userSkillsDir(), 'market-skill', '.neox-skill.json');
+    const metaFile = path.join(userSkillsDir(), 'market-skill', '.mevrel-skill.json');
 
     const trusted = await ipc('skills:trust', ['market-skill']);
     expect(trusted).toEqual({ success: true });
@@ -199,7 +199,7 @@ describe('P0-2 · 商店装的技能 (user 级) 在设置页能卸载 / 信任 /
 
     const onDisk = fs.readFileSync(path.join(userSkillsDir(), 'market-skill', 'SKILL.md'), 'utf-8');
     expect(onDisk).toContain('更新后的');
-    expect(JSON.parse(fs.readFileSync(path.join(userSkillsDir(), 'market-skill', '.neox-skill.json'), 'utf-8')).installedVersion).toBe('1.1.0');
+    expect(JSON.parse(fs.readFileSync(path.join(userSkillsDir(), 'market-skill', '.mevrel-skill.json'), 'utf-8')).installedVersion).toBe('1.1.0');
   });
 
   it('卸载 删掉的是用户级那一份，列表里也随之消失', async () => {
@@ -214,7 +214,7 @@ describe('P0-2 · 商店装的技能 (user 级) 在设置页能卸载 / 信任 /
   });
 
   it('工作区里恰好有同名技能时，不误删项目里那份，也不假装卸载成功', async () => {
-    /* 同名技能同时存在于工作区：手写一个 (没有 .neox-skill.json，不属于商店装的) */
+    /* 同名技能同时存在于工作区：手写一个 (没有 .mevrel-skill.json，不属于商店装的) */
     writeSkill(path.join(workspaceSkillsDir(), 'market-skill'), MARKET_SKILL_MD);
     vi.stubGlobal('fetch', vi.fn(async () => ({ ok: true, status: 200, statusText: 'OK', text: async () => MARKET_SKILL_MD })));
 
